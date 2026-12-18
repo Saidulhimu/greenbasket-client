@@ -4,7 +4,18 @@ import { useAuth } from './AuthContext';
 
 const CartContext = createContext(null);
 
-const STORAGE_KEY = 'gb_cart_items';
+const getCartStorageKey = (userId) => (userId ? `gb_cart_items_${userId}` : null);
+
+const readStoredCart = (userId) => {
+  const key = getCartStorageKey(userId);
+  if (!key) return [];
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+};
 
 const getEffectiveUnitPrice = (item) => {
   const regular = Number(item.price ?? item.regularPrice ?? 0);
@@ -18,60 +29,74 @@ const getEffectiveUnitPrice = (item) => {
 };
 
 export function CartProvider({ children }) {
-  const { user } = useAuth();
-  const [items, setItems] = useState(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
+  const { user, isAuthenticated } = useAuth();
+  const userId = user?._id || user?.id || null;
+
+  const [items, setItems] = useState(() => readStoredCart(userId));
+
+  // Sync cart items whenever user logs in, logs out, or switches accounts
+  useEffect(() => {
+    if (!isAuthenticated || !userId) {
+      setItems([]);
+      return;
     }
-  });
+    setItems(readStoredCart(userId));
+  }, [isAuthenticated, userId]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  }, [items]);
+    const key = getCartStorageKey(userId);
+    if (!isAuthenticated || !key) return;
+    localStorage.setItem(key, JSON.stringify(items));
+  }, [items, isAuthenticated, userId]);
 
-  const addToCart = useCallback((product, quantity = 1) => {
-    const productId = product._id || product.id;
-    const stock = Number(product.stockQuantity ?? product.stock ?? 99);
-
-    if (stock <= 0 || product.availability === 'Out of Stock') {
-      toast.error('This product is currently out of stock.');
-      return false;
-    }
-
-    setItems((prev) => {
-      const existing = prev.find((i) => i.productId === productId);
-      if (existing) {
-        const nextQty = Math.min(existing.quantity + quantity, stock);
-        return prev.map((i) => (i.productId === productId ? { ...i, quantity: nextQty } : i));
+  const addToCart = useCallback(
+    (product, quantity = 1) => {
+      if (!isAuthenticated || !userId) {
+        toast.error('Please log in to add items to your cart.');
+        return false;
       }
 
-      const regularPrice = Number(product.regularPrice ?? product.price ?? 0);
-      const unitPrice = getEffectiveUnitPrice(product);
+      const productId = product._id || product.id;
+      const stock = Number(product.stockQuantity ?? product.stock ?? 99);
 
-      return [
-        ...prev,
-        {
-          productId,
-          name: product.name,
-          image: product.image,
-          storeId: product.storeId || '',
-          storeName: product.storeName || 'GreenBasket Store',
-          category: product.category,
-          unit: product.unit || '1 unit',
-          regularPrice,
-          price: unitPrice,
-          stockQuantity: stock,
-          quantity: Math.min(quantity, stock),
-        },
-      ];
-    });
+      if (stock <= 0 || product.availability === 'Out of Stock') {
+        toast.error('This product is currently out of stock.');
+        return false;
+      }
 
-    toast.success(`${product.name} added to your cart`);
-    return true;
-  }, []);
+      setItems((prev) => {
+        const existing = prev.find((i) => i.productId === productId);
+        if (existing) {
+          const nextQty = Math.min(existing.quantity + quantity, stock);
+          return prev.map((i) => (i.productId === productId ? { ...i, quantity: nextQty } : i));
+        }
+
+        const regularPrice = Number(product.regularPrice ?? product.price ?? 0);
+        const unitPrice = getEffectiveUnitPrice(product);
+
+        return [
+          ...prev,
+          {
+            productId,
+            name: product.name,
+            image: product.image,
+            storeId: product.storeId || '',
+            storeName: product.storeName || 'GreenBasket Store',
+            category: product.category,
+            unit: product.unit || '1 unit',
+            regularPrice,
+            price: unitPrice,
+            stockQuantity: stock,
+            quantity: Math.min(quantity, stock),
+          },
+        ];
+      });
+
+      toast.success(`${product.name} added to your cart`);
+      return true;
+    },
+    [isAuthenticated, userId]
+  );
 
   const updateQuantity = useCallback((productId, nextQuantity) => {
     if (nextQuantity <= 0) {
@@ -98,8 +123,11 @@ export function CartProvider({ children }) {
 
   const clearCart = useCallback(() => {
     setItems([]);
-    localStorage.removeItem(STORAGE_KEY);
-  }, []);
+    const key = getCartStorageKey(userId);
+    if (key) {
+      localStorage.removeItem(key);
+    }
+  }, [userId]);
 
   const summary = useMemo(() => {
     const totalQuantity = items.reduce((acc, item) => acc + item.quantity, 0);
@@ -126,8 +154,8 @@ export function CartProvider({ children }) {
     <CartContext.Provider
       value={{
         items,
-        userId: user?._id || user?.id || null,
-        cartCount: summary.totalQuantity,
+        userId,
+        cartCount: isAuthenticated ? summary.totalQuantity : 0,
         summary,
         addToCart,
         updateQuantity,

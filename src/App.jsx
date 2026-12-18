@@ -174,6 +174,7 @@ export default function App() {
               <AppRoutes />
               <Toaster
                 position="top-right"
+                containerStyle={{ top: 82, right: 20 }}
                 toastOptions={{
                   duration: 3500,
                   style: {

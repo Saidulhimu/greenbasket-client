@@ -1,10 +1,14 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ShoppingBag, Store, ArrowRight } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
 
 export default function ProductCard({ product, mode = 'featured' }) {
   const { addToCart } = useCart();
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const id = product._id || product.id;
   const regularPrice = Number(product.regularPrice ?? product.price ?? 0);
@@ -116,7 +120,12 @@ export default function ProductCard({ product, mode = 'featured' }) {
               <button
                 type="button"
                 disabled={isOutOfStock}
-                onClick={() => addToCart(product, 1)}
+                onClick={() => {
+                  const ok = addToCart(product, 1);
+                  if (!ok && !isAuthenticated) {
+                    navigate('/login', { state: { from: location } });
+                  }
+                }}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#0F3D2E] text-white hover:bg-[#0B2E22] disabled:bg-stone-300 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
