@@ -4,6 +4,7 @@ import { Save, User, Mail, Image as ImageIcon, Phone, MapPin, Store } from 'luci
 import { useAuth } from '../../context/AuthContext';
 import { getErrorMessage } from '../../lib/api';
 import { ButtonSpinner } from '../common/LoadingScreen';
+import UserAvatar from '../common/UserAvatar';
 
 export default function ProfileSettings({ showStoreField = false }) {
   const { user, updateProfile } = useAuth();
@@ -39,15 +40,10 @@ export default function ProfileSettings({ showStoreField = false }) {
   return (
     <div className="max-w-3xl space-y-6">
       <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5 shadow-xs">
-        <img
-          src={
-            form.photoURL ||
-            `https://ui-avatars.com/api/?name=${encodeURIComponent(
-              form.name || 'User'
-            )}&background=0F3D2E&color=fff&size=128`
-          }
-          alt={form.name}
-          className="w-20 h-20 rounded-2xl object-cover border border-stone-200 bg-stone-100"
+        <UserAvatar
+          src={form.photoURL}
+          name={form.name}
+          className="w-20 h-20 rounded-2xl border border-stone-200 text-xl"
         />
         <div className="text-center sm:text-left">
           <h2 className="font-heading text-2xl font-bold text-[#0F3D2E]">{user?.name}</h2>

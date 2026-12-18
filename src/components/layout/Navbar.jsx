@@ -10,6 +10,7 @@ import {
   User as UserIcon,
 } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
+import UserAvatar from '../common/UserAvatar';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 
@@ -101,15 +102,10 @@ export default function Navbar() {
                 onClick={() => setDropdownOpen((v) => !v)}
                 className="inline-flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:border-[#0F3D2E] transition-colors cursor-pointer"
               >
-                <img
-                  src={
-                    user?.photoURL ||
-                    `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                      user?.name || 'User'
-                    )}&background=0F3D2E&color=fff`
-                  }
-                  alt={user?.name || 'Profile'}
-                  className="w-7 h-7 rounded-lg object-cover bg-stone-200"
+                <UserAvatar
+                  src={user?.photoURL}
+                  name={user?.name || 'Member'}
+                  className="w-7 h-7 rounded-lg"
                 />
                 <div className="text-left hidden lg:block">
                   <p className="text-xs font-bold text-[#1C1917] leading-none max-w-28 truncate">

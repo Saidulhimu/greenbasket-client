@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Menu, X, LogOut, Home, ShoppingBag, ShoppingCart } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
+import UserAvatar from '../common/UserAvatar';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import GroceryAssistant from '../assistant/GroceryAssistant';
@@ -52,15 +53,10 @@ export default function DashboardLayout({ title, navItems = [] }) {
         </div>
 
         <div className="my-5 px-3 py-3 rounded-2xl bg-emerald-50/70 border border-emerald-100 flex items-center gap-3">
-          <img
-            src={
-              user?.photoURL ||
-              `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                user?.name || 'User'
-              )}&background=0F3D2E&color=fff`
-            }
-            alt={user?.name}
-            className="w-10 h-10 rounded-xl object-cover bg-stone-200 shrink-0"
+          <UserAvatar
+            src={user?.photoURL}
+            name={user?.name || 'Member'}
+            className="w-10 h-10 rounded-xl"
           />
           <div className="min-w-0">
             <p className="text-sm font-bold text-[#1C1917] truncate">{user?.name}</p>
@@ -169,15 +165,10 @@ export default function DashboardLayout({ title, navItems = [] }) {
               </span>
             </Link>
             <div className="hidden sm:flex items-center gap-2.5">
-              <img
-                src={
-                  user?.photoURL ||
-                  `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                    user?.name || 'User'
-                  )}&background=0F3D2E&color=fff`
-                }
-                alt={user?.name}
-                className="w-8 h-8 rounded-lg object-cover bg-stone-200"
+              <UserAvatar
+                src={user?.photoURL}
+                name={user?.name || 'Member'}
+                className="w-8 h-8 rounded-lg"
               />
               <span className="text-sm font-semibold text-[#1C1917] max-w-32 truncate">
                 {user?.name}

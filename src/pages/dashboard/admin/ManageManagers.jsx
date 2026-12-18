@@ -4,6 +4,7 @@ import { Store, ShieldCheck, ShieldOff } from 'lucide-react';
 import api, { getErrorMessage } from '../../../lib/api';
 import { DashboardSkeleton } from '../../../components/common/LoadingScreen';
 import EmptyState from '../../../components/common/EmptyState';
+import UserAvatar from '../../../components/common/UserAvatar';
 
 export default function ManageManagers() {
   const [managers, setManagers] = useState([]);
@@ -91,15 +92,10 @@ export default function ManageManagers() {
                 <tr key={id} className="hover:bg-[#FAF9F6]/60">
                   <td className="py-4 px-6">
                     <div className="flex items-center gap-3">
-                      <img
-                        src={
-                          m.photoURL ||
-                          `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                            m.name || 'M'
-                          )}&background=0F3D2E&color=fff`
-                        }
-                        alt={m.name}
-                        className="w-9 h-9 rounded-xl object-cover bg-stone-100"
+                      <UserAvatar
+                        src={m.photoURL}
+                        name={m.name}
+                        className="w-9 h-9 rounded-xl"
                       />
                       <div>
                         <p className="font-semibold text-[#1C1917]">{m.name}</p>
