@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { XCircle } from 'lucide-react';
+import { Eye, XCircle } from 'lucide-react';
 import api, { getErrorMessage } from '../../../lib/api';
 import { DashboardSkeleton } from '../../../components/common/LoadingScreen';
 import EmptyState from '../../../components/common/EmptyState';
+import OrderDetailsModal from '../../../components/dashboard/OrderDetailsModal';
 
 export default function MyOrdersPage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [cancellingId, setCancellingId] = useState('');
+  const [selectedOrder, setSelectedOrder] = useState(null);
 
   const loadOrders = async () => {
     setLoading(true);
@@ -125,19 +127,27 @@ export default function MyOrdersPage() {
                     </span>
                   </td>
                   <td className="py-4 px-5 text-right">
-                    {canCancel ? (
+                    <div className="inline-flex items-center gap-2">
                       <button
                         type="button"
-                        disabled={cancellingId === id}
-                        onClick={() => handleCancelOrder(o)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-red-600 border border-red-200 hover:bg-red-50 cursor-pointer"
+                        onClick={() => setSelectedOrder(o)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[#0F3D2E] border border-stone-200 hover:bg-emerald-50 cursor-pointer"
                       >
-                        <XCircle className="w-3.5 h-3.5" />
-                        Cancel Order
+                        <Eye className="w-3.5 h-3.5" />
+                        Details
                       </button>
-                    ) : (
-                      <span className="text-xs text-stone-400">—</span>
-                    )}
+                      {canCancel && (
+                        <button
+                          type="button"
+                          disabled={cancellingId === id}
+                          onClick={() => handleCancelOrder(o)}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-red-600 border border-red-200 hover:bg-red-50 cursor-pointer"
+                        >
+                          <XCircle className="w-3.5 h-3.5" />
+                          Cancel
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               );
@@ -145,6 +155,7 @@ export default function MyOrdersPage() {
           </tbody>
         </table>
       </div>
+      <OrderDetailsModal order={selectedOrder} onClose={() => setSelectedOrder(null)} />
     </div>
   );
 }

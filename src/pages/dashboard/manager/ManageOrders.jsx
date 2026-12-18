@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
+import { Eye } from 'lucide-react';
 import api, { getErrorMessage } from '../../../lib/api';
 import { ORDER_STATUS_OPTIONS } from '../../../constants/catalog';
 import { DashboardSkeleton } from '../../../components/common/LoadingScreen';
 import EmptyState from '../../../components/common/EmptyState';
+import OrderDetailsModal from '../../../components/dashboard/OrderDetailsModal';
 
 export default function ManageOrders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState('');
+  const [selectedOrder, setSelectedOrder] = useState(null);
 
   const loadOrders = async () => {
     setLoading(true);
@@ -79,6 +82,7 @@ export default function ManageOrders() {
               <th className="py-3.5 px-5">Total Amount</th>
               <th className="py-3.5 px-5">Payment Status</th>
               <th className="py-3.5 px-5">Order Status</th>
+              <th className="py-3.5 px-5 text-right">Details</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-stone-100 text-sm">
@@ -128,12 +132,23 @@ export default function ManageOrders() {
                       ))}
                     </select>
                   </td>
+                  <td className="py-4 px-5 text-right">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedOrder(o)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[#0F3D2E] border border-stone-200 hover:bg-emerald-50 cursor-pointer"
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                      Items
+                    </button>
+                  </td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
+      <OrderDetailsModal order={selectedOrder} onClose={() => setSelectedOrder(null)} />
     </div>
   );
 }
