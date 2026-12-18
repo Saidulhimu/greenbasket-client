@@ -4,39 +4,46 @@ import { useAuth } from '../../context/AuthContext';
 import { getErrorMessage } from '../../lib/api';
 import { ButtonSpinner } from '../common/LoadingScreen';
 
+let initializedClientId = null;
+let activeCredentialHandler = null;
+
 export default function GoogleSignInButton({ onSuccessRedirect, roleHint = 'customer' }) {
   const { googleLogin } = useAuth();
   const [loading, setLoading] = useState(false);
   const btnContainerRef = useRef(null);
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
+  activeCredentialHandler = async (response) => {
+    if (!response?.credential) return;
+    setLoading(true);
+    try {
+      const user = await googleLogin({
+        idToken: response.credential,
+        role: roleHint,
+      });
+      toast.success(`Welcome, ${user.name}!`);
+      onSuccessRedirect?.(user);
+    } catch (err) {
+      toast.error(getErrorMessage(err, 'Google sign-in failed.'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     if (!clientId || clientId === 'your_google_oauth_client_id') return;
 
-    const scriptId = 'google-gsi-client';
-    let script = document.getElementById(scriptId);
-
-    const initGsi = () => {
+    const renderGsiButton = () => {
       if (!window.google?.accounts?.id || !btnContainerRef.current) return;
-      window.google.accounts.id.initialize({
-        client_id: clientId,
-        callback: async (response) => {
-          if (!response?.credential) return;
-          setLoading(true);
-          try {
-            const user = await googleLogin({
-              idToken: response.credential,
-              role: roleHint,
-            });
-            toast.success(`Welcome, ${user.name}!`);
-            onSuccessRedirect?.(user);
-          } catch (err) {
-            toast.error(getErrorMessage(err, 'Google sign-in failed.'));
-          } finally {
-            setLoading(false);
-          }
-        },
-      });
+
+      if (initializedClientId !== clientId) {
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          callback: (response) => activeCredentialHandler?.(response),
+        });
+        initializedClientId = clientId;
+      }
+
       btnContainerRef.current.innerHTML = '';
       window.google.accounts.id.renderButton(btnContainerRef.current, {
         theme: 'outline',
@@ -47,18 +54,23 @@ export default function GoogleSignInButton({ onSuccessRedirect, roleHint = 'cust
       });
     };
 
+    const scriptId = 'google-gsi-client';
+    let script = document.getElementById(scriptId);
+
     if (!script) {
       script = document.createElement('script');
       script.id = scriptId;
       script.src = 'https://accounts.google.com/gsi/client';
       script.async = true;
       script.defer = true;
-      script.onload = initGsi;
+      script.onload = renderGsiButton;
       document.body.appendChild(script);
+    } else if (window.google?.accounts?.id) {
+      renderGsiButton();
     } else {
-      initGsi();
+      script.addEventListener('load', renderGsiButton, { once: true });
     }
-  }, [clientId, googleLogin, onSuccessRedirect, roleHint]);
+  }, [clientId]);
 
   if (clientId && clientId !== 'your_google_oauth_client_id') {
     return (

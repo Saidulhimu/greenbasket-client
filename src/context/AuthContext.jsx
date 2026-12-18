@@ -73,7 +73,12 @@ export function AuthProvider({ children }) {
 
   const register = async (payload) => {
     const { data } = await api.post('/auth/register', payload);
-    return data;
+    const nextToken = data?.token;
+    const nextUser = data?.user;
+    if (nextToken && nextUser) {
+      persistSession(nextToken, nextUser);
+    }
+    return nextUser || data;
   };
 
   const googleLogin = async (payload) => {

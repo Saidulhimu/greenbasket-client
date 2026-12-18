@@ -6,10 +6,10 @@ import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import { getErrorMessage } from '../../lib/api';
 import GoogleSignInButton from '../../components/auth/GoogleSignInButton';
-import { ButtonSpinner } from '../../components/common/LoadingScreen';
+import { ButtonSpinner, LoadingScreen } from '../../components/common/LoadingScreen';
 
 export default function LoginPage() {
-  const { login, getDashboardPath } = useAuth();
+  const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -17,17 +17,21 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
   const [resetEmail, setResetEmail] = useState('');
 
   const intendedPath = location.state?.from?.pathname;
 
-  const redirectUser = (loggedUser) => {
-    if (intendedPath && intendedPath !== '/login' && intendedPath !== '/register') {
-      navigate(intendedPath, { replace: true });
-      return;
-    }
-    navigate(getDashboardPath(loggedUser?.role), { replace: true });
+  const redirectUser = () => {
+    setRedirecting(true);
+    const target =
+      intendedPath && intendedPath !== '/login' && intendedPath !== '/register'
+        ? intendedPath
+        : '/';
+    setTimeout(() => {
+      navigate(target, { replace: true });
+    }, 650);
   };
 
   const handleSubmit = async (e) => {
@@ -41,7 +45,7 @@ export default function LoginPage() {
     try {
       const loggedUser = await login(email.trim(), password);
       toast.success(`Welcome back, ${loggedUser.name}!`);
-      redirectUser(loggedUser);
+      redirectUser();
     } catch (err) {
       toast.error(getErrorMessage(err, 'Invalid email or password.'));
     } finally {
@@ -59,6 +63,10 @@ export default function LoginPage() {
     setForgotOpen(false);
     setResetEmail('');
   };
+
+  if (redirecting) {
+    return <LoadingScreen message="Signing you in and loading GreenBasket..." />;
+  }
 
   return (
     <div className="gb-container py-12 sm:py-16 flex items-center justify-center">

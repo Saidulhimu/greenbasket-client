@@ -16,10 +16,10 @@ import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import { getErrorMessage } from '../../lib/api';
 import GoogleSignInButton from '../../components/auth/GoogleSignInButton';
-import { ButtonSpinner } from '../../components/common/LoadingScreen';
+import { ButtonSpinner, LoadingScreen } from '../../components/common/LoadingScreen';
 
 export default function RegisterPage() {
-  const { register, getDashboardPath } = useAuth();
+  const { register } = useAuth();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -33,6 +33,7 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [touchedPassword, setTouchedPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
 
   const passwordRules = useMemo(() => {
     const val = form.password;
@@ -48,6 +49,13 @@ export default function RegisterPage() {
 
   const handleChange = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const redirectToHome = () => {
+    setRedirecting(true);
+    setTimeout(() => {
+      navigate('/', { replace: true });
+    }, 650);
   };
 
   const handleSubmit = async (e) => {
@@ -66,7 +74,7 @@ export default function RegisterPage() {
 
     setSubmitting(true);
     try {
-      await register({
+      const createdUser = await register({
         name: form.name.trim(),
         email: form.email.trim(),
         photoURL: form.photoURL.trim(),
@@ -74,14 +82,18 @@ export default function RegisterPage() {
         role: form.role,
         storeName: form.role === 'manager' ? form.storeName.trim() : undefined,
       });
-      toast.success('Registration successful! Please log in to continue.');
-      navigate('/login', { replace: true });
+      toast.success(`Welcome to GreenBasket, ${createdUser?.name || form.name.trim()}!`);
+      redirectToHome();
     } catch (err) {
       toast.error(getErrorMessage(err, 'Registration failed. Please check your details.'));
     } finally {
       setSubmitting(false);
     }
   };
+
+  if (redirecting) {
+    return <LoadingScreen message="Setting up your account and taking you home..." />;
+  }
 
   return (
     <div className="gb-container py-10 sm:py-14 flex items-center justify-center">
@@ -272,12 +284,7 @@ export default function RegisterPage() {
           <div className="flex-grow border-t border-stone-200" />
         </div>
 
-        <GoogleSignInButton
-          roleHint={form.role}
-          onSuccessRedirect={(loggedUser) =>
-            navigate(getDashboardPath(loggedUser?.role), { replace: true })
-          }
-        />
+        <GoogleSignInButton roleHint={form.role} onSuccessRedirect={redirectToHome} />
 
         <p className="text-center text-sm text-[#57534E]">
           Already have an account?{' '}
