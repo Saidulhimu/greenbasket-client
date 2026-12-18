@@ -7,7 +7,7 @@ GreenBasket is a multi-store online grocery ordering and delivery platform conne
 - **Server Repository:** https://github.com/Saidulhimu/greenbasket-server
 
 ## Purpose
-Manual grocery shopping and store order tracking are time-consuming. GreenBasket centralizes product discovery, inventory management, cart and checkout calculation, SSLCommerz/COD payments, role-based dashboards, and a Gemini-powered Grocery Shopping Assistant in one responsive web application.
+Manual grocery shopping and store order tracking are time-consuming. GreenBasket centralizes product discovery, inventory management, cart and checkout calculation, Stripe/COD payments, role-based dashboards, and a Gemini-powered Grocery Shopping Assistant in one responsive web application.
 
 ## Key Features
 - **Public Storefront:** Responsive 3-slide hero banner, dynamic featured products, special discount offers, category aisles, workflow guide, and smooth Framer Motion viewport & hover transitions.
@@ -16,7 +16,7 @@ Manual grocery shopping and store order tracking are time-consuming. GreenBasket
 - **Role-Based Dashboards:**
   - **Admin Dashboard:** Aggregation analytics & Recharts visualizations, store manager activation/deactivation, filterable payment transactions, and profile management.
   - **Store Manager Dashboard:** Store-scoped inventory health & sales analytics, product creation & edit/delete CRUD, and incoming order status management.
-  - **Customer Dashboard:** Order activity overview, interactive cart with live totals, delivery checkout (SSLCommerz online payment & Cash on Delivery), payment callback pages (`/success`, `/fail`, `/cancel`), order history & cancellation, and profile updates.
+  - **Customer Dashboard:** Order activity overview, interactive cart with live totals, delivery checkout (Stripe online payment & Cash on Delivery), payment callback pages (`/success`, `/fail`, `/cancel`), order history & cancellation, and profile updates.
 - **Grocery Shopping Assistant:** Integrated Google Gemini assistant connected securely via backend API for meal ingredients, weekly grocery lists, unit explanations, and catalog recommendations.
 
 ## NPM Packages Used

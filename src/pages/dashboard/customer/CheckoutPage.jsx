@@ -18,7 +18,7 @@ export default function CheckoutPage() {
     contactNumber: user?.phone || '',
     deliveryAddress: user?.address || '',
   });
-  const [paymentMethod, setPaymentMethod] = useState('sslcommerz');
+  const [paymentMethod, setPaymentMethod] = useState('stripe');
   const [submitting, setSubmitting] = useState(false);
 
   if (items.length === 0) {
@@ -163,19 +163,19 @@ export default function CheckoutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               type="button"
-              onClick={() => setPaymentMethod('sslcommerz')}
+              onClick={() => setPaymentMethod('stripe')}
               className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                paymentMethod === 'sslcommerz'
+                paymentMethod === 'stripe'
                   ? 'bg-emerald-50 border-[#0F3D2E] text-[#0F3D2E]'
                   : 'bg-[#FAF9F6] border-stone-200 text-[#57534E]'
               }`}
             >
               <div className="flex items-center gap-2 font-bold text-sm">
                 <CreditCard className="w-4 h-4" />
-                SSLCommerz / Online Pay
+                Stripe Online Payment
               </div>
               <p className="text-xs mt-1">
-                Secure card, mobile banking & gateway checkout
+                Secure Visa, Mastercard & debit checkout via Stripe
               </p>
             </button>
 
