@@ -29,7 +29,7 @@ Manual grocery shopping and store order tracking are time-consuming. GreenBasket
 - `react-hot-toast`
 
 ## Environment Variables
-Create a `.env` file based on `.env.example`:
+Create a `.env` file in the project root:
 ```env
 VITE_API_URL=http://localhost:5000/api
 VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
