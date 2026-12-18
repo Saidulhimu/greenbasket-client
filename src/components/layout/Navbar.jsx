@@ -70,7 +70,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2.5">
           <Link
-            to={isAuthenticated ? '/dashboard/customer/cart' : '/cart'}
+            to={user?.role === 'customer' ? '/dashboard/customer/cart' : '/cart'}
             aria-label="Shopping Cart"
             className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-stone-200 bg-white text-[#0F3D2E] hover:border-[#0F3D2E] transition-colors"
           >

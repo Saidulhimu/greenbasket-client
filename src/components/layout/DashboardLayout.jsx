@@ -159,7 +159,7 @@ export default function DashboardLayout({ title, navItems = [] }) {
 
           <div className="flex items-center gap-3">
             <Link
-              to="/dashboard/customer/cart"
+              to={user?.role === 'customer' ? '/dashboard/customer/cart' : '/cart'}
               className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-semibold text-[#0F3D2E] hover:bg-emerald-50"
             >
               <ShoppingCart className="w-4 h-4" />
