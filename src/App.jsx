@@ -1,4 +1,6 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { Toaster } from 'react-hot-toast';
 import {
   LayoutDashboard,
@@ -20,28 +22,28 @@ import { LoadingScreen } from './components/common/LoadingScreen';
 import ScrollToTop from './components/common/ScrollToTop';
 import { ErrorBoundary } from './pages/error/ErrorFallbackPage';
 
-import HomePage from './pages/public/HomePage';
-import ShopPage from './pages/public/ShopPage';
-import ProductDetailsPage from './pages/public/ProductDetailsPage';
-import LoginPage from './pages/auth/LoginPage';
-import RegisterPage from './pages/auth/RegisterPage';
-import PaymentResultPage from './pages/payment/PaymentResultPage';
-import NotFoundPage from './pages/error/NotFoundPage';
+const HomePage = lazy(() => import('./pages/public/HomePage'));
+const ShopPage = lazy(() => import('./pages/public/ShopPage'));
+const ProductDetailsPage = lazy(() => import('./pages/public/ProductDetailsPage'));
+const LoginPage = lazy(() => import('./pages/auth/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/auth/RegisterPage'));
+const PaymentResultPage = lazy(() => import('./pages/payment/PaymentResultPage'));
+const NotFoundPage = lazy(() => import('./pages/error/NotFoundPage'));
 
-import AdminOverview from './pages/dashboard/admin/AdminOverview';
-import ManageManagers from './pages/dashboard/admin/ManageManagers';
-import ManageTransactions from './pages/dashboard/admin/ManageTransactions';
+const AdminOverview = lazy(() => import('./pages/dashboard/admin/AdminOverview'));
+const ManageManagers = lazy(() => import('./pages/dashboard/admin/ManageManagers'));
+const ManageTransactions = lazy(() => import('./pages/dashboard/admin/ManageTransactions'));
 
-import ManagerOverview from './pages/dashboard/manager/ManagerOverview';
-import MyStoreProducts from './pages/dashboard/manager/MyStoreProducts';
-import AddProduct from './pages/dashboard/manager/AddProduct';
-import ManageOrders from './pages/dashboard/manager/ManageOrders';
+const ManagerOverview = lazy(() => import('./pages/dashboard/manager/ManagerOverview'));
+const MyStoreProducts = lazy(() => import('./pages/dashboard/manager/MyStoreProducts'));
+const AddProduct = lazy(() => import('./pages/dashboard/manager/AddProduct'));
+const ManageOrders = lazy(() => import('./pages/dashboard/manager/ManageOrders'));
 
-import CustomerOverview from './pages/dashboard/customer/CustomerOverview';
-import MyCartPage from './pages/dashboard/customer/MyCartPage';
-import CheckoutPage from './pages/dashboard/customer/CheckoutPage';
-import MyOrdersPage from './pages/dashboard/customer/MyOrdersPage';
-import ProfileSettings from './components/dashboard/ProfileSettings';
+const CustomerOverview = lazy(() => import('./pages/dashboard/customer/CustomerOverview'));
+const MyCartPage = lazy(() => import('./pages/dashboard/customer/MyCartPage'));
+const CheckoutPage = lazy(() => import('./pages/dashboard/customer/CheckoutPage'));
+const MyOrdersPage = lazy(() => import('./pages/dashboard/customer/MyOrdersPage'));
+const ProfileSettings = lazy(() => import('./components/dashboard/ProfileSettings'));
 
 const ADMIN_NAV = [
   { to: '/dashboard/admin', label: 'Admin Overview', icon: LayoutDashboard, end: true },
@@ -74,7 +76,8 @@ function AppRoutes() {
   }
 
   return (
-    <Routes>
+    <Suspense fallback={<LoadingScreen message="Loading page..." />}>
+      <Routes>
       {/* Public Website Layout */}
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
@@ -156,33 +159,36 @@ function AppRoutes() {
         <Route path="profile" element={<ProfileSettings />} />
       </Route>
     </Routes>
+    </Suspense>
   );
 }
 
 export default function App() {
   return (
     <ErrorBoundary>
-      <BrowserRouter>
-        <ScrollToTop />
-        <AuthProvider>
-          <CartProvider>
-            <AppRoutes />
-            <Toaster
-              position="top-right"
-              toastOptions={{
-                duration: 3500,
-                style: {
-                  borderRadius: '14px',
-                  background: '#0F3D2E',
-                  color: '#FFFFFF',
-                  fontSize: '13px',
-                  fontWeight: '500',
-                },
-              }}
-            />
-          </CartProvider>
-        </AuthProvider>
-      </BrowserRouter>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <ScrollToTop />
+          <AuthProvider>
+            <CartProvider>
+              <AppRoutes />
+              <Toaster
+                position="top-right"
+                toastOptions={{
+                  duration: 3500,
+                  style: {
+                    borderRadius: '14px',
+                    background: '#0F3D2E',
+                    color: '#FFFFFF',
+                    fontSize: '13px',
+                    fontWeight: '500',
+                  },
+                }}
+              />
+            </CartProvider>
+          </AuthProvider>
+        </BrowserRouter>
+      </MotionConfig>
     </ErrorBoundary>
   );
 }
