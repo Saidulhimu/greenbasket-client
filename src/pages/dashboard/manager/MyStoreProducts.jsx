@@ -72,8 +72,8 @@ export default function MyStoreProducts() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-heading text-xl font-bold text-[#0F3D2E]">My Store Products</h2>
-          <p className="text-xs text-[#57534E]">
+          <h2 className="font-heading text-xl font-bold text-earthy">My Store Products</h2>
+          <p className="text-xs text-muted">
             Manage inventory, pricing, and details strictly for your assigned store.
           </p>
         </div>
@@ -92,11 +92,11 @@ export default function MyStoreProducts() {
           actionTo="/dashboard/manager/add-product"
         />
       ) : (
-        <div className="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-xs">
+        <div className="bg-warm-card border border-sand-border rounded-2xl overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#FAF9F6] border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-[#57534E]">
+                <tr className="bg-beige/55 border-b border-sand-border text-[11px] font-bold uppercase tracking-wider text-muted">
                   <th className="py-3.5 px-5">Product</th>
                   <th className="py-3.5 px-5">Category</th>
                   <th className="py-3.5 px-5">Unit</th>
@@ -105,39 +105,39 @@ export default function MyStoreProducts() {
                   <th className="py-3.5 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100 text-sm">
+              <tbody className="divide-y divide-sand-border/70 text-sm">
                 {products.map((p) => {
                   const id = p._id || p.id;
                   const reg = Number(p.regularPrice ?? p.price ?? 0);
                   const disc = Number(p.discountedPrice ?? 0);
                   const stock = Number(p.stockQuantity ?? 0);
                   return (
-                    <tr key={id} className="hover:bg-[#FAF9F6]/60">
+                    <tr key={id} className="hover:bg-beige/30 transition-colors">
                       <td className="py-3.5 px-5">
                         <div className="flex items-center gap-3">
                           <img
                             src={p.image}
                             alt={p.name}
-                            className="w-11 h-11 rounded-xl object-cover bg-stone-100 shrink-0"
+                            className="w-11 h-11 rounded-xl object-cover bg-beige/60 shrink-0 border border-sand-border"
                           />
                           <div className="min-w-0">
-                            <p className="font-semibold text-[#1C1917] truncate max-w-52">
+                            <p className="font-semibold text-ink truncate max-w-52">
                               {p.name}
                             </p>
-                            <p className="text-xs text-[#57534E]">{p.storeName}</p>
+                            <p className="text-xs text-muted">{p.storeName}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 px-5 text-xs font-medium text-[#57534E]">
+                      <td className="py-3.5 px-5 text-xs font-medium text-muted">
                         {p.category}
                       </td>
-                      <td className="py-3.5 px-5 text-xs text-[#1C1917]">{p.unit}</td>
+                      <td className="py-3.5 px-5 text-xs text-ink">{p.unit}</td>
                       <td className="py-3.5 px-5">
-                        <span className="font-bold text-[#0F3D2E]">
+                        <span className="font-bold text-earthy">
                           ৳{(disc > 0 && disc < reg ? disc : reg).toFixed(2)}
                         </span>
                         {disc > 0 && disc < reg && (
-                          <span className="ml-1.5 text-xs text-stone-400 line-through">
+                          <span className="ml-1.5 text-xs text-muted/70 line-through">
                             ৳{reg.toFixed(2)}
                           </span>
                         )}
@@ -148,8 +148,8 @@ export default function MyStoreProducts() {
                             stock <= 0
                               ? 'bg-red-100 text-red-700'
                               : stock <= 5
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-burnt-tint text-earthy border border-burnt/25'
+                              : 'bg-olive-tint text-olive border border-olive/25'
                           }`}
                         >
                           {stock} left
@@ -167,7 +167,7 @@ export default function MyStoreProducts() {
                                 stockQuantity: p.stockQuantity ?? 0,
                               })
                             }
-                            className="p-2 rounded-lg border border-stone-200 text-[#0F3D2E] hover:bg-emerald-50 cursor-pointer"
+                            className="p-2 rounded-lg border border-sand-border text-earthy hover:bg-beige/70 cursor-pointer"
                             aria-label="Edit product"
                           >
                             <Edit3 className="w-4 h-4" />
@@ -175,7 +175,7 @@ export default function MyStoreProducts() {
                           <button
                             type="button"
                             onClick={() => handleDelete(p)}
-                            className="p-2 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer"
+                            className="p-2 rounded-lg border border-red-200 text-red-700 hover:bg-red-50 cursor-pointer"
                             aria-label="Delete product"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -193,17 +193,17 @@ export default function MyStoreProducts() {
 
       {/* Edit Modal */}
       {editing && (
-        <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#2E241B]/50 flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveEdit}
-            className="bg-white rounded-3xl border border-stone-200 max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"
+            className="bg-warm-card rounded-3xl border border-sand-border max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-heading text-xl font-bold text-[#0F3D2E]">Edit Product</h3>
+              <h3 className="font-heading text-xl font-bold text-earthy">Edit Product</h3>
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="p-1.5 rounded-lg hover:bg-stone-100"
+                className="p-1.5 rounded-lg hover:bg-beige/70 text-muted"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -211,23 +211,23 @@ export default function MyStoreProducts() {
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-semibold mb-1">Product Name</label>
+                <label className="block text-xs font-semibold text-ink mb-1">Product Name</label>
                 <input
                   type="text"
                   required
                   value={editing.name}
                   onChange={(e) => setEditing((p) => ({ ...p, name: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm"
+                  className="gb-input px-3.5 py-2.5 text-sm"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold mb-1">Category</label>
+                  <label className="block text-xs font-semibold text-ink mb-1">Category</label>
                   <select
                     value={editing.category}
                     onChange={(e) => setEditing((p) => ({ ...p, category: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm"
+                    className="gb-input px-3.5 py-2.5 text-sm"
                   >
                     {GROCERY_CATEGORIES.filter((c) => c !== 'All').map((cat) => (
                       <option key={cat} value={cat}>
@@ -237,20 +237,20 @@ export default function MyStoreProducts() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold mb-1">Unit</label>
+                  <label className="block text-xs font-semibold text-ink mb-1">Unit</label>
                   <input
                     type="text"
                     required
                     value={editing.unit}
                     onChange={(e) => setEditing((p) => ({ ...p, unit: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm"
+                    className="gb-input px-3.5 py-2.5 text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold mb-1">Price (৳)</label>
+                  <label className="block text-xs font-semibold text-ink mb-1">Price (৳)</label>
                   <input
                     type="number"
                     min="1"
@@ -258,11 +258,11 @@ export default function MyStoreProducts() {
                     required
                     value={editing.regularPrice}
                     onChange={(e) => setEditing((p) => ({ ...p, regularPrice: e.target.value }))}
-                    className="w-full px-3 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm"
+                    className="gb-input px-3 py-2.5 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold mb-1">Discounted (৳)</label>
+                  <label className="block text-xs font-semibold text-ink mb-1">Discounted (৳)</label>
                   <input
                     type="number"
                     min="0"
@@ -271,40 +271,40 @@ export default function MyStoreProducts() {
                     onChange={(e) =>
                       setEditing((p) => ({ ...p, discountedPrice: e.target.value }))
                     }
-                    className="w-full px-3 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm"
+                    className="gb-input px-3 py-2.5 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold mb-1">Stock Qty</label>
+                  <label className="block text-xs font-semibold text-ink mb-1">Stock Qty</label>
                   <input
                     type="number"
                     min="0"
                     required
                     value={editing.stockQuantity}
                     onChange={(e) => setEditing((p) => ({ ...p, stockQuantity: e.target.value }))}
-                    className="w-full px-3 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm"
+                    className="gb-input px-3 py-2.5 text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1">Image URL</label>
+                <label className="block text-xs font-semibold text-ink mb-1">Image URL</label>
                 <input
                   type="url"
                   required
                   value={editing.image}
                   onChange={(e) => setEditing((p) => ({ ...p, image: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm"
+                  className="gb-input px-3.5 py-2.5 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1">Description</label>
+                <label className="block text-xs font-semibold text-ink mb-1">Description</label>
                 <textarea
                   rows={3}
                   value={editing.description || ''}
                   onChange={(e) => setEditing((p) => ({ ...p, description: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm"
+                  className="gb-input px-3.5 py-2.5 text-sm"
                 />
               </div>
             </div>

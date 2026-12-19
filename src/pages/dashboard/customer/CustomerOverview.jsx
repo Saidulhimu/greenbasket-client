@@ -65,7 +65,7 @@ export default function CustomerOverview() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
-        <StatCard label="Total Orders" value={stats.totalOrders ?? 0} icon={ShoppingBag} />
+        <StatCard label="Total Orders" value={stats.totalOrders ?? 0} icon={ShoppingBag} tone="slate" />
         <StatCard
           label="Pending Orders"
           value={stats.pendingOrders ?? 0}
@@ -83,33 +83,40 @@ export default function CustomerOverview() {
           icon={XCircle}
           tone="red"
         />
-        <StatCard label="Recent Orders" value={recentOrders.length} icon={History} />
+        <StatCard label="Recent Orders" value={recentOrders.length} icon={History} tone="slate" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-xs">
-          <h3 className="font-heading text-lg font-bold text-[#0F3D2E] mb-4">
+        <div className="lg:col-span-5 bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-xs">
+          <h3 className="font-heading text-lg font-bold text-earthy mb-4">
             Order Activity Summary
           </h3>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E7E5E4" />
-                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#57534E' }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#57534E' }} />
-                <Tooltip />
-                <Bar dataKey="count" fill="#0F3D2E" radius={[8, 8, 0, 0]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5D7C3" />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#786B5D' }} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#786B5D' }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#FFFCF5',
+                    borderColor: '#E5D7C3',
+                    borderRadius: '12px',
+                    color: '#2E241B',
+                  }}
+                />
+                <Bar dataKey="count" fill="#70421F" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col">
+        <div className="lg:col-span-7 bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-heading text-lg font-bold text-[#0F3D2E]">Recent Orders</h3>
+            <h3 className="font-heading text-lg font-bold text-earthy">Recent Orders</h3>
             <Link
               to="/dashboard/customer/orders"
-              className="text-xs font-semibold text-[#16A34A] hover:underline"
+              className="text-xs font-semibold text-olive hover:underline"
             >
               View All Orders
             </Link>
@@ -127,25 +134,25 @@ export default function CustomerOverview() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-[#57534E]">
+                  <tr className="border-b border-sand-border text-[11px] font-bold uppercase tracking-wider text-muted">
                     <th className="py-2.5 pr-4">Order #</th>
                     <th className="py-2.5 px-4">Store</th>
                     <th className="py-2.5 px-4">Amount</th>
                     <th className="py-2.5 pl-4 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100">
+                <tbody className="divide-y divide-sand-border/70">
                   {recentOrders.map((o) => (
                     <tr key={o._id || o.orderNumber}>
-                      <td className="py-3 pr-4 font-mono text-xs font-semibold text-[#0F3D2E]">
+                      <td className="py-3 pr-4 font-mono text-xs font-semibold text-earthy">
                         {o.orderNumber}
                       </td>
-                      <td className="py-3 px-4 text-xs text-[#1C1917]">{o.storeName}</td>
-                      <td className="py-3 px-4 font-bold text-[#0F3D2E]">
+                      <td className="py-3 px-4 text-xs text-ink">{o.storeName}</td>
+                      <td className="py-3 px-4 font-bold text-earthy">
                         ৳{Number(o.totalAmount || 0).toFixed(2)}
                       </td>
                       <td className="py-3 pl-4 text-right">
-                        <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-[#0F3D2E]">
+                        <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-olive-tint text-olive border border-olive/20">
                           {o.orderStatus}
                         </span>
                       </td>

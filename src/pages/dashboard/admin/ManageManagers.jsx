@@ -59,17 +59,17 @@ export default function ManageManagers() {
   }
 
   return (
-    <div className="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-xs">
-      <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between">
+    <div className="bg-warm-card border border-sand-border rounded-2xl overflow-hidden shadow-xs">
+      <div className="px-6 py-4 border-b border-sand-border flex items-center justify-between">
         <div>
-          <h2 className="font-heading text-lg font-bold text-[#0F3D2E]">
+          <h2 className="font-heading text-lg font-bold text-earthy">
             Registered Store Managers
           </h2>
-          <p className="text-xs text-[#57534E]">
+          <p className="text-xs text-muted">
             Activate or deactivate store manager accounts across the platform.
           </p>
         </div>
-        <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#0F3D2E]">
+        <span className="px-3 py-1 rounded-full text-xs font-bold bg-olive-tint text-olive border border-olive/20">
           {managers.length} Managers
         </span>
       </div>
@@ -77,19 +77,19 @@ export default function ManageManagers() {
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#FAF9F6] border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-[#57534E]">
+            <tr className="bg-beige/55 border-b border-sand-border text-[11px] font-bold uppercase tracking-wider text-muted">
               <th className="py-3.5 px-6">Manager</th>
               <th className="py-3.5 px-6">Assigned Store</th>
               <th className="py-3.5 px-6">Account Status</th>
               <th className="py-3.5 px-6 text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-100 text-sm">
+          <tbody className="divide-y divide-sand-border/70 text-sm">
             {managers.map((m) => {
               const id = m._id || m.id;
               const isActive = m.status !== 'inactive';
               return (
-                <tr key={id} className="hover:bg-[#FAF9F6]/60">
+                <tr key={id} className="hover:bg-beige/30 transition-colors">
                   <td className="py-4 px-6">
                     <div className="flex items-center gap-3">
                       <UserAvatar
@@ -98,14 +98,14 @@ export default function ManageManagers() {
                         className="w-9 h-9 rounded-xl"
                       />
                       <div>
-                        <p className="font-semibold text-[#1C1917]">{m.name}</p>
-                        <p className="text-xs text-[#57534E]">{m.email}</p>
+                        <p className="font-semibold text-ink">{m.name}</p>
+                        <p className="text-xs text-muted">{m.email}</p>
                       </div>
                     </div>
                   </td>
                   <td className="py-4 px-6">
-                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0F3D2E]">
-                      <Store className="w-4 h-4 text-[#16A34A]" />
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-earthy">
+                      <Store className="w-4 h-4 text-olive" />
                       {m.storeName || 'Unassigned Store'}
                     </span>
                   </td>
@@ -113,7 +113,7 @@ export default function ManageManagers() {
                     <span
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${
                         isActive
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-olive-tint text-olive border border-olive/25'
                           : 'bg-red-100 text-red-700'
                       }`}
                     >
@@ -128,7 +128,7 @@ export default function ManageManagers() {
                       className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                         isActive
                           ? 'bg-red-50 text-red-700 hover:bg-red-100 border border-red-200'
-                          : 'bg-emerald-50 text-[#0F3D2E] hover:bg-emerald-100 border border-emerald-200'
+                          : 'bg-olive-tint text-olive hover:bg-olive/15 border border-olive/30'
                       }`}
                     >
                       {isActive ? (

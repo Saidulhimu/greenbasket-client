@@ -73,27 +73,27 @@ export default function LoginPage() {
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6"
+        className="w-full max-w-md bg-warm-card border border-sand-border rounded-3xl p-6 sm:p-8 shadow-sm space-y-6"
       >
         <div className="text-center space-y-1.5">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#16A34A]">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-olive">
             Member Access
           </p>
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[#0F3D2E]">
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-earthy">
             Sign in to GreenBasket
           </h1>
-          <p className="text-sm text-[#57534E]">
+          <p className="text-sm text-muted">
             Access fresh local stores, product details, and your dashboard.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="login-email" className="block text-xs font-semibold text-[#1C1917] mb-1.5">
+            <label htmlFor="login-email" className="block text-xs font-semibold text-ink mb-1.5">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="login-email"
                 type="email"
@@ -101,26 +101,26 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm focus:outline-none focus:border-[#0F3D2E]"
+                className="gb-input pl-10 pr-4 py-2.5 text-sm"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="login-password" className="text-xs font-semibold text-[#1C1917]">
+              <label htmlFor="login-password" className="text-xs font-semibold text-ink">
                 Password
               </label>
               <button
                 type="button"
                 onClick={() => setForgotOpen((v) => !v)}
-                className="text-xs font-semibold text-[#16A34A] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-olive hover:underline cursor-pointer"
               >
                 Forgot Password?
               </button>
             </div>
             <div className="relative">
-              <Lock className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="login-password"
                 type={showPassword ? 'text' : 'password'}
@@ -128,13 +128,13 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm focus:outline-none focus:border-[#0F3D2E]"
+                className="gb-input pl-10 pr-10 py-2.5 text-sm"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label="Toggle password visibility"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink cursor-pointer"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -159,9 +159,9 @@ export default function LoginPage() {
         {forgotOpen && (
           <form
             onSubmit={handleForgotSubmit}
-            className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5"
+            className="p-4 rounded-2xl bg-olive-tint border border-olive/25 space-y-2.5"
           >
-            <p className="text-xs font-semibold text-[#0F3D2E]">
+            <p className="text-xs font-semibold text-earthy">
               Reset your GreenBasket password
             </p>
             <div className="flex gap-2">
@@ -170,7 +170,7 @@ export default function LoginPage() {
                 value={resetEmail}
                 onChange={(e) => setResetEmail(e.target.value)}
                 placeholder="Enter your email"
-                className="flex-1 px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs focus:outline-none focus:border-[#0F3D2E]"
+                className="gb-input flex-1 px-3 py-2 text-xs"
               />
               <button type="submit" className="gb-btn-primary text-xs py-2 px-3">
                 Send
@@ -180,16 +180,16 @@ export default function LoginPage() {
         )}
 
         <div className="relative flex items-center py-1">
-          <div className="flex-grow border-t border-stone-200" />
-          <span className="shrink mx-3 text-xs font-medium text-[#57534E]">or</span>
-          <div className="flex-grow border-t border-stone-200" />
+          <div className="flex-grow border-t border-sand-border" />
+          <span className="shrink mx-3 text-xs font-medium text-muted">or</span>
+          <div className="flex-grow border-t border-sand-border" />
         </div>
 
         <GoogleSignInButton onSuccessRedirect={redirectUser} />
 
-        <p className="text-center text-sm text-[#57534E]">
+        <p className="text-center text-sm text-muted">
           New to GreenBasket?{' '}
-          <Link to="/register" className="font-bold text-[#0F3D2E] hover:text-[#16A34A]">
+          <Link to="/register" className="font-bold text-earthy hover:text-burnt">
             Create an account
           </Link>
         </p>

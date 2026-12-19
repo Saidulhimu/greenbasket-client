@@ -7,14 +7,14 @@ export default function NotFoundPage() {
 
   return (
     <div className="min-h-[75vh] gb-container flex flex-col items-center justify-center text-center py-16">
-      <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-[#0F3D2E] flex items-center justify-center mb-5">
+      <div className="w-16 h-16 rounded-2xl bg-olive-tint text-olive border border-olive/20 flex items-center justify-center mb-5">
         <SearchX className="w-8 h-8" />
       </div>
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#16A34A]">Error 404</p>
-      <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#0F3D2E] mt-2">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-burnt">Error 404</p>
+      <h1 className="font-heading text-3xl sm:text-5xl font-bold text-earthy mt-2">
         Aisle Not Found
       </h1>
-      <p className="text-sm sm:text-base text-[#57534E] max-w-md mt-3 leading-relaxed">
+      <p className="text-sm sm:text-base text-muted max-w-md mt-3 leading-relaxed">
         The GreenBasket page you are looking for does not exist or may have moved.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3 mt-7">

@@ -26,7 +26,7 @@ import StatCard from '../../../components/dashboard/StatCard';
 import { DashboardSkeleton } from '../../../components/common/LoadingScreen';
 import EmptyState from '../../../components/common/EmptyState';
 
-const PIE_COLORS = ['#0F3D2E', '#D97706', '#DC2626'];
+const PIE_COLORS = ['#5E7C3A', '#D9772B', '#B91C1C'];
 
 export default function ManagerOverview() {
   const [stats, setStats] = useState(null);
@@ -87,6 +87,7 @@ export default function ManagerOverview() {
           value={stats.totalProducts ?? 0}
           subtitle="In your assigned store"
           icon={Package}
+          tone="slate"
         />
         <StatCard
           label="Available Products"
@@ -113,6 +114,7 @@ export default function ManagerOverview() {
           value={stats.totalOrders ?? 0}
           subtitle="Assigned store orders"
           icon={ShoppingBag}
+          tone="slate"
         />
         <StatCard
           label="Pending Orders"
@@ -132,12 +134,13 @@ export default function ManagerOverview() {
           value={`৳${Number(stats.totalSales ?? 0).toLocaleString()}`}
           subtitle="Store revenue"
           icon={Banknote}
+          tone="amber"
         />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-xs">
-          <h3 className="font-heading text-lg font-bold text-[#0F3D2E] mb-4">
+        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-xs">
+          <h3 className="font-heading text-lg font-bold text-earthy mb-4">
             Inventory Health Breakdown
           </h3>
           <div className="h-72 w-full">
@@ -158,24 +161,38 @@ export default function ManagerOverview() {
                     <Cell key={entry.name} fill={PIE_COLORS[idx % PIE_COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#FFFCF5',
+                    borderColor: '#E5D7C3',
+                    borderRadius: '12px',
+                    color: '#2E241B',
+                  }}
+                />
               </PieChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-xs">
-          <h3 className="font-heading text-lg font-bold text-[#0F3D2E] mb-4">
+        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-xs">
+          <h3 className="font-heading text-lg font-bold text-earthy mb-4">
             Store Order Volume
           </h3>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={orderChartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E7E5E4" />
-                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#57534E' }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#57534E' }} />
-                <Tooltip />
-                <Bar dataKey="count" fill="#16A34A" radius={[8, 8, 0, 0]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5D7C3" />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#786B5D' }} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#786B5D' }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#FFFCF5',
+                    borderColor: '#E5D7C3',
+                    borderRadius: '12px',
+                    color: '#2E241B',
+                  }}
+                />
+                <Bar dataKey="count" fill="#5E7C3A" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

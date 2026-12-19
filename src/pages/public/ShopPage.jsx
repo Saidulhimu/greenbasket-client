@@ -112,38 +112,38 @@ export default function ShopPage() {
         className="flex flex-col md:flex-row md:items-end justify-between gap-4"
       >
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#16A34A]">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-olive">
             Fresh Marketplace
           </p>
           <h1 className="gb-section-heading text-3xl sm:text-4xl mt-1">Shop Groceries</h1>
-          <p className="text-sm text-[#57534E] mt-1.5">
+          <p className="text-sm text-muted mt-1.5">
             Search, filter by category or availability, and compare prices across local stores.
           </p>
         </div>
-        <p className="text-sm font-medium text-[#57534E]">
-          Showing <span className="font-bold text-[#0F3D2E]">{products.length}</span> of{' '}
-          <span className="font-bold text-[#0F3D2E]">{totalCount}</span> items
+        <p className="text-sm font-medium text-muted">
+          Showing <span className="font-bold text-earthy">{products.length}</span> of{' '}
+          <span className="font-bold text-earthy">{totalCount}</span> items
         </p>
       </motion.div>
 
       {/* Advanced Search & Filter Bar */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xs">
+      <div className="bg-warm-card border border-sand-border rounded-2xl p-4 sm:p-5 space-y-4 shadow-xs">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-5 relative">
-            <Search className="w-4 h-4 text-[#57534E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search products, stores, or ingredients..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm focus:outline-none focus:border-[#0F3D2E]"
+              className="gb-input pl-10 pr-9 py-2.5 text-sm"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={() => setSearchInput('')}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -158,7 +158,7 @@ export default function ShopPage() {
                 setPage(1);
               }}
               aria-label="Sort products"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm font-medium focus:outline-none focus:border-[#0F3D2E]"
+              className="gb-input px-3.5 py-2.5 text-sm font-medium"
             >
               <option value="newest">Sort: Newest Arrivals</option>
               <option value="price_asc">Price: Low to High</option>
@@ -176,8 +176,8 @@ export default function ShopPage() {
               }}
               className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                 discountedOnly
-                  ? 'bg-[#D97706] text-white border-[#D97706]'
-                  : 'bg-[#FAF9F6] text-[#1C1917] border-stone-200 hover:border-[#0F3D2E]'
+                  ? 'bg-burnt text-white border-burnt'
+                  : 'bg-cream text-ink border-sand-border hover:border-earthy'
               }`}
             >
               On Discount
@@ -190,8 +190,8 @@ export default function ShopPage() {
               }}
               className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                 inStockOnly
-                  ? 'bg-[#0F3D2E] text-white border-[#0F3D2E]'
-                  : 'bg-[#FAF9F6] text-[#1C1917] border-stone-200 hover:border-[#0F3D2E]'
+                  ? 'bg-olive text-warm-card border-olive'
+                  : 'bg-cream text-ink border-sand-border hover:border-earthy'
               }`}
             >
               In Stock Only
@@ -200,7 +200,7 @@ export default function ShopPage() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-3 py-2.5 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                className="px-3 py-2.5 rounded-xl text-xs font-semibold text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
               >
                 Reset
               </button>
@@ -210,8 +210,8 @@ export default function ShopPage() {
 
         {/* Category Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57534E] shrink-0 mr-1">
-            <SlidersHorizontal className="w-3.5 h-3.5" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted shrink-0 mr-1">
+            <SlidersHorizontal className="w-3.5 h-3.5 text-olive" />
             Category:
           </span>
           {GROCERY_CATEGORIES.map((cat) => (
@@ -224,8 +224,8 @@ export default function ShopPage() {
               }}
               className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                 category === cat
-                  ? 'bg-[#0F3D2E] text-white'
-                  : 'bg-[#FAF9F6] text-[#57534E] hover:bg-emerald-50 hover:text-[#0F3D2E] border border-stone-200'
+                  ? 'bg-earthy text-warm-card'
+                  : 'bg-cream text-muted hover:bg-beige hover:text-earthy border border-sand-border'
               }`}
             >
               {cat}
@@ -277,7 +277,7 @@ export default function ShopPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm font-semibold text-[#0F3D2E] disabled:opacity-40 hover:border-[#0F3D2E] cursor-pointer"
+                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-sand-border bg-warm-card text-sm font-semibold text-earthy disabled:opacity-40 hover:border-earthy cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
                 Prev
@@ -292,8 +292,8 @@ export default function ShopPage() {
                     onClick={() => setPage(pageNum)}
                     className={`w-10 h-10 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
                       page === pageNum
-                        ? 'bg-[#0F3D2E] text-white'
-                        : 'bg-white border border-stone-200 text-[#1C1917] hover:border-[#0F3D2E]'
+                        ? 'bg-earthy text-warm-card'
+                        : 'bg-warm-card border border-sand-border text-ink hover:border-earthy'
                     }`}
                   >
                     {pageNum}
@@ -305,7 +305,7 @@ export default function ShopPage() {
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm font-semibold text-[#0F3D2E] disabled:opacity-40 hover:border-[#0F3D2E] cursor-pointer"
+                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-sand-border bg-warm-card text-sm font-semibold text-earthy disabled:opacity-40 hover:border-earthy cursor-pointer"
               >
                 Next
                 <ChevronRight className="w-4 h-4" />

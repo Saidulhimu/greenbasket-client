@@ -60,7 +60,13 @@ export default function HomePage() {
         setOfferProducts(
           offerList.length > 0
             ? offerList
-            : featuredList.filter((p) => Number(p.discount || 0) > 0 || (p.discountedPrice > 0 && p.discountedPrice < (p.regularPrice || p.price))).slice(0, 4)
+            : featuredList
+                .filter(
+                  (p) =>
+                    Number(p.discount || 0) > 0 ||
+                    (p.discountedPrice > 0 && p.discountedPrice < (p.regularPrice || p.price))
+                )
+                .slice(0, 4)
         );
       } catch (err) {
         if (!mounted) return;
@@ -82,7 +88,7 @@ export default function HomePage() {
     <div className="space-y-20 pb-6">
       {/* 1. Hero Section with 3 Grocery-Themed Sliders */}
       <section className="gb-container pt-6">
-        <div className="relative rounded-3xl overflow-hidden bg-[#0F3D2E] text-white min-h-[460px] lg:min-h-[520px] flex items-center shadow-xl">
+        <div className="relative rounded-3xl overflow-hidden bg-[#4E2D14] text-cream min-h-[460px] lg:min-h-[520px] flex items-center shadow-xl border border-sand-border">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide.id}
@@ -97,7 +103,7 @@ export default function HomePage() {
                 alt={currentSlide.heading}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0F3D2E]/95 via-[#0F3D2E]/80 to-[#0F3D2E]/35" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#3D220E]/94 via-[#4E2D14]/82 to-[#4E2D14]/30" />
             </motion.div>
           </AnimatePresence>
 
@@ -111,31 +117,31 @@ export default function HomePage() {
                 transition={{ duration: 0.4 }}
                 className="space-y-5"
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-semibold text-emerald-200">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-olive/90 border border-white/20 text-xs font-semibold text-cream shadow-xs">
                   <span>{currentSlide.eyebrow}</span>
-                  <span className="w-1 h-1 rounded-full bg-emerald-300" />
-                  <span className="text-white">{currentSlide.badge}</span>
+                  <span className="w-1 h-1 rounded-full bg-beige" />
+                  <span className="text-warm-card font-bold">{currentSlide.badge}</span>
                 </div>
 
-                <h1 className="font-heading text-3xl sm:text-5xl font-bold leading-[1.12] tracking-tight text-white">
+                <h1 className="font-heading text-3xl sm:text-5xl font-bold leading-[1.12] tracking-tight text-warm-card">
                   {currentSlide.heading}
                 </h1>
 
-                <p className="text-base sm:text-lg text-emerald-100/90 leading-relaxed max-w-xl">
+                <p className="text-base sm:text-lg text-beige/95 leading-relaxed max-w-xl">
                   {currentSlide.description}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Link
                     to={currentSlide.ctaLink}
-                    className="inline-flex items-center gap-2 bg-[#16A34A] hover:bg-emerald-500 text-white font-semibold px-6 py-3.5 rounded-xl transition-all shadow-lg"
+                    className="gb-btn-accent px-6 py-3.5 text-sm shadow-lg"
                   >
                     {currentSlide.ctaLabel}
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     to="/register"
-                    className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-5 py-3.5 rounded-xl transition-colors"
+                    className="inline-flex items-center gap-2 bg-warm-card/15 hover:bg-warm-card/25 border border-beige/35 text-warm-card font-semibold px-5 py-3.5 rounded-xl transition-colors text-sm"
                   >
                     Open a Store Account
                   </Link>
@@ -154,7 +160,7 @@ export default function HomePage() {
                   onClick={() => setSlideIndex(idx)}
                   aria-label={`Go to slide ${idx + 1}`}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
-                    idx === slideIndex ? 'w-8 bg-[#4ADE80]' : 'w-2.5 bg-white/45 hover:bg-white/75'
+                    idx === slideIndex ? 'w-8 bg-burnt' : 'w-2.5 bg-beige/50 hover:bg-beige/85'
                   }`}
                 />
               ))}
@@ -166,7 +172,7 @@ export default function HomePage() {
                   setSlideIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
                 }
                 aria-label="Previous slide"
-                className="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-warm-card/15 hover:bg-warm-card/25 border border-beige/25 flex items-center justify-center text-warm-card transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -174,7 +180,7 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length)}
                 aria-label="Next slide"
-                className="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-warm-card/15 hover:bg-warm-card/25 border border-beige/25 flex items-center justify-center text-warm-card transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -193,17 +199,17 @@ export default function HomePage() {
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#16A34A]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-olive">
               Fresh Arrivals
             </p>
             <h2 className="gb-section-heading text-2xl sm:text-3xl mt-1">Featured Products</h2>
-            <p className="text-sm text-[#57534E] mt-1.5">
+            <p className="text-sm text-muted mt-1.5">
               Hand-picked grocery essentials live from our verified partner stores.
             </p>
           </div>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F3D2E] hover:text-[#16A34A] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-earthy hover:text-burnt transition-colors shrink-0"
           >
             Explore All Products
             <ArrowRight className="w-4 h-4" />
@@ -249,18 +255,18 @@ export default function HomePage() {
         transition={{ duration: 0.45 }}
         className="gb-container"
       >
-        <div className="bg-gradient-to-br from-emerald-50 via-[#FAF9F6] to-amber-50/70 border border-stone-200/80 rounded-3xl p-6 sm:p-10">
+        <div className="bg-beige/70 border border-sand-border rounded-3xl p-6 sm:p-10 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D97706]">
-                Limited-Time Markdowns
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-burnt">
+                Limited-Time Harvest Savings
               </p>
               <h2 className="gb-section-heading text-2xl sm:text-3xl mt-1">Special Offers</h2>
-              <p className="text-sm text-[#57534E] mt-1.5">
+              <p className="text-sm text-muted mt-1.5">
                 Active store discounts updated directly from our marketplace catalog.
               </p>
             </div>
-            <Link to="/shop?discounted=true" className="gb-btn-primary text-sm shrink-0">
+            <Link to="/shop?discounted=true" className="gb-btn-accent text-sm shrink-0">
               Shop Offers
               <ArrowRight className="w-4 h-4" />
             </Link>
@@ -296,38 +302,38 @@ export default function HomePage() {
                   <motion.div
                     key={product._id || product.id}
                     whileHover={{ y: -4 }}
-                    className="bg-white rounded-2xl border border-amber-200/80 overflow-hidden flex flex-col h-full shadow-sm"
+                    className="bg-warm-card rounded-2xl border border-sand-border overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(112,66,31,0.06)]"
                   >
-                    <div className="relative aspect-[4/3] bg-stone-100 overflow-hidden">
+                    <div className="relative aspect-[4/3] bg-beige/60 overflow-hidden">
                       <img
                         src={product.image}
                         alt={product.name}
                         loading="lazy"
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold bg-[#D97706] text-white">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold bg-burnt text-white shadow-xs">
                         Save {pct}%
                       </span>
                     </div>
                     <div className="p-4 flex-1 flex flex-col">
-                      <p className="text-xs text-[#57534E] font-medium truncate">
+                      <p className="text-xs text-muted font-medium truncate">
                         {product.storeName} · {product.unit}
                       </p>
-                      <h3 className="font-semibold text-base text-[#1C1917] mt-1 line-clamp-2 min-h-[2.75rem]">
+                      <h3 className="font-semibold text-base text-ink mt-1 line-clamp-2 min-h-[2.75rem]">
                         {product.name}
                       </h3>
-                      <div className="mt-auto pt-4 flex items-center justify-between gap-2">
+                      <div className="mt-auto pt-4 border-t border-sand-border/70 flex items-center justify-between gap-2">
                         <div>
-                          <span className="text-lg font-bold text-[#0F3D2E]">
+                          <span className="text-lg font-bold text-earthy">
                             ৳{discounted.toFixed(2)}
                           </span>
-                          <span className="ml-2 text-xs text-stone-400 line-through">
+                          <span className="ml-2 text-xs text-muted/70 line-through">
                             ৳{regular.toFixed(2)}
                           </span>
                         </div>
                         <Link
                           to={`/products/${product._id || product.id}`}
-                          className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0F3D2E] text-white hover:bg-[#0B2E22] transition-colors"
+                          className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-earthy text-warm-card hover:bg-earthy-hover transition-colors"
                         >
                           Shop Now
                         </Link>
@@ -350,13 +356,13 @@ export default function HomePage() {
         className="gb-container"
       >
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#16A34A]">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-olive">
             The GreenBasket Promise
           </p>
           <h2 className="gb-section-heading text-2xl sm:text-3xl mt-1">
             Why Choose GreenBasket?
           </h2>
-          <p className="text-sm text-[#57534E] mt-2">
+          <p className="text-sm text-muted mt-2">
             Built for households who value freshness and local grocery stores that value efficiency.
           </p>
         </div>
@@ -368,13 +374,13 @@ export default function HomePage() {
               <motion.div
                 key={item.key}
                 whileHover={{ y: -4 }}
-                className="bg-white border border-stone-200 rounded-2xl p-6 flex flex-col h-full shadow-xs"
+                className="bg-warm-card border border-sand-border rounded-2xl p-6 flex flex-col h-full shadow-[0_3px_14px_rgba(112,66,31,0.06)]"
               >
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#0F3D2E] flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-olive-tint text-olive border border-olive/20 flex items-center justify-center mb-4">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="font-heading text-lg font-bold text-[#0F3D2E]">{item.title}</h3>
-                <p className="text-sm text-[#57534E] mt-2 leading-relaxed">{item.description}</p>
+                <h3 className="font-heading text-lg font-bold text-earthy">{item.title}</h3>
+                <p className="text-sm text-muted mt-2 leading-relaxed">{item.description}</p>
               </motion.div>
             );
           })}
@@ -391,14 +397,14 @@ export default function HomePage() {
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#16A34A]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-olive">
               Curated Aisles
             </p>
             <h2 className="gb-section-heading text-2xl sm:text-3xl mt-1">Shop by Category</h2>
           </div>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F3D2E] hover:text-[#16A34A]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-earthy hover:text-burnt"
           >
             View All Aisles
             <ArrowRight className="w-4 h-4" />
@@ -410,9 +416,9 @@ export default function HomePage() {
             <Link
               key={cat.name}
               to={`/shop?category=${encodeURIComponent(cat.name)}`}
-              className="group bg-white border border-stone-200 rounded-2xl overflow-hidden flex flex-col h-full hover:border-[#0F3D2E] transition-colors"
+              className="group bg-warm-card border border-sand-border rounded-2xl overflow-hidden flex flex-col h-full hover:border-earthy transition-colors shadow-[0_3px_14px_rgba(112,66,31,0.06)]"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-stone-100">
+              <div className="aspect-[4/3] overflow-hidden bg-beige/60">
                 <img
                   src={cat.image}
                   alt={cat.name}
@@ -422,10 +428,10 @@ export default function HomePage() {
               </div>
               <div className="p-4 flex items-center justify-between gap-2">
                 <div>
-                  <h3 className="font-heading text-base font-bold text-[#0F3D2E]">{cat.name}</h3>
-                  <p className="text-xs text-[#57534E] mt-0.5">{cat.subtitle}</p>
+                  <h3 className="font-heading text-base font-bold text-earthy">{cat.name}</h3>
+                  <p className="text-xs text-muted mt-0.5">{cat.subtitle}</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#0F3D2E] group-hover:translate-x-1 transition-transform shrink-0" />
+                <ArrowRight className="w-4 h-4 text-earthy group-hover:translate-x-1 transition-transform shrink-0" />
               </div>
             </Link>
           ))}
@@ -440,16 +446,16 @@ export default function HomePage() {
         transition={{ duration: 0.45 }}
         className="gb-container"
       >
-        <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-10">
+        <div className="bg-warm-card border border-sand-border rounded-3xl p-6 sm:p-10 shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#16A34A]">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-olive">
                 Seamless Ordering Workflow
               </p>
               <h2 className="gb-section-heading text-2xl sm:text-3xl">
                 How GreenBasket Works
               </h2>
-              <p className="text-sm text-[#57534E] leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 From exploring trusted local grocery stores to live order tracking, every step is
                 designed for speed, clarity, and reliability.
               </p>
@@ -457,7 +463,7 @@ export default function HomePage() {
                 <Link to="/shop" className="gb-btn-primary text-sm">
                   Start Shopping
                 </Link>
-                <Link to="/register" className="gb-btn-secondary text-sm">
+                <Link to="/register" className="gb-btn-olive text-sm">
                   <Store className="w-4 h-4" />
                   Join as Store Manager
                 </Link>
@@ -468,15 +474,15 @@ export default function HomePage() {
               {HOW_IT_WORKS_STEPS.map((item) => (
                 <div
                   key={item.step}
-                  className="p-5 rounded-2xl bg-[#FAF9F6] border border-stone-200/80 flex flex-col h-full"
+                  className="p-5 rounded-2xl bg-beige/45 border border-sand-border flex flex-col h-full"
                 >
-                  <span className="text-xs font-bold text-[#16A34A] tracking-widest">
+                  <span className="text-xs font-bold text-burnt tracking-widest">
                     STEP {item.step}
                   </span>
-                  <h3 className="font-heading text-base font-bold text-[#0F3D2E] mt-1.5">
+                  <h3 className="font-heading text-base font-bold text-earthy mt-1.5">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#57534E] mt-1.5 leading-relaxed">
+                  <p className="text-xs text-muted mt-1.5 leading-relaxed">
                     {item.description}
                   </p>
                 </div>

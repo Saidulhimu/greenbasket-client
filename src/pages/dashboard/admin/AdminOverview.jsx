@@ -93,6 +93,7 @@ export default function AdminOverview() {
           value={stats.totalStoreManagers ?? 0}
           subtitle="Grocery store partners"
           icon={UserCheck}
+          tone="slate"
         />
         <StatCard
           label="Total Stores"
@@ -105,6 +106,7 @@ export default function AdminOverview() {
           value={stats.totalProducts ?? 0}
           subtitle="Listed grocery items"
           icon={Package}
+          tone="slate"
         />
         <StatCard
           label="Total Orders"
@@ -130,12 +132,13 @@ export default function AdminOverview() {
           value={`৳${Number(stats.totalRevenue ?? 0).toLocaleString()}`}
           subtitle="From successful payments"
           icon={Banknote}
+          tone="amber"
         />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-xs">
-          <h3 className="font-heading text-lg font-bold text-[#0F3D2E] mb-4">
+        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-xs">
+          <h3 className="font-heading text-lg font-bold text-earthy mb-4">
             Revenue Trend (Successful Payments)
           </h3>
           <div className="h-72 w-full">
@@ -143,18 +146,25 @@ export default function AdminOverview() {
               <AreaChart data={revenueChartData}>
                 <defs>
                   <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#16A34A" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#16A34A" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#5E7C3A" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#5E7C3A" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E7E5E4" />
-                <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#57534E' }} />
-                <YAxis tick={{ fontSize: 12, fill: '#57534E' }} />
-                <Tooltip />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5D7C3" />
+                <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#786B5D' }} />
+                <YAxis tick={{ fontSize: 12, fill: '#786B5D' }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#FFFCF5',
+                    borderColor: '#E5D7C3',
+                    borderRadius: '12px',
+                    color: '#2E241B',
+                  }}
+                />
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#0F3D2E"
+                  stroke="#5E7C3A"
                   strokeWidth={2.5}
                   fillOpacity={1}
                   fill="url(#revGrad)"
@@ -164,18 +174,25 @@ export default function AdminOverview() {
           </div>
         </div>
 
-        <div className="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-xs">
-          <h3 className="font-heading text-lg font-bold text-[#0F3D2E] mb-4">
+        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-xs">
+          <h3 className="font-heading text-lg font-bold text-earthy mb-4">
             Order Fulfillment Breakdown
           </h3>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={orderBreakdown}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E7E5E4" />
-                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#57534E' }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#57534E' }} />
-                <Tooltip />
-                <Bar dataKey="count" fill="#0F3D2E" radius={[8, 8, 0, 0]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5D7C3" />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#786B5D' }} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#786B5D' }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#FFFCF5',
+                    borderColor: '#E5D7C3',
+                    borderRadius: '12px',
+                    color: '#2E241B',
+                  }}
+                />
+                <Bar dataKey="count" fill="#70421F" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -34,17 +34,17 @@ export default function ManageTransactions() {
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+      <div className="bg-warm-card border border-sand-border rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
         <div>
-          <h2 className="font-heading text-lg font-bold text-[#0F3D2E]">
+          <h2 className="font-heading text-lg font-bold text-earthy">
             Payment Transactions
           </h2>
-          <p className="text-xs text-[#57534E]">
+          <p className="text-xs text-muted">
             Inspect all online & cash payment records across orders.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {['All', 'Paid', 'Unpaid', 'Failed'].map((status) => (
             <button
               key={status}
@@ -52,8 +52,8 @@ export default function ManageTransactions() {
               onClick={() => setStatusFilter(status)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                 statusFilter === status
-                  ? 'bg-[#0F3D2E] text-white'
-                  : 'bg-[#FAF9F6] border border-stone-200 text-[#57534E] hover:border-[#0F3D2E]'
+                  ? 'bg-earthy text-warm-card'
+                  : 'bg-cream border border-sand-border text-muted hover:border-earthy hover:text-earthy'
               }`}
             >
               {status}
@@ -77,11 +77,11 @@ export default function ManageTransactions() {
           onAction={statusFilter !== 'All' ? () => setStatusFilter('All') : undefined}
         />
       ) : (
-        <div className="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-xs">
+        <div className="bg-warm-card border border-sand-border rounded-2xl overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#FAF9F6] border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-[#57534E]">
+                <tr className="bg-beige/55 border-b border-sand-border text-[11px] font-bold uppercase tracking-wider text-muted">
                   <th className="py-3.5 px-6">Transaction ID</th>
                   <th className="py-3.5 px-6">Order Number</th>
                   <th className="py-3.5 px-6">Customer</th>
@@ -90,39 +90,42 @@ export default function ManageTransactions() {
                   <th className="py-3.5 px-6">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100 text-sm">
+              <tbody className="divide-y divide-sand-border/70 text-sm">
                 {transactions.map((tx) => {
                   const isPaid = tx.paymentStatus === 'Paid';
                   const isFailed = tx.paymentStatus === 'Failed';
                   return (
-                    <tr key={tx._id || tx.transactionId} className="hover:bg-[#FAF9F6]/60">
-                      <td className="py-4 px-6 font-mono text-xs font-semibold text-[#0F3D2E]">
+                    <tr
+                      key={tx._id || tx.transactionId}
+                      className="hover:bg-beige/30 transition-colors"
+                    >
+                      <td className="py-4 px-6 font-mono text-xs font-semibold text-earthy">
                         {tx.transactionId || 'N/A'}
                       </td>
-                      <td className="py-4 px-6 font-semibold text-[#1C1917]">
+                      <td className="py-4 px-6 font-semibold text-ink">
                         {tx.orderNumber}
                       </td>
                       <td className="py-4 px-6">
-                        <p className="font-medium text-[#1C1917]">{tx.customerName || 'Customer'}</p>
-                        <p className="text-xs text-[#57534E]">{tx.customerEmail}</p>
+                        <p className="font-medium text-ink">{tx.customerName || 'Customer'}</p>
+                        <p className="text-xs text-muted">{tx.customerEmail}</p>
                       </td>
-                      <td className="py-4 px-6 font-bold text-[#0F3D2E]">
+                      <td className="py-4 px-6 font-bold text-earthy">
                         ৳{Number(tx.amount || 0).toFixed(2)}
                       </td>
                       <td className="py-4 px-6">
                         <span
                           className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
                             isPaid
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-olive-tint text-olive border border-olive/25'
                               : isFailed
                               ? 'bg-red-100 text-red-700'
-                              : 'bg-amber-100 text-amber-800'
+                              : 'bg-burnt-tint text-earthy border border-burnt/25'
                           }`}
                         >
                           {tx.paymentStatus}
                         </span>
                       </td>
-                      <td className="py-4 px-6 text-xs text-[#57534E]">
+                      <td className="py-4 px-6 text-xs text-muted">
                         {tx.createdAt ? new Date(tx.createdAt).toLocaleDateString() : '-'}
                       </td>
                     </tr>
