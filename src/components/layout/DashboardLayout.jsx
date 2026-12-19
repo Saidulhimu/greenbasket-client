@@ -154,16 +154,18 @@ export default function DashboardLayout({ title, navItems = [] }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <Link
-              to={user?.role === 'customer' ? '/dashboard/customer/cart' : '/cart'}
-              className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-semibold text-[#0F3D2E] hover:bg-emerald-50"
-            >
-              <ShoppingCart className="w-4 h-4" />
-              <span className="hidden sm:inline">Cart</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-[#16A34A] text-white text-[10px]">
-                {cartCount}
-              </span>
-            </Link>
+            {user?.role === 'customer' && (
+              <Link
+                to="/dashboard/customer/cart"
+                className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-semibold text-[#0F3D2E] hover:bg-emerald-50"
+              >
+                <ShoppingCart className="w-4 h-4" />
+                <span className="hidden sm:inline">Cart</span>
+                <span className="px-1.5 py-0.5 rounded-full bg-[#16A34A] text-white text-[10px]">
+                  {cartCount}
+                </span>
+              </Link>
+            )}
             <div className="hidden sm:flex items-center gap-2.5">
               <UserAvatar
                 src={user?.photoURL}

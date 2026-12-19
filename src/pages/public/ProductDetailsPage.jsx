@@ -13,12 +13,15 @@ import {
 } from 'lucide-react';
 import api, { getErrorMessage } from '../../lib/api';
 import { useCart } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
 import EmptyState from '../../components/common/EmptyState';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart } = useCart();
+  const { user } = useAuth();
+  const isNonCustomer = Boolean(user?.role && user.role !== 'customer');
 
   const [product, setProduct] = useState(null);
   const [quantity, setQuantity] = useState(1);
@@ -199,11 +202,20 @@ export default function ProductDetailsPage() {
           </div>
 
           <div className="pt-4 border-t border-stone-200 space-y-4">
+            {isNonCustomer && (
+              <div className="px-4 py-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-medium text-amber-900">
+                You are signed in as{' '}
+                <span className="font-bold uppercase">
+                  {user?.role === 'manager' ? 'Store Manager' : user?.role}
+                </span>
+                . Only Customer accounts can add groceries to cart and place orders.
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-4">
               <div className="inline-flex items-center border border-stone-300 rounded-xl bg-white">
                 <button
                   type="button"
-                  disabled={quantity <= 1 || isOutOfStock}
+                  disabled={quantity <= 1 || isOutOfStock || isNonCustomer}
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   className="p-3 text-[#0F3D2E] hover:bg-stone-50 disabled:opacity-40 cursor-pointer"
                   aria-label="Decrease quantity"
@@ -213,7 +225,7 @@ export default function ProductDetailsPage() {
                 <span className="px-4 text-sm font-bold text-[#1C1917]">{quantity}</span>
                 <button
                   type="button"
-                  disabled={quantity >= stock || isOutOfStock}
+                  disabled={quantity >= stock || isOutOfStock || isNonCustomer}
                   onClick={() => setQuantity((q) => Math.min(stock, q + 1))}
                   className="p-3 text-[#0F3D2E] hover:bg-stone-50 disabled:opacity-40 cursor-pointer"
                   aria-label="Increase quantity"
@@ -224,15 +236,15 @@ export default function ProductDetailsPage() {
 
               <button
                 type="button"
-                disabled={isOutOfStock}
+                disabled={isOutOfStock || isNonCustomer}
                 onClick={handleAdd}
                 className="gb-btn-primary flex-1 min-w-[180px]"
               >
                 <ShoppingBag className="w-4 h-4" />
-                {isOutOfStock ? 'Out of Stock' : 'Add to Cart'}
+                {isOutOfStock ? 'Out of Stock' : isNonCustomer ? 'Customer Account Only' : 'Add to Cart'}
               </button>
 
-              {!isOutOfStock && (
+              {!isOutOfStock && !isNonCustomer && (
                 <button
                   type="button"
                   onClick={handleAddAndCheckout}

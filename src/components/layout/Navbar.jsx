@@ -70,18 +70,20 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <Link
-            to={user?.role === 'customer' ? '/dashboard/customer/cart' : '/cart'}
-            aria-label="Shopping Cart"
-            className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-stone-200 bg-white text-[#0F3D2E] hover:border-[#0F3D2E] transition-colors"
-          >
-            <ShoppingCart className="w-5 h-5" />
-            {cartCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-[#16A34A] text-white text-[11px] font-bold flex items-center justify-center shadow">
-                {cartCount}
-              </span>
-            )}
-          </Link>
+          {(!isAuthenticated || user?.role === 'customer') && (
+            <Link
+              to={user?.role === 'customer' ? '/dashboard/customer/cart' : '/cart'}
+              aria-label="Shopping Cart"
+              className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-stone-200 bg-white text-[#0F3D2E] hover:border-[#0F3D2E] transition-colors"
+            >
+              <ShoppingCart className="w-5 h-5" />
+              {cartCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-[#16A34A] text-white text-[11px] font-bold flex items-center justify-center shadow">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+          )}
 
           {!isAuthenticated ? (
             <div className="hidden md:flex items-center gap-2">

@@ -31,28 +31,36 @@ const getEffectiveUnitPrice = (item) => {
 export function CartProvider({ children }) {
   const { user, isAuthenticated } = useAuth();
   const userId = user?._id || user?.id || null;
+  const isCustomer = !user?.role || user?.role === 'customer';
 
-  const [items, setItems] = useState(() => readStoredCart(userId));
+  const [items, setItems] = useState(() => (isCustomer ? readStoredCart(userId) : []));
 
   // Sync cart items whenever user logs in, logs out, or switches accounts
   useEffect(() => {
-    if (!isAuthenticated || !userId) {
+    if (!isAuthenticated || !userId || !isCustomer) {
       setItems([]);
       return;
     }
     setItems(readStoredCart(userId));
-  }, [isAuthenticated, userId]);
+  }, [isAuthenticated, userId, isCustomer]);
 
   useEffect(() => {
     const key = getCartStorageKey(userId);
-    if (!isAuthenticated || !key) return;
+    if (!isAuthenticated || !key || !isCustomer) return;
     localStorage.setItem(key, JSON.stringify(items));
-  }, [items, isAuthenticated, userId]);
+  }, [items, isAuthenticated, userId, isCustomer]);
 
   const addToCart = useCallback(
     (product, quantity = 1) => {
       if (!isAuthenticated || !userId) {
         toast.error('Please log in to add items to your cart.');
+        return false;
+      }
+
+      if (!isCustomer) {
+        toast.error(
+          'Only Customer accounts can add items to cart and checkout. Please sign in as a Normal User to shop.'
+        );
         return false;
       }
 
@@ -95,7 +103,7 @@ export function CartProvider({ children }) {
       toast.success(`${product.name} added to your cart`);
       return true;
     },
-    [isAuthenticated, userId]
+    [isAuthenticated, isCustomer, userId]
   );
 
   const updateQuantity = useCallback((productId, nextQuantity) => {
@@ -155,7 +163,7 @@ export function CartProvider({ children }) {
       value={{
         items,
         userId,
-        cartCount: isAuthenticated ? summary.totalQuantity : 0,
+        cartCount: isAuthenticated && isCustomer ? summary.totalQuantity : 0,
         summary,
         addToCart,
         updateQuantity,
