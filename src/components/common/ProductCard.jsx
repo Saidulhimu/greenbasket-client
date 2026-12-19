@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ShoppingBag, Store, ArrowRight } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
@@ -11,6 +11,7 @@ export default function ProductCard({ product, mode = 'featured' }) {
   const location = useLocation();
 
   const id = product._id || product.id;
+  const detailsPath = `/products/${id}`;
   const regularPrice = Number(product.regularPrice ?? product.price ?? 0);
   const discountedPrice = Number(product.discountedPrice ?? 0);
   const discountPct = Number(product.discount ?? 0);
@@ -34,11 +35,33 @@ export default function ProductCard({ product, mode = 'featured' }) {
     ? 'Low Stock'
     : 'In Stock';
 
+  const handleCardOpen = () => {
+    navigate(detailsPath);
+  };
+
+  const handleAddToCart = (e) => {
+    e.stopPropagation();
+    const ok = addToCart(product, 1);
+    if (!ok && !isAuthenticated) {
+      navigate('/login', { state: { from: location } });
+    }
+  };
+
   return (
     <motion.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className="bg-warm-card rounded-2xl border border-sand-border overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(112,66,31,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(112,66,31,0.18)] transition-shadow"
+      onClick={handleCardOpen}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleCardOpen();
+        }
+      }}
+      tabIndex={0}
+      role="link"
+      aria-label={`View details for ${product.name}`}
+      className="group bg-warm-card rounded-2xl border border-sand-border overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(112,66,31,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(112,66,31,0.18)] hover:border-earthy/50 transition-all cursor-pointer"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-beige/60">
         <img
@@ -48,10 +71,10 @@ export default function ProductCard({ product, mode = 'featured' }) {
           }
           alt={product.name}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
 
-        <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+        <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 max-w-[65%]">
           <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-warm-card/95 text-earthy border border-sand-border shadow-xs">
             {product.category}
           </span>
@@ -81,17 +104,22 @@ export default function ProductCard({ product, mode = 'featured' }) {
           <span className="truncate">{product.storeName || 'GreenBasket Market'}</span>
         </div>
 
-        <h3 className="font-semibold text-base text-ink leading-snug line-clamp-2 min-h-[2.75rem]">
+        <h3 className="font-semibold text-base text-ink group-hover:text-earthy transition-colors leading-snug line-clamp-2 min-h-[2.75rem]">
           {product.name}
         </h3>
 
-        <p className="text-xs text-muted mt-1">
-          Unit: <span className="font-semibold text-ink">{product.unit || '1 kg'}</span>
-        </p>
+        <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-muted">
+          <span>
+            Unit: <span className="font-semibold text-ink">{product.unit || '1 kg'}</span>
+          </span>
+          <span className="text-[11px] font-semibold text-olive group-hover:underline">
+            View details
+          </span>
+        </div>
 
-        <div className="mt-auto pt-4 border-t border-sand-border/80 flex items-center justify-between gap-2">
-          <div className="flex flex-col">
-            <div className="flex items-baseline gap-1.5">
+        <div className="mt-auto pt-3.5 border-t border-sand-border/80 space-y-3">
+          <div className="flex items-baseline justify-between gap-2">
+            <div className="flex items-baseline gap-2 flex-wrap">
               <span className="text-lg font-bold text-earthy">৳{finalPrice.toFixed(2)}</span>
               {hasDiscount && (
                 <span className="text-xs text-muted/70 line-through">
@@ -102,36 +130,27 @@ export default function ProductCard({ product, mode = 'featured' }) {
           </div>
 
           {mode === 'shop' ? (
-            <Link
-              to={`/products/${id}`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-earthy text-warm-card hover:bg-earthy-hover transition-colors shrink-0"
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleCardOpen();
+              }}
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-earthy text-warm-card hover:bg-earthy-hover transition-colors cursor-pointer"
             >
               View Details
               <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            </button>
           ) : (
-            <div className="flex items-center gap-1.5">
-              <Link
-                to={`/products/${id}`}
-                className="px-2.5 py-2 rounded-xl text-xs font-semibold border border-sand-border text-earthy hover:bg-beige/70 transition-colors"
-              >
-                Details
-              </Link>
-              <button
-                type="button"
-                disabled={isOutOfStock}
-                onClick={() => {
-                  const ok = addToCart(product, 1);
-                  if (!ok && !isAuthenticated) {
-                    navigate('/login', { state: { from: location } });
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-earthy text-warm-card hover:bg-earthy-hover disabled:bg-beige disabled:text-muted disabled:cursor-not-allowed transition-colors cursor-pointer"
-              >
-                <ShoppingBag className="w-3.5 h-3.5" />
-                Add
-              </button>
-            </div>
+            <button
+              type="button"
+              disabled={isOutOfStock}
+              onClick={handleAddToCart}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-earthy text-warm-card hover:bg-earthy-hover disabled:bg-beige disabled:text-muted disabled:cursor-not-allowed transition-colors cursor-pointer"
+            >
+              <ShoppingBag className="w-3.5 h-3.5" />
+              {isOutOfStock ? 'Out of Stock' : 'Add to Cart'}
+            </button>
           )}
         </div>
       </div>

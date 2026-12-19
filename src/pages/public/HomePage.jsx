@@ -299,47 +299,50 @@ export default function HomePage() {
                   (regular > 0 ? Math.round(((regular - discounted) / regular) * 100) : 0);
 
                 return (
-                  <motion.div
+                  <Link
                     key={product._id || product.id}
-                    whileHover={{ y: -4 }}
-                    className="bg-warm-card rounded-2xl border border-sand-border overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(112,66,31,0.06)]"
+                    to={`/products/${product._id || product.id}`}
+                    className="block h-full"
                   >
-                    <div className="relative aspect-[4/3] bg-beige/60 overflow-hidden">
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold bg-burnt text-white shadow-xs">
-                        Save {pct}%
-                      </span>
-                    </div>
-                    <div className="p-4 flex-1 flex flex-col">
-                      <p className="text-xs text-muted font-medium truncate">
-                        {product.storeName} · {product.unit}
-                      </p>
-                      <h3 className="font-semibold text-base text-ink mt-1 line-clamp-2 min-h-[2.75rem]">
-                        {product.name}
-                      </h3>
-                      <div className="mt-auto pt-4 border-t border-sand-border/70 flex items-center justify-between gap-2">
-                        <div>
-                          <span className="text-lg font-bold text-earthy">
-                            ৳{discounted.toFixed(2)}
-                          </span>
-                          <span className="ml-2 text-xs text-muted/70 line-through">
-                            ৳{regular.toFixed(2)}
+                    <motion.div
+                      whileHover={{ y: -4 }}
+                      className="group bg-warm-card rounded-2xl border border-sand-border hover:border-earthy/50 overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(112,66,31,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(112,66,31,0.18)] transition-all"
+                    >
+                      <div className="relative aspect-[4/3] bg-beige/60 overflow-hidden">
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold bg-burnt text-white shadow-xs">
+                          Save {pct}%
+                        </span>
+                      </div>
+                      <div className="p-4 flex-1 flex flex-col">
+                        <p className="text-xs text-muted font-medium truncate">
+                          {product.storeName} · {product.unit}
+                        </p>
+                        <h3 className="font-semibold text-base text-ink group-hover:text-earthy transition-colors mt-1 line-clamp-2 min-h-[2.75rem]">
+                          {product.name}
+                        </h3>
+                        <div className="mt-auto pt-3.5 border-t border-sand-border/70 space-y-3">
+                          <div className="flex items-baseline gap-2">
+                            <span className="text-lg font-bold text-earthy">
+                              ৳{discounted.toFixed(2)}
+                            </span>
+                            <span className="text-xs text-muted/70 line-through">
+                              ৳{regular.toFixed(2)}
+                            </span>
+                          </div>
+                          <span className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-earthy text-warm-card group-hover:bg-earthy-hover transition-colors">
+                            Shop Now
+                            <ArrowRight className="w-3.5 h-3.5" />
                           </span>
                         </div>
-                        <Link
-                          to={`/products/${product._id || product.id}`}
-                          className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-earthy text-warm-card hover:bg-earthy-hover transition-colors"
-                        >
-                          Shop Now
-                        </Link>
                       </div>
-                    </div>
-                  </motion.div>
+                    </motion.div>
+                  </Link>
                 );
               })}
             </div>
