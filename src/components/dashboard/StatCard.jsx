@@ -1,26 +1,27 @@
-export default function StatCard({ label, value, subtitle, icon: Icon, tone = 'emerald' }) {
+export default function StatCard({ label, value, subtitle, icon: Icon, tone = 'olive' }) {
   const toneStyles = {
-    emerald: 'bg-emerald-50 text-[#0F3D2E]',
-    amber: 'bg-amber-50 text-[#D97706]',
-    red: 'bg-red-50 text-red-600',
-    slate: 'bg-stone-100 text-[#1C1917]',
+    olive: 'bg-olive-tint text-olive border border-olive/20',
+    emerald: 'bg-olive-tint text-olive border border-olive/20',
+    amber: 'bg-burnt-tint text-burnt border border-burnt/25',
+    red: 'bg-red-50 text-red-700 border border-red-200',
+    slate: 'bg-beige/70 text-earthy border border-sand-border',
   };
 
   return (
-    <div className="bg-white border border-stone-200 rounded-2xl p-5 flex items-start justify-between gap-3 shadow-xs">
+    <div className="bg-warm-card border border-sand-border rounded-2xl p-5 flex items-start justify-between gap-3 shadow-[0_3px_14px_rgba(112,66,31,0.05)]">
       <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#57534E] truncate">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted truncate">
           {label}
         </p>
-        <p className="font-heading text-2xl sm:text-3xl font-bold text-[#0F3D2E] mt-1.5">
+        <p className="font-heading text-2xl sm:text-3xl font-bold text-earthy mt-1.5">
           {value}
         </p>
-        {subtitle && <p className="text-xs text-[#57534E] mt-1 truncate">{subtitle}</p>}
+        {subtitle && <p className="text-xs text-muted mt-1 truncate">{subtitle}</p>}
       </div>
       {Icon && (
         <div
           className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
-            toneStyles[tone] || toneStyles.emerald
+            toneStyles[tone] || toneStyles.olive
           }`}
         >
           <Icon className="w-5 h-5" />

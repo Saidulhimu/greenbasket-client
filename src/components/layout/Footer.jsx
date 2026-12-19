@@ -4,12 +4,12 @@ import BrandLogo from '../common/BrandLogo';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0F3D2E] text-emerald-50 mt-20">
+    <footer className="bg-[#4E2D14] text-cream mt-20 border-t border-[#70421F]">
       <div className="gb-container py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="space-y-4">
           <BrandLogo to="/" inverted />
-          <p className="text-sm text-emerald-100/80 leading-relaxed max-w-xs">
-            Your neighborhood smart grocery marketplace connecting local fresh stores directly
+          <p className="text-sm text-beige/85 leading-relaxed max-w-xs">
+            Your neighborhood organic grocery marketplace connecting local fresh stores directly
             with your kitchen table.
           </p>
           <div className="flex items-center gap-3 pt-1">
@@ -18,7 +18,7 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="GreenBasket on X"
-              className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-xl bg-white/10 hover:bg-burnt transition-colors flex items-center justify-center"
             >
               {/* New X logo as required */}
               <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
@@ -30,7 +30,7 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="GreenBasket on Facebook"
-              className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-xl bg-white/10 hover:bg-burnt transition-colors flex items-center justify-center"
             >
               <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
                 <path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.3v8h3.2z" />
@@ -41,7 +41,7 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="GreenBasket on Instagram"
-              className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-xl bg-white/10 hover:bg-burnt transition-colors flex items-center justify-center"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -60,30 +60,30 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="font-heading text-base font-bold text-white mb-4">Quick Links</h4>
-          <ul className="space-y-2.5 text-sm text-emerald-100/80">
+          <h4 className="font-heading text-base font-bold text-warm-card mb-4">Quick Links</h4>
+          <ul className="space-y-2.5 text-sm text-beige/80">
             <li>
-              <Link to="/" className="hover:text-white transition-colors">
+              <Link to="/" className="hover:text-warm-card transition-colors">
                 Home
               </Link>
             </li>
             <li>
-              <Link to="/shop" className="hover:text-white transition-colors">
+              <Link to="/shop" className="hover:text-warm-card transition-colors">
                 Browse Shop
               </Link>
             </li>
             <li>
-              <Link to="/shop?discounted=true" className="hover:text-white transition-colors">
+              <Link to="/shop?discounted=true" className="hover:text-warm-card transition-colors">
                 Special Offers
               </Link>
             </li>
             <li>
-              <Link to="/login" className="hover:text-white transition-colors">
+              <Link to="/login" className="hover:text-warm-card transition-colors">
                 Customer Login
               </Link>
             </li>
             <li>
-              <Link to="/register" className="hover:text-white transition-colors">
+              <Link to="/register" className="hover:text-warm-card transition-colors">
                 Become a Store Manager
               </Link>
             </li>
@@ -91,22 +91,30 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="font-heading text-base font-bold text-white mb-4">Grocery Categories</h4>
-          <ul className="space-y-2.5 text-sm text-emerald-100/80">
+          <h4 className="font-heading text-base font-bold text-warm-card mb-4">
+            Grocery Categories
+          </h4>
+          <ul className="space-y-2.5 text-sm text-beige/80">
             <li>
-              <Link to="/shop?category=Fresh+Produce" className="hover:text-white transition-colors">
+              <Link
+                to="/shop?category=Fresh+Produce"
+                className="hover:text-warm-card transition-colors"
+              >
                 Fresh Produce
               </Link>
             </li>
             <li>
-              <Link to="/shop?category=Dairy+%26+Eggs" className="hover:text-white transition-colors">
+              <Link
+                to="/shop?category=Dairy+%26+Eggs"
+                className="hover:text-warm-card transition-colors"
+              >
                 Dairy & Eggs
               </Link>
             </li>
             <li>
               <Link
                 to="/shop?category=Bakery+%26+Grains"
-                className="hover:text-white transition-colors"
+                className="hover:text-warm-card transition-colors"
               >
                 Bakery & Grains
               </Link>
@@ -114,13 +122,13 @@ export default function Footer() {
             <li>
               <Link
                 to="/shop?category=Pantry+Staples"
-                className="hover:text-white transition-colors"
+                className="hover:text-warm-card transition-colors"
               >
                 Pantry Staples
               </Link>
             </li>
             <li>
-              <Link to="/shop?category=Beverages" className="hover:text-white transition-colors">
+              <Link to="/shop?category=Beverages" className="hover:text-warm-card transition-colors">
                 Beverages
               </Link>
             </li>
@@ -128,27 +136,31 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="font-heading text-base font-bold text-white mb-4">Contact & Support</h4>
-          <ul className="space-y-3 text-sm text-emerald-100/80">
+          <h4 className="font-heading text-base font-bold text-warm-card mb-4">
+            Contact & Support
+          </h4>
+          <ul className="space-y-3 text-sm text-beige/80">
             <li className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-[#A3C572] shrink-0 mt-0.5" />
               <span>House 42, Road 11, Banani, Dhaka 1213</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <Phone className="w-4 h-4 text-emerald-300 shrink-0" />
+              <Phone className="w-4 h-4 text-[#A3C572] shrink-0" />
               <span>+880 1700-000000</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-emerald-300 shrink-0" />
+              <Mail className="w-4 h-4 text-[#A3C572] shrink-0" />
               <span>support@greenbasket.market</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="gb-container py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-100/70">
-          <p>© {new Date().getFullYear()} GreenBasket Smart Grocery Marketplace. All rights reserved.</p>
+      <div className="border-t border-white/15">
+        <div className="gb-container py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-beige/75">
+          <p>
+            © {new Date().getFullYear()} GreenBasket Smart Grocery Marketplace. All rights reserved.
+          </p>
           <p>Fresh groceries · Verified stores · Secure checkout</p>
         </div>
       </div>

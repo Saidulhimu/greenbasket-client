@@ -39,16 +39,16 @@ export default function ProfileSettings({ showStoreField = false }) {
 
   return (
     <div className="max-w-3xl space-y-6">
-      <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5 shadow-xs">
+      <div className="bg-warm-card border border-sand-border rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5 shadow-xs">
         <UserAvatar
           src={form.photoURL}
           name={form.name}
-          className="w-20 h-20 rounded-2xl border border-stone-200 text-xl"
+          className="w-20 h-20 rounded-2xl border border-sand-border text-xl"
         />
         <div className="text-center sm:text-left">
-          <h2 className="font-heading text-2xl font-bold text-[#0F3D2E]">{user?.name}</h2>
-          <p className="text-sm text-[#57534E]">{user?.email}</p>
-          <span className="inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50 text-[#16A34A] border border-emerald-200">
+          <h2 className="font-heading text-2xl font-bold text-earthy">{user?.name}</h2>
+          <p className="text-sm text-muted">{user?.email}</p>
+          <span className="inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-olive-tint text-olive border border-olive/25">
             {user?.role === 'store_manager' ? 'Store Manager' : user?.role}
           </span>
         </div>
@@ -56,34 +56,34 @@ export default function ProfileSettings({ showStoreField = false }) {
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xs"
+        className="bg-warm-card border border-sand-border rounded-3xl p-6 sm:p-8 space-y-5 shadow-xs"
       >
-        <h3 className="font-heading text-xl font-bold text-[#0F3D2E]">Personal Information</h3>
+        <h3 className="font-heading text-xl font-bold text-earthy">Personal Information</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-[#1C1917] mb-1.5">Full Name</label>
+            <label className="block text-xs font-semibold text-ink mb-1.5">Full Name</label>
             <div className="relative">
-              <User className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <User className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 required
                 value={form.name}
                 onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm focus:outline-none focus:border-[#0F3D2E]"
+                className="gb-input pl-10 pr-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#1C1917] mb-1.5">Email</label>
+            <label className="block text-xs font-semibold text-ink mb-1.5">Email</label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="email"
                 disabled
                 value={user?.email || ''}
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-stone-100 border border-stone-200 text-sm text-stone-500 cursor-not-allowed"
+                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-beige/60 border border-sand-border text-sm text-muted cursor-not-allowed"
               />
             </div>
           </div>
@@ -91,31 +91,31 @@ export default function ProfileSettings({ showStoreField = false }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-[#1C1917] mb-1.5">
+            <label className="block text-xs font-semibold text-ink mb-1.5">
               Contact Phone
             </label>
             <div className="relative">
-              <Phone className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Phone className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={form.phone}
                 onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
                 placeholder="+880 1700-000000"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm focus:outline-none focus:border-[#0F3D2E]"
+                className="gb-input pl-10 pr-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#1C1917] mb-1.5">Photo URL</label>
+            <label className="block text-xs font-semibold text-ink mb-1.5">Photo URL</label>
             <div className="relative">
-              <ImageIcon className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <ImageIcon className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="url"
                 value={form.photoURL}
                 onChange={(e) => setForm((p) => ({ ...p, photoURL: e.target.value }))}
                 placeholder="https://example.com/avatar.jpg"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm focus:outline-none focus:border-[#0F3D2E]"
+                className="gb-input pl-10 pr-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
@@ -123,32 +123,32 @@ export default function ProfileSettings({ showStoreField = false }) {
 
         {showStoreField && (
           <div>
-            <label className="block text-xs font-semibold text-[#1C1917] mb-1.5">
+            <label className="block text-xs font-semibold text-ink mb-1.5">
               Assigned Store Name
             </label>
             <div className="relative">
-              <Store className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Store className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={form.storeName}
                 onChange={(e) => setForm((p) => ({ ...p, storeName: e.target.value }))}
                 placeholder="Your Grocery Store Name"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm focus:outline-none focus:border-[#0F3D2E]"
+                className="gb-input pl-10 pr-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
         )}
 
         <div>
-          <label className="block text-xs font-semibold text-[#1C1917] mb-1.5">Address</label>
+          <label className="block text-xs font-semibold text-ink mb-1.5">Address</label>
           <div className="relative">
-            <MapPin className="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" />
+            <MapPin className="w-4 h-4 text-muted absolute left-3.5 top-3.5" />
             <textarea
               rows={3}
               value={form.address}
               onChange={(e) => setForm((p) => ({ ...p, address: e.target.value }))}
               placeholder="House, Road, Area, City"
-              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-stone-200 text-sm focus:outline-none focus:border-[#0F3D2E]"
+              className="gb-input pl-10 pr-3.5 py-2.5 text-sm"
             />
           </div>
         </div>

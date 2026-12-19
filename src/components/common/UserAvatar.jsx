@@ -18,7 +18,7 @@ export default function UserAvatar({ src, name = 'User', className = 'w-8 h-8 ro
     return (
       <div
         aria-label={name}
-        className={`${className} bg-[#0F3D2E] text-white font-bold flex items-center justify-center select-none shrink-0 text-xs`}
+        className={`${className} bg-earthy text-cream font-bold flex items-center justify-center select-none shrink-0 text-xs`}
       >
         {initials || 'U'}
       </div>
@@ -31,7 +31,7 @@ export default function UserAvatar({ src, name = 'User', className = 'w-8 h-8 ro
       alt={name}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className={`${className} object-cover bg-stone-200 shrink-0`}
+      className={`${className} object-cover bg-beige shrink-0`}
     />
   );
 }

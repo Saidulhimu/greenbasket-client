@@ -77,7 +77,7 @@ export default function GoogleSignInButton({ onSuccessRedirect, roleHint = 'cust
       <div className="flex flex-col items-center">
         <div ref={btnContainerRef} className="min-h-[44px] flex items-center justify-center" />
         {loading && (
-          <p className="text-xs text-[#57534E] mt-2 inline-flex items-center gap-1.5">
+          <p className="text-xs text-muted mt-2 inline-flex items-center gap-1.5">
             <ButtonSpinner className="w-3.5 h-3.5" />
             Signing in with Google...
           </p>
@@ -94,7 +94,7 @@ export default function GoogleSignInButton({ onSuccessRedirect, roleHint = 'cust
           'Set VITE_GOOGLE_CLIENT_ID in your .env file to activate Google Social Login.'
         )
       }
-      className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-sm font-semibold text-[#1C1917] transition-colors cursor-pointer"
+      className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl border border-sand-border bg-warm-card hover:bg-beige/60 text-sm font-semibold text-ink transition-colors cursor-pointer"
     >
       <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
         <path

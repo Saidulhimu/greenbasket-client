@@ -31,8 +31,8 @@ export default function DashboardLayout({ title, navItems = [] }) {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                 isActive
-                  ? 'bg-[#0F3D2E] text-white shadow-sm'
-                  : 'text-[#57534E] hover:bg-emerald-50 hover:text-[#0F3D2E]'
+                  ? 'bg-earthy text-warm-card shadow-xs'
+                  : 'text-muted hover:bg-beige/70 hover:text-earthy'
               }`
             }
           >
@@ -45,22 +45,22 @@ export default function DashboardLayout({ title, navItems = [] }) {
   );
 
   return (
-    <div className="min-h-screen w-full bg-[#FAF9F6] flex">
+    <div className="min-h-screen w-full bg-cream text-ink flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-68 lg:flex-col bg-white border-r border-stone-200 p-5 sticky top-0 h-screen">
-        <div className="pb-5 border-b border-stone-100">
+      <aside className="hidden lg:flex lg:w-68 lg:flex-col bg-warm-card border-r border-sand-border p-5 sticky top-0 h-screen">
+        <div className="pb-5 border-b border-sand-border">
           <BrandLogo to="/" />
         </div>
 
-        <div className="my-5 px-3 py-3 rounded-2xl bg-emerald-50/70 border border-emerald-100 flex items-center gap-3">
+        <div className="my-5 px-3 py-3 rounded-2xl bg-beige/65 border border-sand-border flex items-center gap-3">
           <UserAvatar
             src={user?.photoURL}
             name={user?.name || 'Member'}
             className="w-10 h-10 rounded-xl"
           />
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#1C1917] truncate">{user?.name}</p>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#16A34A]">
+            <p className="text-sm font-bold text-ink truncate">{user?.name}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-olive">
               {user?.role === 'store_manager' ? 'Store Manager' : user?.role}
             </p>
           </div>
@@ -68,25 +68,25 @@ export default function DashboardLayout({ title, navItems = [] }) {
 
         {renderNavLinks()}
 
-        <div className="pt-4 border-t border-stone-100 space-y-1.5">
+        <div className="pt-4 border-t border-sand-border space-y-1.5">
           <Link
             to="/"
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#57534E] hover:bg-stone-100"
+            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-muted hover:bg-beige/70 hover:text-earthy"
           >
-            <Home className="w-4 h-4" />
+            <Home className="w-4 h-4 text-olive" />
             Back to Home
           </Link>
           <Link
             to="/shop"
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#57534E] hover:bg-stone-100"
+            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-muted hover:bg-beige/70 hover:text-earthy"
           >
-            <ShoppingBag className="w-4 h-4" />
+            <ShoppingBag className="w-4 h-4 text-olive" />
             Browse Shop
           </Link>
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-red-600 hover:bg-red-50 text-left cursor-pointer"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-red-700 hover:bg-red-50 text-left cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             Logout
@@ -98,35 +98,35 @@ export default function DashboardLayout({ title, navItems = [] }) {
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/40"
+            className="fixed inset-0 bg-[#2E241B]/45"
             onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative w-72 max-w-[82vw] bg-white h-full p-5 flex flex-col z-10 shadow-2xl">
-            <div className="flex items-center justify-between pb-4 border-b border-stone-100">
+          <aside className="relative w-72 max-w-[82vw] bg-warm-card h-full p-5 flex flex-col z-10 shadow-2xl border-r border-sand-border">
+            <div className="flex items-center justify-between pb-4 border-b border-sand-border">
               <BrandLogo to="/" size="sm" />
               <button
                 type="button"
                 onClick={() => setSidebarOpen(false)}
-                className="p-2 rounded-lg text-stone-600 hover:bg-stone-100"
+                className="p-2 rounded-lg text-muted hover:bg-beige/70"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="my-4">{renderNavLinks(() => setSidebarOpen(false))}</div>
-            <div className="mt-auto pt-4 border-t border-stone-100 space-y-1.5">
+            <div className="mt-auto pt-4 border-t border-sand-border space-y-1.5">
               <Link
                 to="/"
                 onClick={() => setSidebarOpen(false)}
-                className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#57534E] hover:bg-stone-100"
+                className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-muted hover:bg-beige/70"
               >
-                <Home className="w-4 h-4" />
+                <Home className="w-4 h-4 text-olive" />
                 Back to Home
               </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-red-600 hover:bg-red-50 text-left"
+                className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-red-700 hover:bg-red-50 text-left"
               >
                 <LogOut className="w-4 h-4" />
                 Logout
@@ -138,17 +138,17 @@ export default function DashboardLayout({ title, navItems = [] }) {
 
       {/* Full-width Main Dashboard Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 bg-warm-card/92 backdrop-blur-md border-b border-sand-border px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open Navigation"
-              className="lg:hidden p-2 rounded-xl border border-stone-200 text-[#0F3D2E] hover:bg-stone-50"
+              className="lg:hidden p-2 rounded-xl border border-sand-border text-earthy hover:bg-beige/70"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <h1 className="font-heading text-lg sm:text-xl font-bold text-[#0F3D2E] truncate">
+            <h1 className="font-heading text-lg sm:text-xl font-bold text-earthy truncate">
               {title}
             </h1>
           </div>
@@ -157,11 +157,11 @@ export default function DashboardLayout({ title, navItems = [] }) {
             {user?.role === 'customer' && (
               <Link
                 to="/dashboard/customer/cart"
-                className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-semibold text-[#0F3D2E] hover:bg-emerald-50"
+                className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-sand-border bg-cream text-xs font-semibold text-earthy hover:bg-beige/70"
               >
                 <ShoppingCart className="w-4 h-4" />
                 <span className="hidden sm:inline">Cart</span>
-                <span className="px-1.5 py-0.5 rounded-full bg-[#16A34A] text-white text-[10px]">
+                <span className="px-1.5 py-0.5 rounded-full bg-burnt text-white text-[10px]">
                   {cartCount}
                 </span>
               </Link>
@@ -172,7 +172,7 @@ export default function DashboardLayout({ title, navItems = [] }) {
                 name={user?.name || 'Member'}
                 className="w-8 h-8 rounded-lg"
               />
-              <span className="text-sm font-semibold text-[#1C1917] max-w-32 truncate">
+              <span className="text-sm font-semibold text-ink max-w-32 truncate">
                 {user?.name}
               </span>
             </div>

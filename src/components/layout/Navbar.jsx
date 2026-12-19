@@ -46,12 +46,12 @@ export default function Navbar() {
   const navLinkClass = ({ isActive }) =>
     `px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors ${
       isActive
-        ? 'bg-[#0F3D2E] text-white'
-        : 'text-[#1C1917] hover:bg-emerald-50 hover:text-[#0F3D2E]'
+        ? 'bg-earthy text-warm-card shadow-xs'
+        : 'text-ink hover:bg-beige/75 hover:text-earthy'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-stone-200/80">
+    <header className="sticky top-0 z-40 bg-cream/92 backdrop-blur-md border-b border-sand-border">
       <div className="gb-container h-18 flex items-center justify-between gap-4">
         <BrandLogo to="/" />
 
@@ -74,11 +74,11 @@ export default function Navbar() {
             <Link
               to={user?.role === 'customer' ? '/dashboard/customer/cart' : '/cart'}
               aria-label="Shopping Cart"
-              className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-stone-200 bg-white text-[#0F3D2E] hover:border-[#0F3D2E] transition-colors"
+              className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-sand-border bg-warm-card text-earthy hover:border-earthy hover:bg-beige/50 transition-colors"
             >
               <ShoppingCart className="w-5 h-5" />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-[#16A34A] text-white text-[11px] font-bold flex items-center justify-center shadow">
+                <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-burnt text-white text-[11px] font-bold flex items-center justify-center shadow">
                   {cartCount}
                 </span>
               )}
@@ -89,7 +89,7 @@ export default function Navbar() {
             <div className="hidden md:flex items-center gap-2">
               <Link
                 to="/login"
-                className="px-4 py-2 rounded-xl text-sm font-semibold text-[#0F3D2E] hover:bg-emerald-50 transition-colors"
+                className="px-4 py-2 rounded-xl text-sm font-semibold text-earthy hover:bg-beige/70 transition-colors"
               >
                 Login
               </Link>
@@ -102,7 +102,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setDropdownOpen((v) => !v)}
-                className="inline-flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:border-[#0F3D2E] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl border border-sand-border bg-warm-card hover:border-earthy transition-colors cursor-pointer"
               >
                 <UserAvatar
                   src={user?.photoURL}
@@ -110,42 +110,42 @@ export default function Navbar() {
                   className="w-7 h-7 rounded-lg"
                 />
                 <div className="text-left hidden lg:block">
-                  <p className="text-xs font-bold text-[#1C1917] leading-none max-w-28 truncate">
+                  <p className="text-xs font-bold text-ink leading-none max-w-28 truncate">
                     {user?.name || 'Member'}
                   </p>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#16A34A] mt-0.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-olive mt-0.5">
                     {user?.role === 'store_manager' ? 'Store Manager' : user?.role}
                   </p>
                 </div>
-                <ChevronDown className="w-4 h-4 text-[#57534E]" />
+                <ChevronDown className="w-4 h-4 text-muted" />
               </button>
 
               {dropdownOpen && (
-                <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl border border-stone-200 shadow-xl py-2 z-50">
-                  <div className="px-4 py-2.5 border-b border-stone-100">
-                    <p className="text-sm font-bold text-[#1C1917] truncate">{user?.name}</p>
-                    <p className="text-xs text-[#57534E] truncate">{user?.email}</p>
+                <div className="absolute right-0 mt-2 w-56 bg-warm-card rounded-2xl border border-sand-border shadow-xl py-2 z-50">
+                  <div className="px-4 py-2.5 border-b border-sand-border/80">
+                    <p className="text-sm font-bold text-ink truncate">{user?.name}</p>
+                    <p className="text-xs text-muted truncate">{user?.email}</p>
                   </div>
                   <Link
                     to={dashboardPath}
                     onClick={() => setDropdownOpen(false)}
-                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-emerald-50 hover:text-[#0F3D2E]"
+                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink hover:bg-beige/60 hover:text-earthy"
                   >
-                    <LayoutDashboard className="w-4 h-4" />
+                    <LayoutDashboard className="w-4 h-4 text-olive" />
                     Dashboard
                   </Link>
                   <Link
                     to={profilePath}
                     onClick={() => setDropdownOpen(false)}
-                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-emerald-50 hover:text-[#0F3D2E]"
+                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink hover:bg-beige/60 hover:text-earthy"
                   >
-                    <UserIcon className="w-4 h-4" />
+                    <UserIcon className="w-4 h-4 text-olive" />
                     My Profile
                   </Link>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 text-left cursor-pointer"
+                    className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-red-700 hover:bg-red-50 text-left cursor-pointer"
                   >
                     <LogOut className="w-4 h-4" />
                     Logout
@@ -159,7 +159,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle Menu"
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-stone-200 bg-white text-[#0F3D2E]"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-sand-border bg-warm-card text-earthy"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -167,19 +167,19 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-stone-200 bg-white px-4 py-4 space-y-2">
+        <div className="md:hidden border-t border-sand-border bg-warm-card px-4 py-4 space-y-2">
           <NavLink
             to="/"
             end
             onClick={() => setMobileOpen(false)}
-            className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#1C1917] hover:bg-emerald-50"
+            className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-beige/70"
           >
             Home
           </NavLink>
           <NavLink
             to="/shop"
             onClick={() => setMobileOpen(false)}
-            className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#1C1917] hover:bg-emerald-50"
+            className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-beige/70"
           >
             Shop
           </NavLink>
@@ -202,19 +202,19 @@ export default function Navbar() {
               </Link>
             </div>
           ) : (
-            <div className="pt-2 border-t border-stone-100 space-y-1.5">
+            <div className="pt-2 border-t border-sand-border space-y-1.5">
               <Link
                 to={dashboardPath}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#0F3D2E] bg-emerald-50"
+                className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-earthy bg-beige/70"
               >
-                <LayoutDashboard className="w-4 h-4" />
+                <LayoutDashboard className="w-4 h-4 text-olive" />
                 Dashboard
               </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-red-600 hover:bg-red-50 text-left"
+                className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-red-700 hover:bg-red-50 text-left"
               >
                 <LogOut className="w-4 h-4" />
                 Logout
