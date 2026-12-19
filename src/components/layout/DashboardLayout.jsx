@@ -47,7 +47,7 @@ export default function DashboardLayout({ title, navItems = [] }) {
   return (
     <div className="min-h-screen w-full bg-cream text-ink flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-68 lg:flex-col bg-warm-card border-r border-sand-border p-5 sticky top-0 h-screen">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col bg-warm-card border-r border-sand-border p-4 sticky top-0 h-screen shrink-0">
         <div className="pb-5 border-b border-sand-border">
           <BrandLogo to="/" />
         </div>
@@ -138,8 +138,8 @@ export default function DashboardLayout({ title, navItems = [] }) {
 
       {/* Full-width Main Dashboard Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 bg-warm-card/92 backdrop-blur-md border-b border-sand-border px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 bg-warm-card/95 backdrop-blur-md border-b border-sand-border px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
@@ -148,9 +148,19 @@ export default function DashboardLayout({ title, navItems = [] }) {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <h1 className="font-heading text-lg sm:text-xl font-bold text-earthy truncate">
-              {title}
-            </h1>
+            <div className="min-w-0">
+              <h1 className="font-heading text-lg sm:text-xl font-bold text-earthy truncate leading-tight">
+                {title}
+              </h1>
+              <p className="text-[11px] text-muted hidden sm:block leading-none mt-0.5">
+                {new Date().toLocaleDateString(undefined, {
+                  weekday: 'long',
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                })}
+              </p>
+            </div>
           </div>
 
           <div className="flex items-center gap-3">

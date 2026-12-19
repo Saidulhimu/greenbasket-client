@@ -4,29 +4,47 @@ export default function StatCard({ label, value, subtitle, icon: Icon, tone = 'o
     emerald: 'bg-olive-tint text-olive border border-olive/20',
     amber: 'bg-burnt-tint text-burnt border border-burnt/25',
     red: 'bg-red-50 text-red-700 border border-red-200',
-    slate: 'bg-beige/70 text-earthy border border-sand-border',
+    slate: 'bg-beige/75 text-earthy border border-sand-border',
+  };
+
+  const accentBar = {
+    olive: 'bg-olive',
+    emerald: 'bg-olive',
+    amber: 'bg-burnt',
+    red: 'bg-red-600',
+    slate: 'bg-earthy',
   };
 
   return (
-    <div className="bg-warm-card border border-sand-border rounded-2xl p-5 flex items-start justify-between gap-3 shadow-[0_3px_14px_rgba(112,66,31,0.05)]">
-      <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted truncate">
+    <div className="relative bg-warm-card border border-sand-border rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)] hover:shadow-[0_10px_24px_-8px_rgba(112,66,31,0.14)] transition-shadow overflow-hidden">
+      <span
+        className={`absolute top-0 left-0 right-0 h-1 ${accentBar[tone] || accentBar.olive}`}
+        aria-hidden="true"
+      />
+
+      <div className="flex items-start justify-between gap-2.5 pt-0.5">
+        <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-muted leading-snug">
           {label}
         </p>
-        <p className="font-heading text-2xl sm:text-3xl font-bold text-earthy mt-1.5">
+        {Icon && (
+          <div
+            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+              toneStyles[tone] || toneStyles.olive
+            }`}
+          >
+            <Icon className="w-4 h-4" />
+          </div>
+        )}
+      </div>
+
+      <div>
+        <p className="font-heading text-2xl sm:text-[1.75rem] font-bold text-earthy leading-none tracking-tight">
           {value}
         </p>
-        {subtitle && <p className="text-xs text-muted mt-1 truncate">{subtitle}</p>}
+        {subtitle && (
+          <p className="text-xs text-muted mt-1.5 leading-snug">{subtitle}</p>
+        )}
       </div>
-      {Icon && (
-        <div
-          className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
-            toneStyles[tone] || toneStyles.olive
-          }`}
-        >
-          <Icon className="w-5 h-5" />
-        </div>
-      )}
     </div>
   );
 }

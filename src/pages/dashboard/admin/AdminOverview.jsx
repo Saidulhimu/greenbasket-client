@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Users,
   UserCheck,
@@ -8,6 +9,8 @@ import {
   Clock,
   CheckCircle2,
   Banknote,
+  ArrowRight,
+  Receipt,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -19,11 +22,14 @@ import {
   CartesianGrid,
   BarChart,
   Bar,
+  Cell,
 } from 'recharts';
 import api, { getErrorMessage } from '../../../lib/api';
 import StatCard from '../../../components/dashboard/StatCard';
 import { DashboardSkeleton } from '../../../components/common/LoadingScreen';
 import EmptyState from '../../../components/common/EmptyState';
+
+const BAR_COLORS = ['#D9772B', '#5E7C3A', '#70421F'];
 
 export default function AdminOverview() {
   const [stats, setStats] = useState(null);
@@ -69,7 +75,7 @@ export default function AdminOverview() {
     { name: 'Pending', count: Number(stats.pendingOrders || 0) },
     { name: 'Delivered', count: Number(stats.deliveredOrders || 0) },
     {
-      name: 'Active/Other',
+      name: 'In Progress',
       count: Math.max(
         0,
         Number(stats.totalOrders || 0) -
@@ -81,7 +87,34 @@ export default function AdminOverview() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      {/* Executive Header Strip */}
+      <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-olive">
+            Platform Analytics
+          </p>
+          <h2 className="font-heading text-xl sm:text-2xl font-bold text-earthy mt-0.5">
+            Marketplace Operations Overview
+          </h2>
+          <p className="text-xs sm:text-sm text-muted mt-1">
+            Live MongoDB aggregation across customers, store managers, orders, and paid revenue.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <Link to="/dashboard/admin/managers" className="gb-btn-secondary text-xs py-2.5 px-4">
+            <Users className="w-4 h-4 text-olive" />
+            Store Managers
+          </Link>
+          <Link to="/dashboard/admin/transactions" className="gb-btn-primary text-xs py-2.5 px-4">
+            <Receipt className="w-4 h-4" />
+            Transactions
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      </div>
+
+      {/* 8 Dynamic KPI Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           label="Total Customers"
           value={stats.totalCustomers ?? 0}
@@ -91,7 +124,7 @@ export default function AdminOverview() {
         <StatCard
           label="Total Store Managers"
           value={stats.totalStoreManagers ?? 0}
-          subtitle="Grocery store partners"
+          subtitle="Partner store accounts"
           icon={UserCheck}
           tone="slate"
         />
@@ -117,7 +150,7 @@ export default function AdminOverview() {
         <StatCard
           label="Pending Orders"
           value={stats.pendingOrders ?? 0}
-          subtitle="Awaiting fulfillment"
+          subtitle="Awaiting confirmation"
           icon={Clock}
           tone="amber"
         />
@@ -130,35 +163,54 @@ export default function AdminOverview() {
         <StatCard
           label="Total Revenue"
           value={`৳${Number(stats.totalRevenue ?? 0).toLocaleString()}`}
-          subtitle="From successful payments"
+          subtitle="Confirmed paid orders"
           icon={Banknote}
           tone="amber"
         />
       </div>
 
+      {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-xs">
-          <h3 className="font-heading text-lg font-bold text-earthy mb-4">
-            Revenue Trend (Successful Payments)
-          </h3>
+        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="font-heading text-lg font-bold text-earthy">
+                Revenue Trend
+              </h3>
+              <p className="text-xs text-muted">Daily successful payments (BDT)</p>
+            </div>
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-olive-tint text-olive border border-olive/20">
+              Paid Only
+            </span>
+          </div>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={revenueChartData}>
+              <AreaChart data={revenueChartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                 <defs>
                   <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#5E7C3A" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#5E7C3A" stopOpacity={0} />
+                    <stop offset="95%" stopColor="#5E7C3A" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5D7C3" />
-                <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#786B5D' }} />
-                <YAxis tick={{ fontSize: 12, fill: '#786B5D' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5D7C3" vertical={false} />
+                <XAxis
+                  dataKey="label"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 11, fill: '#786B5D' }}
+                />
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 11, fill: '#786B5D' }}
+                />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: '#FFFCF5',
                     borderColor: '#E5D7C3',
                     borderRadius: '12px',
                     color: '#2E241B',
+                    fontSize: '12px',
                   }}
                 />
                 <Area
@@ -166,6 +218,7 @@ export default function AdminOverview() {
                   dataKey="revenue"
                   stroke="#5E7C3A"
                   strokeWidth={2.5}
+                  dot={{ r: 4, fill: '#5E7C3A', stroke: '#FFFCF5', strokeWidth: 2 }}
                   fillOpacity={1}
                   fill="url(#revGrad)"
                 />
@@ -174,25 +227,48 @@ export default function AdminOverview() {
           </div>
         </div>
 
-        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-xs">
-          <h3 className="font-heading text-lg font-bold text-earthy mb-4">
-            Order Fulfillment Breakdown
-          </h3>
+        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="font-heading text-lg font-bold text-earthy">
+                Order Fulfillment Breakdown
+              </h3>
+              <p className="text-xs text-muted">Status distribution across stores</p>
+            </div>
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-beige text-earthy border border-sand-border">
+              {stats.totalOrders ?? 0} Total
+            </span>
+          </div>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={orderBreakdown}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5D7C3" />
-                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#786B5D' }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#786B5D' }} />
+              <BarChart data={orderBreakdown} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5D7C3" vertical={false} />
+                <XAxis
+                  dataKey="name"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 12, fill: '#786B5D' }}
+                />
+                <YAxis
+                  allowDecimals={false}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 11, fill: '#786B5D' }}
+                />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: '#FFFCF5',
                     borderColor: '#E5D7C3',
                     borderRadius: '12px',
                     color: '#2E241B',
+                    fontSize: '12px',
                   }}
                 />
-                <Bar dataKey="count" fill="#70421F" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="count" barSize={46} radius={[10, 10, 0, 0]}>
+                  {orderBreakdown.map((entry, idx) => (
+                    <Cell key={entry.name} fill={BAR_COLORS[idx % BAR_COLORS.length]} />
+                  ))}
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
