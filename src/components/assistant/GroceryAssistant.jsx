@@ -1,21 +1,29 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MessageSquare, X, Send, RotateCcw, ShoppingBasket } from 'lucide-react';
+import {
+  MessageSquare,
+  X,
+  Send,
+  RotateCcw,
+  ShoppingBasket,
+  ArrowUpRight,
+  ChevronDown,
+} from 'lucide-react';
 import api, { getErrorMessage } from '../../lib/api';
-import { ButtonSpinner } from '../common/LoadingScreen';
 
 const QUICK_PROMPTS = [
-  'Suggest a balanced weekly grocery list',
-  'Ingredients needed for chicken biryani',
+  'Suggest a weekly grocery list',
+  'Ingredients for chicken biryani',
   'Healthy breakfast items in stock',
-  'Explain common grocery units & weights',
+  'Explain grocery units & weights',
 ];
 
 const INITIAL_MESSAGE = {
   id: 'welcome',
   role: 'assistant',
-  text: 'Hello! I am your GreenBasket Grocery Assistant. Ask me about available products, meal ingredients, weekly shopping lists, unit sizes, or alternatives for out-of-stock items.',
+  isWelcome: true,
+  text: 'Hello! I am your GreenBasket Grocery Assistant. Say hi or ask me about available groceries, meal plans, weekly shopping lists, unit sizes, or alternatives for out-of-stock items.',
   products: [],
 };
 
@@ -24,13 +32,21 @@ export default function GroceryAssistant() {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
   const [loading, setLoading] = useState(false);
+  const [showSuggestions, setShowSuggestions] = useState(true);
   const scrollRef = useRef(null);
+  const inputRef = useRef(null);
 
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, loading, isOpen]);
+
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => inputRef.current?.focus(), 120);
+    }
+  }, [isOpen]);
 
   const sendMessage = async (textOverride) => {
     const prompt = (textOverride ?? input).trim();
@@ -42,19 +58,23 @@ export default function GroceryAssistant() {
       text: prompt,
     };
 
-    setMessages((prev) => [...prev, userMsg]);
-    if (!textOverride) setInput('');
-    setLoading(true);
-
-    try {
-      const history = messages.slice(-6).map((m) => ({
+    const conversationHistory = messages
+      .filter((m) => !m.isWelcome && !m.isError)
+      .slice(-6)
+      .map((m) => ({
         role: m.role,
         text: m.text,
       }));
 
+    setMessages((prev) => [...prev, userMsg]);
+    if (!textOverride) setInput('');
+    setShowSuggestions(false);
+    setLoading(true);
+
+    try {
       const { data } = await api.post('/ai/chat', {
         message: prompt,
-        history,
+        history: conversationHistory,
       });
 
       setMessages((prev) => [
@@ -64,7 +84,7 @@ export default function GroceryAssistant() {
           role: 'assistant',
           text:
             data?.reply ||
-            'I checked our grocery catalog. Please refine your question and I will gladly help.',
+            'I checked our grocery catalog. Let me know what else you would like to find!',
           products: Array.isArray(data?.recommendedProducts) ? data.recommendedProducts : [],
         },
       ]);
@@ -72,7 +92,7 @@ export default function GroceryAssistant() {
       const status = err?.response?.status;
       const fallbackMsg =
         status === 429
-          ? 'The grocery assistant has reached its temporary request limit. Please wait a moment and try again.'
+          ? 'The Grocery Assistant is momentarily busy due to high demand. Please wait a few seconds and try again.'
           : getErrorMessage(
               err,
               'Could not reach the Grocery Assistant right now. Please try again shortly.'
@@ -93,6 +113,12 @@ export default function GroceryAssistant() {
     }
   };
 
+  const handleReset = () => {
+    setMessages([INITIAL_MESSAGE]);
+    setShowSuggestions(true);
+    setInput('');
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     sendMessage();
@@ -100,36 +126,52 @@ export default function GroceryAssistant() {
 
   return (
     <>
+      {/* Floating Launcher (Zero AI icons) */}
       <button
         type="button"
         onClick={() => setIsOpen((v) => !v)}
-        aria-label="Open GreenBasket Grocery Assistant"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-earthy text-warm-card font-semibold text-sm shadow-xl hover:bg-earthy-hover transition-all cursor-pointer border border-sand-border/20"
+        aria-label={isOpen ? 'Minimize Grocery Assistant' : 'Open GreenBasket Grocery Assistant'}
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-earthy text-warm-card font-semibold text-sm shadow-xl hover:bg-earthy-hover transition-all cursor-pointer border border-sand-border/30"
       >
-        <MessageSquare className="w-5 h-5 text-[#F3C08C]" />
-        <span className="hidden sm:inline">Grocery Assistant</span>
+        {isOpen ? (
+          <>
+            <ChevronDown className="w-5 h-5 text-[#F3C08C]" />
+            <span className="hidden sm:inline">Close Assistant</span>
+          </>
+        ) : (
+          <>
+            <MessageSquare className="w-5 h-5 text-[#F3C08C]" />
+            <span className="hidden sm:inline">Grocery Assistant</span>
+          </>
+        )}
       </button>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            transition={{ duration: 0.2 }}
-            className="fixed bottom-20 right-5 z-50 w-[calc(100vw-2.5rem)] sm:w-[400px] h-[540px] max-h-[75vh] bg-warm-card rounded-3xl border border-sand-border shadow-2xl flex flex-col overflow-hidden"
+            exit={{ opacity: 0, y: 14, scale: 0.96 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="fixed bottom-20 right-5 z-50 w-[calc(100vw-2.25rem)] sm:w-[410px] h-[560px] max-h-[calc(100vh-6.75rem)] bg-warm-card rounded-3xl border border-sand-border shadow-[0_24px_60px_-15px_rgba(46,36,27,0.28)] flex flex-col overflow-hidden"
           >
-            {/* Header */}
-            <div className="bg-earthy text-warm-card px-5 py-4 flex items-center justify-between gap-3">
+            {/* Clean Header */}
+            <div className="bg-earthy text-warm-card px-5 py-3.5 flex items-center justify-between gap-3 shrink-0 border-b border-[#5A3418]">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/15 flex items-center justify-center shrink-0">
                   <ShoppingBasket className="w-5 h-5 text-[#F3C08C]" />
                 </div>
                 <div>
-                  <h3 className="font-heading font-bold text-sm leading-tight">
-                    Grocery Assistant
-                  </h3>
-                  <p className="text-[11px] text-beige/85">
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-heading font-bold text-sm leading-tight text-warm-card">
+                      Grocery Assistant
+                    </h3>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-olive/90 text-[10px] font-semibold text-cream">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#B7E084]" />
+                      Online
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-beige/85 mt-0.5">
                     Meal plans, catalog matches & units
                   </p>
                 </div>
@@ -137,8 +179,9 @@ export default function GroceryAssistant() {
               <div className="flex items-center gap-1">
                 <button
                   type="button"
-                  onClick={() => setMessages([INITIAL_MESSAGE])}
-                  title="Reset chat"
+                  onClick={handleReset}
+                  title="New conversation"
+                  aria-label="Reset conversation"
                   className="p-2 rounded-lg text-beige hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
@@ -154,23 +197,8 @@ export default function GroceryAssistant() {
               </div>
             </div>
 
-            {/* Quick Suggestion Chips */}
-            <div className="px-4 py-2.5 bg-beige/55 border-b border-sand-border flex gap-2 overflow-x-auto">
-              {QUICK_PROMPTS.map((q) => (
-                <button
-                  key={q}
-                  type="button"
-                  onClick={() => sendMessage(q)}
-                  disabled={loading}
-                  className="shrink-0 text-[11px] font-medium px-3 py-1.5 rounded-full bg-warm-card border border-sand-border text-earthy hover:border-earthy transition-colors cursor-pointer"
-                >
-                  {q}
-                </button>
-              ))}
-            </div>
-
-            {/* Messages */}
-            <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-cream/70">
+            {/* Scrollable Chat Messages */}
+            <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3.5 bg-cream">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -179,37 +207,49 @@ export default function GroceryAssistant() {
                   }`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-line ${
+                    className={`max-w-[86%] rounded-2xl px-4 py-3 text-[13.5px] leading-relaxed whitespace-pre-line ${
                       msg.role === 'user'
-                        ? 'bg-earthy text-warm-card rounded-br-sm'
+                        ? 'bg-earthy text-warm-card rounded-br-sm shadow-xs'
                         : msg.isError
                         ? 'bg-red-50 text-red-700 border border-red-200 rounded-bl-sm'
-                        : 'bg-warm-card text-ink border border-sand-border rounded-bl-sm shadow-xs'
+                        : 'bg-warm-card text-ink border border-sand-border rounded-bl-sm shadow-[0_2px_10px_rgba(112,66,31,0.05)]'
                     }`}
                   >
                     {msg.text}
                   </div>
 
                   {Array.isArray(msg.products) && msg.products.length > 0 && (
-                    <div className="mt-2 w-full max-w-[88%] space-y-1.5">
+                    <div className="mt-2 w-full max-w-[90%] space-y-1.5">
                       {msg.products.map((p) => (
                         <Link
                           key={p._id || p.id}
                           to={`/products/${p._id || p.id}`}
                           onClick={() => setIsOpen(false)}
-                          className="flex items-center justify-between gap-3 bg-warm-card border border-sand-border hover:border-earthy rounded-xl p-2.5 transition-colors"
+                          className="group flex items-center justify-between gap-3 bg-warm-card border border-sand-border hover:border-earthy rounded-2xl p-2.5 transition-all shadow-xs"
                         >
-                          <div className="min-w-0">
-                            <p className="text-xs font-semibold text-ink truncate">
-                              {p.name}
-                            </p>
-                            <p className="text-[11px] text-muted">
-                              {p.unit} · {p.storeName}
-                            </p>
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            {p.image && (
+                              <img
+                                src={p.image}
+                                alt={p.name}
+                                className="w-10 h-10 rounded-xl object-cover bg-beige shrink-0 border border-sand-border"
+                              />
+                            )}
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold text-ink group-hover:text-earthy truncate">
+                                {p.name}
+                              </p>
+                              <p className="text-[11px] text-muted truncate">
+                                {p.unit} · {p.storeName}
+                              </p>
+                            </div>
                           </div>
-                          <span className="text-xs font-bold text-earthy shrink-0">
-                            ৳{Number(p.discountedPrice || p.price || 0).toFixed(0)}
-                          </span>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <span className="text-xs font-bold text-earthy">
+                              ৳{Number(p.discountedPrice || p.price || 0).toFixed(0)}
+                            </span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-olive" />
+                          </div>
                         </Link>
                       ))}
                     </div>
@@ -218,30 +258,68 @@ export default function GroceryAssistant() {
               ))}
 
               {loading && (
-                <div className="flex items-center gap-2 text-xs text-muted bg-warm-card border border-sand-border rounded-2xl px-4 py-2.5 w-fit">
-                  <ButtonSpinner className="w-3.5 h-3.5 text-earthy" />
-                  <span>Checking grocery catalog...</span>
+                <div className="bg-warm-card border border-sand-border rounded-2xl rounded-bl-sm px-4 py-3 w-fit flex items-center gap-2 shadow-xs">
+                  <span className="flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-olive animate-bounce [animation-delay:-0.2s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-olive animate-bounce [animation-delay:-0.1s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-olive animate-bounce" />
+                  </span>
+                  <span className="text-xs font-medium text-muted">
+                    Finding grocery suggestions...
+                  </span>
                 </div>
               )}
             </div>
 
-            {/* Composer */}
+            {/* Suggested Prompts positioned cleanly right above the Chat Input */}
+            <div className="bg-beige/45 border-t border-sand-border px-3.5 pt-2.5 pb-1.5 shrink-0">
+              <div className="flex items-center justify-between mb-1.5 px-0.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-muted">
+                  Suggested prompts
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowSuggestions((v) => !v)}
+                  className="text-[11px] font-semibold text-earthy hover:underline cursor-pointer"
+                >
+                  {showSuggestions ? 'Hide' : 'Show'}
+                </button>
+              </div>
+              {showSuggestions && (
+                <div className="flex flex-wrap gap-1.5 pb-1">
+                  {QUICK_PROMPTS.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => sendMessage(q)}
+                      disabled={loading}
+                      className="text-[11px] font-medium px-2.5 py-1.5 rounded-xl bg-warm-card border border-sand-border text-earthy hover:border-earthy hover:bg-beige/60 transition-colors cursor-pointer text-left disabled:opacity-50"
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Message Input Composer */}
             <form
               onSubmit={handleSubmit}
-              className="p-3 bg-warm-card border-t border-sand-border flex items-center gap-2"
+              className="p-3 bg-warm-card border-t border-sand-border flex items-center gap-2 shrink-0"
             >
               <input
+                ref={inputRef}
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask for recipes, lists, or products..."
+                placeholder="Ask anything about groceries, meals, or prices..."
                 className="gb-input flex-1 px-3.5 py-2.5 text-sm"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
                 aria-label="Send message"
-                className="w-10 h-10 rounded-xl bg-earthy text-warm-card flex items-center justify-center hover:bg-earthy-hover disabled:opacity-50 transition-colors cursor-pointer shrink-0"
+                className="w-10 h-10 rounded-xl bg-earthy text-warm-card flex items-center justify-center hover:bg-earthy-hover disabled:opacity-45 transition-colors cursor-pointer shrink-0"
               >
                 <Send className="w-4 h-4" />
               </button>
