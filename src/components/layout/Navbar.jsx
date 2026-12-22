@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ShoppingCart,
   Search,
@@ -9,10 +10,15 @@ import {
   LayoutDashboard,
   LogOut,
   User as UserIcon,
+  ArrowRight,
+  Store,
+  SearchX,
 } from 'lucide-react';
+import api from '../../lib/api';
 import BrandLogo from '../common/BrandLogo';
 import UserAvatar from '../common/UserAvatar';
 import NotificationBell from '../dashboard/NotificationBell';
+import { ButtonSpinner } from '../common/LoadingScreen';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 
@@ -24,17 +30,71 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [navSearch, setNavSearch] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
+  const [searchResults, setSearchResults] = useState([]);
+  const [searchTotal, setSearchTotal] = useState(0);
+  const [searching, setSearching] = useState(false);
+
   const dropdownRef = useRef(null);
+  const searchRef = useRef(null);
 
   useEffect(() => {
     const handleOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setDropdownOpen(false);
       }
+      if (searchRef.current && !searchRef.current.contains(e.target)) {
+        setSearchFocused(false);
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') {
+        setSearchFocused(false);
+        setDropdownOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
   }, []);
+
+  // Instant typeahead live product search
+  useEffect(() => {
+    const q = navSearch.trim();
+    if (!q) {
+      setSearchResults([]);
+      setSearchTotal(0);
+      setSearching(false);
+      return;
+    }
+
+    let active = true;
+    setSearching(true);
+    const timer = setTimeout(async () => {
+      try {
+        const { data } = await api.get(
+          `/products?search=${encodeURIComponent(q)}&limit=6`
+        );
+        if (!active) return;
+        setSearchResults(Array.isArray(data?.products) ? data.products : []);
+        setSearchTotal(Number(data?.total ?? 0));
+      } catch {
+        if (!active) return;
+        setSearchResults([]);
+        setSearchTotal(0);
+      } finally {
+        if (active) setSearching(false);
+      }
+    }, 200);
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [navSearch]);
 
   const dashboardPath = getDashboardPath();
   const profilePath = `${dashboardPath}/profile`;
@@ -49,9 +109,18 @@ export default function Navbar() {
   const handleNavSearch = (e) => {
     e.preventDefault();
     const q = navSearch.trim();
+    setSearchFocused(false);
     setMobileOpen(false);
     navigate(q ? `/shop?search=${encodeURIComponent(q)}` : '/shop');
   };
+
+  const handlePickResult = (productId) => {
+    setSearchFocused(false);
+    setMobileOpen(false);
+    navigate(`/products/${productId}`);
+  };
+
+  const showLiveDropdown = searchFocused && navSearch.trim().length > 0;
 
   const navLinkClass = ({ isActive }) =>
     `px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors ${
@@ -79,20 +148,151 @@ export default function Navbar() {
           )}
         </nav>
 
-        <form
-          onSubmit={handleNavSearch}
-          className="hidden xl:flex items-center gap-2 bg-[#FAFAF4] border border-[#DCE8D9] rounded-xl px-3 py-1.5 w-60 focus-within:ring-2 focus-within:ring-[#22C55E]"
-        >
-          <Search className="w-4 h-4 text-[#64776A] shrink-0" />
-          <input
-            type="text"
-            value={navSearch}
-            onChange={(e) => setNavSearch(e.target.value)}
-            placeholder="Search fresh groceries..."
-            aria-label="Search groceries"
-            className="w-full bg-transparent text-xs text-[#19372B] placeholder:text-[#64776A] focus:outline-none"
-          />
-        </form>
+        <div ref={searchRef} className="relative hidden lg:block w-60 xl:w-72">
+          <form
+            onSubmit={handleNavSearch}
+            className="flex items-center gap-2 bg-[#FAFAF4] border border-[#DCE8D9] rounded-xl px-3 py-1.5 w-full focus-within:ring-2 focus-within:ring-[#22C55E]"
+          >
+            <Search className="w-4 h-4 text-[#64776A] shrink-0" />
+            <input
+              type="text"
+              value={navSearch}
+              onFocus={() => setSearchFocused(true)}
+              onChange={(e) => {
+                setNavSearch(e.target.value);
+                setSearchFocused(true);
+              }}
+              placeholder="Search fresh groceries..."
+              aria-label="Search groceries"
+              className="w-full bg-transparent text-xs text-[#19372B] placeholder:text-[#64776A] focus:outline-none"
+            />
+            {searching ? (
+              <ButtonSpinner className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
+            ) : (
+              navSearch && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setNavSearch('');
+                    setSearchResults([]);
+                  }}
+                  aria-label="Clear search"
+                  className="text-[#64776A] hover:text-[#19372B] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )
+            )}
+          </form>
+
+          <AnimatePresence>
+            {showLiveDropdown && (
+              <motion.div
+                initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                transition={{ duration: 0.15 }}
+                className="absolute left-0 right-0 mt-2 w-80 sm:w-96 -translate-x-4 xl:translate-x-0 bg-surface text-text rounded-2xl border border-border shadow-2xl overflow-hidden z-50"
+              >
+                <div className="px-4 py-2.5 bg-background-soft border-b border-border flex items-center justify-between text-[11px] font-semibold text-muted">
+                  <span>
+                    {searching
+                      ? `Searching "${navSearch.trim()}"...`
+                      : `${searchTotal} matching grocery item${searchTotal === 1 ? '' : 's'}`}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleNavSearch}
+                    className="text-olive hover:underline cursor-pointer"
+                  >
+                    View in Shop
+                  </button>
+                </div>
+
+                {searching && searchResults.length === 0 ? (
+                  <div className="p-4 space-y-2.5 animate-pulse">
+                    {[1, 2, 3].map((i) => (
+                      <div key={i} className="flex items-center gap-3">
+                        <div className="w-11 h-11 rounded-xl bg-beige" />
+                        <div className="flex-1 space-y-1.5">
+                          <div className="h-3.5 w-2/3 bg-beige rounded" />
+                          <div className="h-3 w-1/2 bg-beige rounded" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : searchResults.length === 0 ? (
+                  <div className="px-5 py-7 text-center">
+                    <SearchX className="w-7 h-7 text-muted mx-auto mb-2 opacity-75" />
+                    <p className="text-xs font-bold text-primary">
+                      No products matched "{navSearch.trim()}"
+                    </p>
+                    <p className="text-[11px] text-muted mt-0.5">
+                      Try searching another product name, category, or store.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="max-h-80 overflow-y-auto divide-y divide-border/70">
+                    {searchResults.map((p) => {
+                      const reg = Number(p.regularPrice ?? p.price ?? 0);
+                      const disc = Number(p.discountedPrice ?? 0);
+                      const finalPrice = disc > 0 && disc < reg ? disc : reg;
+                      const stock = Number(p.stockQuantity ?? 0);
+
+                      return (
+                        <button
+                          key={p._id}
+                          type="button"
+                          onClick={() => handlePickResult(p._id)}
+                          className="w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 hover:bg-background-soft/75 transition-colors cursor-pointer"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <img
+                              src={p.image}
+                              alt={p.name}
+                              className="w-11 h-11 rounded-xl object-cover border border-border bg-background-soft shrink-0"
+                            />
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold text-text truncate">{p.name}</p>
+                              <p className="text-[11px] text-muted inline-flex items-center gap-1 truncate mt-0.5">
+                                <Store className="w-3 h-3 text-olive shrink-0" />
+                                {p.storeName} · {p.unit}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="text-right shrink-0">
+                            <p className="text-xs font-bold text-primary">
+                              ৳{finalPrice.toFixed(0)}
+                            </p>
+                            <p
+                              className={`text-[10px] font-semibold ${
+                                stock <= 0 ? 'text-red-700' : 'text-olive'
+                              }`}
+                            >
+                              {stock <= 0 ? 'Out of Stock' : 'In Stock'}
+                            </p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {searchResults.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleNavSearch}
+                    className="w-full px-4 py-2.5 bg-background border-t border-border text-xs font-bold text-primary hover:bg-background-soft flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    See all {searchTotal} result{searchTotal === 1 ? '' : 's'} in Shop
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
         <div className="flex items-center gap-2.5">
           <NotificationBell darkSurface />

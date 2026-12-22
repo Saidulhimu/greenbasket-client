@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Search, SlidersHorizontal, ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -33,15 +33,35 @@ export default function ShopPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  const lastSyncedRef = useRef({ search: initialSearch, category: initialCategory });
+
+  useEffect(() => {
+    const urlSearch = searchParams.get('search') || '';
+    const urlCategory = searchParams.get('category') || 'All';
+    if (urlSearch !== lastSyncedRef.current.search) {
+      lastSyncedRef.current.search = urlSearch;
+      setSearchInput(urlSearch);
+      setDebouncedSearch(urlSearch);
+      setPage(1);
+    }
+    if (urlCategory !== lastSyncedRef.current.category) {
+      lastSyncedRef.current.category = urlCategory;
+      setCategory(urlCategory);
+      setPage(1);
+    }
+  }, [searchParams]);
+
   useEffect(() => {
     const timer = setTimeout(() => {
-      setDebouncedSearch(searchInput.trim());
+      const trimmed = searchInput.trim();
+      setDebouncedSearch(trimmed);
       setPage(1);
     }, 350);
     return () => clearTimeout(timer);
   }, [searchInput]);
 
   useEffect(() => {
+    lastSyncedRef.current = { search: debouncedSearch, category };
     const params = {};
     if (debouncedSearch) params.search = debouncedSearch;
     if (category && category !== 'All') params.category = category;
