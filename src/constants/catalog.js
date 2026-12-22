@@ -51,27 +51,39 @@ export const HERO_SLIDES = [
 export const WHY_CHOOSE_ITEMS = [
   {
     key: 'fresh',
+    step: '01',
+    tone: 'olive',
+    badge: 'Daily Store Restocks',
     title: 'Fresh & Quality Products',
     description:
       'Partner grocery stores restock daily and maintain strict quality checks across produce, dairy, and pantry essentials.',
   },
   {
     key: 'affordable',
+    step: '02',
+    tone: 'burnt',
+    badge: 'Promo Codes & Store Deals',
     title: 'Affordable Prices',
     description:
       'Transparent unit pricing, store-level discounts, and zero hidden markups so your weekly food budget goes further.',
   },
   {
     key: 'delivery',
+    step: '03',
+    tone: 'earthy',
+    badge: 'Free Delivery ৳1,200+',
     title: 'Fast Home Delivery',
     description:
-      'Real-time order tracking from Pending to Out for Delivery with reliable local store fulfillment.',
+      'Real-time order tracking from Pending to Out for Delivery with reliable local store fulfillment right to your door.',
   },
   {
     key: 'payment',
+    step: '04',
+    tone: 'olive',
+    badge: 'Stripe & COD Verified',
     title: 'Secure Payment System',
     description:
-      'Pay effortlessly via encrypted online gateway callbacks or choose convenient Cash on Delivery at checkout.',
+      'Pay effortlessly via encrypted online Stripe checkout callbacks or choose convenient Cash on Delivery at checkout.',
   },
 ];
 

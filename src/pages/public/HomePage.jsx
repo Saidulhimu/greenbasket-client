@@ -354,39 +354,108 @@ export default function HomePage() {
       <motion.section
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.45 }}
         className="gb-container"
       >
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-olive">
-            The GreenBasket Promise
-          </p>
-          <h2 className="gb-section-heading text-2xl sm:text-3xl mt-1">
-            Why Choose GreenBasket?
-          </h2>
-          <p className="text-sm text-muted mt-2">
-            Built for households who value freshness and local grocery stores that value efficiency.
-          </p>
-        </div>
+        <div className="relative overflow-hidden rounded-3xl border border-sand-border bg-gradient-to-b from-beige/75 via-beige/40 to-warm-card p-6 sm:p-10 lg:p-12 shadow-[0_8px_32px_-12px_rgba(112,66,31,0.1)]">
+          {/* Subtle Warm Nature Decorative Blobs */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-olive/8 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-burnt/8 blur-3xl"
+          />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {WHY_CHOOSE_ITEMS.map((item) => {
-            const Icon = BENEFIT_ICONS[item.key] || Leaf;
-            return (
-              <motion.div
-                key={item.key}
-                whileHover={{ y: -4 }}
-                className="bg-warm-card border border-sand-border rounded-2xl p-6 flex flex-col h-full shadow-[0_3px_14px_rgba(112,66,31,0.06)]"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-olive-tint text-olive border border-olive/20 flex items-center justify-center mb-4">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <h3 className="font-heading text-lg font-bold text-earthy">{item.title}</h3>
-                <p className="text-sm text-muted mt-2 leading-relaxed">{item.description}</p>
-              </motion.div>
-            );
-          })}
+          <div className="relative z-10 text-center max-w-2xl mx-auto mb-10 space-y-3">
+            <motion.span
+              initial={{ opacity: 0, scale: 0.94 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35 }}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-olive-tint border border-olive/25 text-[11px] font-bold uppercase tracking-[0.16em] text-olive"
+            >
+              <Leaf className="w-3.5 h-3.5" />
+              The GreenBasket Promise
+            </motion.span>
+            <h2 className="gb-section-heading text-2xl sm:text-4xl">
+              Why Choose GreenBasket?
+            </h2>
+            <p className="text-sm sm:text-base text-muted leading-relaxed">
+              Built for households who value daily freshness and local grocery stores that value
+              speed, clarity, and trust.
+            </p>
+          </div>
+
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+            {WHY_CHOOSE_ITEMS.map((item, idx) => {
+              const Icon = BENEFIT_ICONS[item.key] || Leaf;
+              const toneBadge =
+                item.tone === 'burnt'
+                  ? 'bg-burnt-tint text-burnt border-burnt/25 group-hover:bg-burnt group-hover:text-white'
+                  : item.tone === 'earthy'
+                  ? 'bg-beige text-earthy border-sand-border group-hover:bg-earthy group-hover:text-warm-card'
+                  : 'bg-olive-tint text-olive border-olive/25 group-hover:bg-olive group-hover:text-warm-card';
+              const topBar =
+                item.tone === 'burnt'
+                  ? 'bg-burnt'
+                  : item.tone === 'earthy'
+                  ? 'bg-earthy'
+                  : 'bg-olive';
+              const pillText =
+                item.tone === 'burnt'
+                  ? 'text-burnt bg-burnt-tint border-burnt/20'
+                  : item.tone === 'earthy'
+                  ? 'text-earthy bg-beige/70 border-sand-border'
+                  : 'text-olive bg-olive-tint border-olive/20';
+
+              return (
+                <motion.div
+                  key={item.key}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.4, delay: idx * 0.08, ease: 'easeOut' }}
+                  whileHover={{ y: -6 }}
+                  className="group relative bg-warm-card border border-sand-border hover:border-earthy/55 rounded-2xl p-6 flex flex-col h-full shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)] hover:shadow-[0_20px_38px_-14px_rgba(112,66,31,0.18)] transition-all overflow-hidden"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-0 left-0 right-0 h-1 ${topBar} opacity-75 group-hover:opacity-100 transition-opacity`}
+                  />
+
+                  <div className="flex items-start justify-between gap-3 mb-5 pt-1">
+                    <div
+                      className={`w-12 h-12 rounded-2xl border flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 ${toneBadge}`}
+                    >
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <span className="font-heading text-lg font-bold text-sand-border group-hover:text-earthy/45 transition-colors select-none">
+                      {item.step}
+                    </span>
+                  </div>
+
+                  <h3 className="font-heading text-lg font-bold text-earthy group-hover:text-ink transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-muted mt-2.5 leading-relaxed flex-1">
+                    {item.description}
+                  </p>
+
+                  <div className="mt-5 pt-4 border-t border-sand-border/75 flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border ${pillText}`}
+                    >
+                      {item.badge}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-muted group-hover:text-earthy group-hover:translate-x-1 transition-all shrink-0" />
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </motion.section>
 
