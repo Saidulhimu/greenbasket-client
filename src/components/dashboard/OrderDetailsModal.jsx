@@ -1,4 +1,5 @@
 import { X, MapPin, Phone, Store, Receipt } from 'lucide-react';
+import { OrderProgressTracker, OrderStatusBadge } from './OrderStatusUI';
 
 export default function OrderDetailsModal({ order, onClose }) {
   if (!order) return null;
@@ -7,15 +8,18 @@ export default function OrderDetailsModal({ order, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 bg-[#2E241B]/50 flex items-center justify-center p-4">
-      <div className="bg-warm-card border border-sand-border rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-warm-card border border-sand-border rounded-3xl max-w-xl w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-olive">
               Order Details
             </p>
-            <h3 className="font-heading text-xl font-bold text-earthy mt-0.5">
-              {order.orderNumber}
-            </h3>
+            <div className="flex flex-wrap items-center gap-2.5 mt-1">
+              <h3 className="font-heading text-xl font-bold text-earthy">
+                {order.orderNumber}
+              </h3>
+              <OrderStatusBadge status={order.orderStatus || 'pending'} size="sm" />
+            </div>
           </div>
           <button
             type="button"
@@ -26,6 +30,8 @@ export default function OrderDetailsModal({ order, onClose }) {
             <X className="w-5 h-5" />
           </button>
         </div>
+
+        <OrderProgressTracker status={order.orderStatus || 'pending'} />
 
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div className="p-3 rounded-2xl bg-cream border border-sand-border">

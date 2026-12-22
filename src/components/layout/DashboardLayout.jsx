@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Menu, X, LogOut, Home, ShoppingBag, ShoppingCart } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 import UserAvatar from '../common/UserAvatar';
+import NotificationBell from '../dashboard/NotificationBell';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import GroceryAssistant from '../assistant/GroceryAssistant';
@@ -164,6 +165,7 @@ export default function DashboardLayout({ title, navItems = [] }) {
           </div>
 
           <div className="flex items-center gap-3">
+            <NotificationBell />
             {user?.role === 'customer' && (
               <Link
                 to="/dashboard/customer/cart"

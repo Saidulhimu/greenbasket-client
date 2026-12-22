@@ -24,6 +24,7 @@ import { useAuth } from '../../../context/AuthContext';
 import StatCard from '../../../components/dashboard/StatCard';
 import { DashboardSkeleton } from '../../../components/common/LoadingScreen';
 import EmptyState from '../../../components/common/EmptyState';
+import { OrderStatusBadge } from '../../../components/dashboard/OrderStatusUI';
 
 const BAR_COLORS = ['#70421F', '#D9772B', '#5E7C3A', '#B91C1C'];
 
@@ -205,8 +206,6 @@ export default function CustomerOverview() {
                 <tbody className="divide-y divide-sand-border/70">
                   {recentOrders.map((o) => {
                     const status = o.orderStatus || 'pending';
-                    const isCancelled = status === 'cancel';
-                    const isDone = status === 'Delivered';
                     return (
                       <tr key={o._id || o.orderNumber} className="hover:bg-beige/30 transition-colors">
                         <td className="py-3 px-3 font-mono text-xs font-semibold text-earthy">
@@ -217,17 +216,7 @@ export default function CustomerOverview() {
                           ৳{Number(o.totalAmount || 0).toFixed(2)}
                         </td>
                         <td className="py-3 px-3 text-right">
-                          <span
-                            className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                              isCancelled
-                                ? 'bg-red-100 text-red-700'
-                                : isDone
-                                ? 'bg-olive-tint text-olive border border-olive/20'
-                                : 'bg-beige text-earthy border border-sand-border'
-                            }`}
-                          >
-                            {status}
-                          </span>
+                          <OrderStatusBadge status={status} size="sm" />
                         </td>
                       </tr>
                     );

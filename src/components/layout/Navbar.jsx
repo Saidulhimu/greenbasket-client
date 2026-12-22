@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 import UserAvatar from '../common/UserAvatar';
+import NotificationBell from '../dashboard/NotificationBell';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 
@@ -70,6 +71,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <NotificationBell />
           {(!isAuthenticated || user?.role === 'customer') && (
             <Link
               to={user?.role === 'customer' ? '/dashboard/customer/cart' : '/cart'}

@@ -1,13 +1,26 @@
 import { useEffect, useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Eye } from 'lucide-react';
+import { ArrowRight, Calendar, Eye, Phone, User } from 'lucide-react';
 import api, { getErrorMessage } from '../../../lib/api';
-import { ORDER_STATUS_OPTIONS } from '../../../constants/catalog';
 import { DashboardSkeleton } from '../../../components/common/LoadingScreen';
 import EmptyState from '../../../components/common/EmptyState';
 import OrderDetailsModal from '../../../components/dashboard/OrderDetailsModal';
+import {
+  ORDER_STATUS_META,
+  OrderProgressTracker,
+  OrderStatusPicker,
+} from '../../../components/dashboard/OrderStatusUI';
 
-const STATUS_TABS = ['All', 'pending', 'confirm', 'Processing', 'Out for Delivery', 'Delivered'];
+const STATUS_TABS = [
+  'All',
+  'pending',
+  'confirm',
+  'Processing',
+  'Ready for Delivery',
+  'Out for Delivery',
+  'Delivered',
+  'cancel',
+];
 
 export default function ManageOrders() {
   const [orders, setOrders] = useState([]);
@@ -65,121 +78,143 @@ export default function ManageOrders() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="bg-warm-card border border-sand-border rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
-        <div>
-          <h2 className="font-heading text-lg font-bold text-earthy">
-            Manage Store Orders
-          </h2>
-          <p className="text-xs text-muted">
-            Confirm incoming orders and update fulfillment status through delivery.
-          </p>
+    <div className="space-y-5">
+      <div className="bg-warm-card border border-sand-border rounded-2xl p-4 sm:p-5 flex flex-col gap-4 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-heading text-xl font-bold text-earthy">
+              Manage Store Orders
+            </h2>
+            <p className="text-xs text-muted mt-0.5">
+              Confirm incoming orders and guide deliveries stage by stage.
+            </p>
+          </div>
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-olive-tint text-olive border border-olive/25">
+            {orders.length} Total Orders
+          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          {STATUS_TABS.map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setStatusFilter(tab)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                statusFilter === tab
-                  ? 'bg-earthy text-warm-card'
-                  : 'bg-cream border border-sand-border text-muted hover:border-earthy hover:text-earthy'
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
+          {STATUS_TABS.map((tab) => {
+            const label = tab === 'All' ? 'All' : ORDER_STATUS_META[tab]?.label || tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setStatusFilter(tab)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                  statusFilter === tab
+                    ? 'bg-earthy text-warm-card'
+                    : 'bg-cream border border-sand-border text-muted hover:border-earthy hover:text-earthy'
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {filteredOrders.length === 0 ? (
         <EmptyState
           type="orders"
-          title={`No "${statusFilter}" orders`}
+          title={`No "${ORDER_STATUS_META[statusFilter]?.label || statusFilter}" orders`}
           description="No orders in your store currently match this status filter."
           actionLabel="Show All Orders"
           onAction={() => setStatusFilter('All')}
         />
       ) : (
-        <div className="bg-warm-card border border-sand-border rounded-2xl overflow-hidden shadow-xs">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-beige/55 border-b border-sand-border text-[11px] font-bold uppercase tracking-wider text-muted">
-                  <th className="py-3.5 px-5">Order Number</th>
-                  <th className="py-3.5 px-5">Customer</th>
-                  <th className="py-3.5 px-5">Order Date</th>
-                  <th className="py-3.5 px-5">Total Amount</th>
-                  <th className="py-3.5 px-5">Payment Status</th>
-                  <th className="py-3.5 px-5">Order Status</th>
-                  <th className="py-3.5 px-5 text-right">Details</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-sand-border/70 text-sm">
-                {filteredOrders.map((o) => {
-                  const id = o._id || o.id;
-                  return (
-                    <tr key={id} className="hover:bg-beige/30 transition-colors">
-                      <td className="py-4 px-5 font-mono text-xs font-bold text-earthy">
+        <div className="space-y-4">
+          {filteredOrders.map((o) => {
+            const id = o._id || o.id;
+            const currentStatus = o.orderStatus || 'pending';
+            const meta = ORDER_STATUS_META[currentStatus] || ORDER_STATUS_META.pending;
+            const itemCount = Array.isArray(o.items) ? o.items.length : 0;
+
+            return (
+              <article
+                key={id}
+                className="bg-warm-card border border-sand-border rounded-2xl p-5 space-y-4 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]"
+              >
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="font-mono text-sm font-bold text-earthy">
                         {o.orderNumber}
-                      </td>
-                      <td className="py-4 px-5">
-                        <p className="font-semibold text-ink">
-                          {o.deliveryInfo?.customerName || o.customerName || 'Customer'}
-                        </p>
-                        <p className="text-xs text-muted">
-                          {o.deliveryInfo?.contactNumber || ''}
-                        </p>
-                      </td>
-                      <td className="py-4 px-5 text-xs text-muted">
+                      </span>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                          o.paymentStatus === 'Paid'
+                            ? 'bg-olive-tint text-olive border border-olive/25'
+                            : 'bg-burnt-tint text-earthy border border-burnt/25'
+                        }`}
+                      >
+                        {o.paymentStatus || 'Unpaid'} ({o.paymentMethod?.toUpperCase() || 'COD'})
+                      </span>
+                      <span className="text-xs text-muted inline-flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-olive" />
                         {o.createdAt ? new Date(o.createdAt).toLocaleDateString() : '-'}
-                      </td>
-                      <td className="py-4 px-5 font-bold text-earthy">
-                        ৳{Number(o.totalAmount || 0).toFixed(2)}
-                      </td>
-                      <td className="py-4 px-5">
-                        <span
-                          className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                            o.paymentStatus === 'Paid'
-                              ? 'bg-olive-tint text-olive border border-olive/25'
-                              : 'bg-burnt-tint text-earthy border border-burnt/25'
-                          }`}
-                        >
-                          {o.paymentStatus || 'Unpaid'}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-muted">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
+                        <User className="w-3.5 h-3.5 text-olive" />
+                        {o.deliveryInfo?.customerName || o.customerName || 'Customer'}
+                      </span>
+                      {o.deliveryInfo?.contactNumber && (
+                        <span className="inline-flex items-center gap-1">
+                          <Phone className="w-3.5 h-3.5 text-olive" />
+                          {o.deliveryInfo.contactNumber}
                         </span>
-                      </td>
-                      <td className="py-4 px-5">
-                        <select
-                          disabled={updatingId === id}
-                          value={o.orderStatus || 'pending'}
-                          onChange={(e) => handleStatusChange(id, e.target.value)}
-                          className="px-3 py-1.5 rounded-xl bg-cream border border-sand-border text-xs font-semibold text-earthy focus:outline-none focus:border-earthy"
-                        >
-                          {ORDER_STATUS_OPTIONS.map((status) => (
-                            <option key={status} value={status}>
-                              {status}
-                            </option>
-                          ))}
-                        </select>
-                      </td>
-                      <td className="py-4 px-5 text-right">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedOrder(o)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-earthy border border-sand-border hover:bg-beige/70 cursor-pointer"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          Items
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                      )}
+                      <span>{itemCount} grocery item(s)</span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="mr-1">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-muted">
+                        Order Total
+                      </p>
+                      <p className="font-heading text-xl font-bold text-earthy leading-none mt-0.5">
+                        ৳{Number(o.totalAmount || 0).toFixed(2)}
+                      </p>
+                    </div>
+
+                    {meta.next && (
+                      <button
+                        type="button"
+                        disabled={updatingId === id}
+                        onClick={() => handleStatusChange(id, meta.next)}
+                        className="gb-btn-olive text-xs py-2 px-3.5"
+                      >
+                        {meta.nextLabel}
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+
+                    <OrderStatusPicker
+                      value={currentStatus}
+                      disabled={updatingId === id}
+                      onChange={(nextStatus) => handleStatusChange(id, nextStatus)}
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedOrder(o)}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-earthy border border-sand-border bg-cream hover:bg-beige/70 cursor-pointer"
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                      Items
+                    </button>
+                  </div>
+                </div>
+
+                <OrderProgressTracker status={currentStatus} />
+              </article>
+            );
+          })}
         </div>
       )}
       <OrderDetailsModal order={selectedOrder} onClose={() => setSelectedOrder(null)} />
