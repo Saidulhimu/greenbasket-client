@@ -6,6 +6,8 @@ import api, { getErrorMessage } from '../../../lib/api';
 import { GROCERY_CATEGORIES } from '../../../constants/catalog';
 import { ButtonSpinner, DashboardSkeleton } from '../../../components/common/LoadingScreen';
 import EmptyState from '../../../components/common/EmptyState';
+import UnitSelector from '../../../components/dashboard/UnitSelector';
+import ProductImagesInput from '../../../components/dashboard/ProductImagesInput';
 
 export default function MyStoreProducts() {
   const [products, setProducts] = useState([]);
@@ -43,6 +45,13 @@ export default function MyStoreProducts() {
   const handleSaveEdit = async (e) => {
     e.preventDefault();
     if (!editing) return;
+
+    const cleanImages = (editing.images || []).map((img) => img.trim()).filter(Boolean);
+    if (cleanImages.length === 0) {
+      toast.error('At least 1 primary product image is required.');
+      return;
+    }
+
     const id = editing._id || editing.id;
     setSaving(true);
     try {
@@ -54,7 +63,8 @@ export default function MyStoreProducts() {
         regularPrice: Number(editing.regularPrice),
         discountedPrice: Number(editing.discountedPrice || 0),
         stockQuantity: Number(editing.stockQuantity),
-        image: editing.image,
+        image: cleanImages[0],
+        images: cleanImages,
       });
       toast.success('Product updated successfully.');
       setEditing(null);
@@ -111,6 +121,8 @@ export default function MyStoreProducts() {
                   const reg = Number(p.regularPrice ?? p.price ?? 0);
                   const disc = Number(p.discountedPrice ?? 0);
                   const stock = Number(p.stockQuantity ?? 0);
+                  const photoCount = Array.isArray(p.images) && p.images.length > 0 ? p.images.length : 1;
+
                   return (
                     <tr key={id} className="hover:bg-beige/30 transition-colors">
                       <td className="py-3.5 px-5">
@@ -124,14 +136,16 @@ export default function MyStoreProducts() {
                             <p className="font-semibold text-ink truncate max-w-52">
                               {p.name}
                             </p>
-                            <p className="text-xs text-muted">{p.storeName}</p>
+                            <p className="text-xs text-muted">
+                              {p.storeName} · {photoCount} {photoCount === 1 ? 'photo' : 'photos'}
+                            </p>
                           </div>
                         </div>
                       </td>
                       <td className="py-3.5 px-5 text-xs font-medium text-muted">
                         {p.category}
                       </td>
-                      <td className="py-3.5 px-5 text-xs text-ink">{p.unit}</td>
+                      <td className="py-3.5 px-5 text-xs text-ink font-medium">{p.unit}</td>
                       <td className="py-3.5 px-5">
                         <span className="font-bold text-earthy">
                           ৳{(disc > 0 && disc < reg ? disc : reg).toFixed(2)}
@@ -159,14 +173,19 @@ export default function MyStoreProducts() {
                         <div className="inline-flex items-center gap-2">
                           <button
                             type="button"
-                            onClick={() =>
+                            onClick={() => {
+                              const gallery =
+                                Array.isArray(p.images) && p.images.length > 0
+                                  ? [p.images[0] || '', p.images[1] || '', p.images[2] || '']
+                                  : [p.image || '', '', ''];
                               setEditing({
                                 ...p,
                                 regularPrice: p.regularPrice ?? p.price ?? 0,
                                 discountedPrice: p.discountedPrice ?? 0,
                                 stockQuantity: p.stockQuantity ?? 0,
-                              })
-                            }
+                                images: gallery,
+                              });
+                            }}
                             className="p-2 rounded-lg border border-sand-border text-earthy hover:bg-beige/70 cursor-pointer"
                             aria-label="Edit product"
                           >
@@ -196,7 +215,7 @@ export default function MyStoreProducts() {
         <div className="fixed inset-0 z-50 bg-[#2E241B]/50 flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveEdit}
-            className="bg-warm-card rounded-3xl border border-sand-border max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"
+            className="bg-warm-card rounded-3xl border border-sand-border max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between">
               <h3 className="font-heading text-xl font-bold text-earthy">Edit Product</h3>
@@ -221,7 +240,7 @@ export default function MyStoreProducts() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-ink mb-1">Category</label>
                   <select
@@ -238,12 +257,9 @@ export default function MyStoreProducts() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-ink mb-1">Unit</label>
-                  <input
-                    type="text"
-                    required
+                  <UnitSelector
                     value={editing.unit}
-                    onChange={(e) => setEditing((p) => ({ ...p, unit: e.target.value }))}
-                    className="gb-input px-3.5 py-2.5 text-sm"
+                    onChange={(nextUnit) => setEditing((p) => ({ ...p, unit: nextUnit }))}
                   />
                 </div>
               </div>
@@ -287,16 +303,10 @@ export default function MyStoreProducts() {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-ink mb-1">Image URL</label>
-                <input
-                  type="url"
-                  required
-                  value={editing.image}
-                  onChange={(e) => setEditing((p) => ({ ...p, image: e.target.value }))}
-                  className="gb-input px-3.5 py-2.5 text-sm"
-                />
-              </div>
+              <ProductImagesInput
+                images={editing.images || [editing.image || '', '', '']}
+                onChange={(nextImages) => setEditing((p) => ({ ...p, images: nextImages }))}
+              />
 
               <div>
                 <label className="block text-xs font-semibold text-ink mb-1">Description</label>
