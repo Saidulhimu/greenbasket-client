@@ -9,12 +9,14 @@ import {
   Lock,
   Mail,
   Store,
+  Upload,
   User,
   X,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import { getErrorMessage } from '../../lib/api';
+import { compressImageFile } from '../../utils/imageUpload';
 import GoogleSignInButton from '../../components/auth/GoogleSignInButton';
 import BrandLogo from '../../components/common/BrandLogo';
 import { ButtonSpinner, LoadingScreen } from '../../components/common/LoadingScreen';
@@ -170,18 +172,45 @@ export default function RegisterPage() {
 
           <div>
             <label htmlFor="reg-photo" className="block text-xs font-semibold text-ink mb-1.5">
-              Photo URL
+              Photo URL (or Upload from Device)
             </label>
-            <div className="relative">
-              <ImageIcon className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                id="reg-photo"
-                type="url"
-                value={form.photoURL}
-                onChange={(e) => handleChange('photoURL', e.target.value)}
-                placeholder="https://example.com/avatar.jpg"
-                className="gb-input pl-10 pr-3.5 py-2.5 text-sm"
-              />
+            <div className="flex items-center gap-2">
+              <div className="relative flex-1 min-w-0">
+                <ImageIcon className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  id="reg-photo"
+                  type="text"
+                  value={form.photoURL.startsWith('data:image/') ? '' : form.photoURL}
+                  onChange={(e) => handleChange('photoURL', e.target.value)}
+                  placeholder={
+                    form.photoURL.startsWith('data:image/')
+                      ? 'Uploaded image attached (or paste URL)'
+                      : 'https://example.com/avatar.jpg'
+                  }
+                  className="gb-input pl-10 pr-3.5 py-2.5 text-sm"
+                />
+              </div>
+              <label className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-sand-border bg-cream hover:bg-beige/70 text-xs font-semibold text-earthy cursor-pointer">
+                <Upload className="w-3.5 h-3.5 text-olive" />
+                Upload
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = '';
+                    if (!file) return;
+                    try {
+                      const compressed = await compressImageFile(file, { maxSize: 380 });
+                      handleChange('photoURL', compressed);
+                      toast.success('Photo uploaded!');
+                    } catch (err) {
+                      toast.error(err?.message || 'Could not process image.');
+                    }
+                  }}
+                  className="hidden"
+                />
+              </label>
             </div>
           </div>
 
