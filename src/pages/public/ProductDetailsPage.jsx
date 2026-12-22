@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -6,30 +6,41 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Heart,
   Minus,
   Plus,
   ShieldCheck,
   ShoppingBag,
+  Star,
   Store,
   Truck,
+  X,
+  ZoomIn,
 } from 'lucide-react';
 import api, { getErrorMessage } from '../../lib/api';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
+import { useWishlist } from '../../context/WishlistContext';
 import EmptyState from '../../components/common/EmptyState';
+import ProductCard from '../../components/common/ProductCard';
+import VerifiedReviewsSection from '../../components/products/VerifiedReviewsSection';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart } = useCart();
   const { user } = useAuth();
+  const { isWishlisted, toggleWishlist } = useWishlist();
   const isNonCustomer = Boolean(user?.role && user.role !== 'customer');
 
   const [product, setProduct] = useState(null);
+  const [relatedProducts, setRelatedProducts] = useState([]);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [liveRating, setLiveRating] = useState({ averageRating: 0, reviewCount: 0 });
 
   useEffect(() => {
     let mounted = true;
@@ -37,11 +48,32 @@ export default function ProductDetailsPage() {
       setLoading(true);
       setError('');
       setActiveImageIdx(0);
+      setLightboxOpen(false);
       setQuantity(1);
       try {
         const { data } = await api.get(`/products/${id}`);
         if (!mounted) return;
-        setProduct(data?.product || data?.data || data);
+        const loaded = data?.product || data?.data || data;
+        setProduct(loaded);
+        setLiveRating({
+          averageRating: Number(loaded?.averageRating || 0),
+          reviewCount: Number(loaded?.reviewCount || 0),
+        });
+
+        const categoryQuery = loaded?.category
+          ? `&category=${encodeURIComponent(loaded.category)}`
+          : '';
+        const relRes = await api.get(`/products?exclude=${id}&limit=4${categoryQuery}`);
+        if (!mounted) return;
+        let related = relRes?.data?.products || [];
+        if (related.length < 4) {
+          const moreRes = await api.get(`/products?exclude=${id}&limit=4`);
+          if (!mounted) return;
+          const existingIds = new Set(related.map((p) => p._id));
+          const extra = (moreRes?.data?.products || []).filter((p) => !existingIds.has(p._id));
+          related = [...related, ...extra].slice(0, 4);
+        }
+        setRelatedProducts(related);
       } catch (err) {
         if (!mounted) return;
         setError(getErrorMessage(err, 'Could not load product details.'));
@@ -64,6 +96,29 @@ export default function ProductDetailsPage() {
     if (product.image) return [product.image];
     return [];
   }, [product]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+      if (e.key === 'ArrowLeft' && galleryImages.length > 1) {
+        setActiveImageIdx((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
+      }
+      if (e.key === 'ArrowRight' && galleryImages.length > 1) {
+        setActiveImageIdx((prev) => (prev + 1) % galleryImages.length);
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [lightboxOpen, galleryImages.length]);
+
+  const handleSummaryChange = useCallback((summary) => {
+    if (!summary) return;
+    setLiveRating({
+      averageRating: Number(summary.averageRating || 0),
+      reviewCount: Number(summary.reviewCount || 0),
+    });
+  }, []);
 
   if (loading) {
     return (
@@ -134,8 +189,14 @@ export default function ProductDetailsPage() {
     }
   };
 
+  const saved = isWishlisted(product._id || product.id);
+
+  const handleToggleWishlist = async () => {
+    await toggleWishlist(product);
+  };
+
   return (
-    <div className="gb-container py-10 space-y-6">
+    <div className="gb-container py-10 space-y-10">
       <div className="flex items-center justify-between gap-4">
         <Link
           to="/shop"
@@ -156,7 +217,7 @@ export default function ProductDetailsPage() {
       >
         {/* Multi-Image Gallery Showcase */}
         <div className="lg:col-span-6 space-y-3.5">
-          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-beige/60 border border-sand-border">
+          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-beige/60 border border-sand-border group">
             <AnimatePresence mode="wait">
               <motion.img
                 key={currentImage}
@@ -166,7 +227,8 @@ export default function ProductDetailsPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0.35 }}
                 transition={{ duration: 0.22 }}
-                className="w-full h-full object-cover"
+                onClick={() => setLightboxOpen(true)}
+                className="w-full h-full object-cover cursor-zoom-in"
               />
             </AnimatePresence>
 
@@ -175,6 +237,16 @@ export default function ProductDetailsPage() {
                 -{computedDiscountPct}% OFF
               </span>
             )}
+
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              aria-label="Open full-screen image zoom"
+              className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-warm-card/92 hover:bg-warm-card border border-sand-border text-xs font-semibold text-earthy shadow cursor-pointer"
+            >
+              <ZoomIn className="w-3.5 h-3.5" />
+              Zoom
+            </button>
 
             {galleryImages.length > 1 && (
               <>
@@ -258,9 +330,37 @@ export default function ProductDetailsPage() {
               )}
             </div>
 
-            <h1 className="font-heading text-2xl sm:text-4xl font-bold text-earthy leading-tight">
-              {product.name}
-            </h1>
+            <div className="flex items-start justify-between gap-3">
+              <h1 className="font-heading text-2xl sm:text-4xl font-bold text-earthy leading-tight">
+                {product.name}
+              </h1>
+              <button
+                type="button"
+                onClick={handleToggleWishlist}
+                aria-label={saved ? 'Remove from Wishlist' : 'Save to Wishlist'}
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                  saved
+                    ? 'bg-burnt-tint border-burnt/40 text-burnt'
+                    : 'bg-cream border-sand-border text-earthy hover:border-burnt hover:text-burnt'
+                }`}
+              >
+                <Heart className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
+                <span className="hidden sm:inline">{saved ? 'Saved' : 'Save'}</span>
+              </button>
+            </div>
+
+            {liveRating.reviewCount > 0 && (
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-earthy">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-burnt-tint border border-burnt/25 text-burnt">
+                  <Star className="w-3.5 h-3.5 fill-current" />
+                  {liveRating.averageRating.toFixed(1)}
+                </span>
+                <span className="text-muted">
+                  Based on {liveRating.reviewCount} verified buyer review
+                  {liveRating.reviewCount === 1 ? '' : 's'}
+                </span>
+              </div>
+            )}
 
             <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-beige/45 border border-sand-border">
               <div className="w-10 h-10 rounded-xl bg-earthy text-warm-card flex items-center justify-center shrink-0">
@@ -374,6 +474,123 @@ export default function ProductDetailsPage() {
           </div>
         </div>
       </motion.div>
+
+      {/* Verified Customer Reviews */}
+      <VerifiedReviewsSection productId={id} onSummaryChange={handleSummaryChange} />
+
+      {/* Related Groceries */}
+      {relatedProducts.length > 0 && (
+        <motion.section
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.4 }}
+          className="space-y-5"
+        >
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-olive">
+                Fresh Picks For You
+              </p>
+              <h2 className="font-heading text-2xl font-bold text-earthy mt-0.5">
+                Related Groceries
+              </h2>
+            </div>
+            <Link
+              to={`/shop?category=${encodeURIComponent(product.category)}`}
+              className="text-xs font-semibold text-earthy hover:text-burnt transition-colors"
+            >
+              Browse {product.category}
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {relatedProducts.map((rel) => (
+              <ProductCard key={rel._id || rel.id} product={rel} mode="featured" />
+            ))}
+          </div>
+        </motion.section>
+      )}
+
+      {/* Image Zoom Lightbox */}
+      <AnimatePresence>
+        {lightboxOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightboxOpen(false)}
+            className="fixed inset-0 z-50 bg-[#1F1711]/90 backdrop-blur-xs flex items-center justify-center p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-4xl w-full space-y-3"
+            >
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close zoom preview"
+                className="absolute -top-12 right-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-warm-card text-earthy text-xs font-bold shadow cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+                Close
+              </button>
+
+              <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-warm-card border border-sand-border shadow-2xl">
+                <img
+                  src={currentImage}
+                  alt={product.name}
+                  className="w-full h-full object-contain bg-[#2E241B]"
+                />
+                {galleryImages.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveImageIdx(
+                          (prev) => (prev - 1 + galleryImages.length) % galleryImages.length
+                        )
+                      }
+                      aria-label="Previous photo"
+                      className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-warm-card/90 text-earthy flex items-center justify-center shadow cursor-pointer"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveImageIdx((prev) => (prev + 1) % galleryImages.length)
+                      }
+                      aria-label="Next photo"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-warm-card/90 text-earthy flex items-center justify-center shadow cursor-pointer"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {galleryImages.length > 1 && (
+                <div className="flex items-center justify-center gap-2.5">
+                  {galleryImages.map((imgUrl, idx) => (
+                    <button
+                      key={`${imgUrl}-lb-${idx}`}
+                      type="button"
+                      onClick={() => setActiveImageIdx(idx)}
+                      className={`w-16 h-12 rounded-xl overflow-hidden border-2 cursor-pointer ${
+                        idx === activeImageIdx
+                          ? 'border-burnt scale-105'
+                          : 'border-warm-card/40 opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      <img src={imgUrl} alt="" className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

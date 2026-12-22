@@ -17,7 +17,7 @@ import { useCart } from '../../context/CartContext';
 
 export default function Navbar() {
   const { user, isAuthenticated, logout, getDashboardPath } = useAuth();
-  const { cartCount } = useCart();
+  const { cartCount, openDrawer } = useCart();
   const navigate = useNavigate();
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -73,10 +73,11 @@ export default function Navbar() {
         <div className="flex items-center gap-2.5">
           <NotificationBell />
           {(!isAuthenticated || user?.role === 'customer') && (
-            <Link
-              to={user?.role === 'customer' ? '/dashboard/customer/cart' : '/cart'}
-              aria-label="Shopping Cart"
-              className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-sand-border bg-warm-card text-earthy hover:border-earthy hover:bg-beige/50 transition-colors"
+            <button
+              type="button"
+              onClick={openDrawer}
+              aria-label="Open Shopping Cart"
+              className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-sand-border bg-warm-card text-earthy hover:border-earthy hover:bg-beige/50 transition-colors cursor-pointer"
             >
               <ShoppingCart className="w-5 h-5" />
               {cartCount > 0 && (
@@ -84,7 +85,7 @@ export default function Navbar() {
                   {cartCount}
                 </span>
               )}
-            </Link>
+            </button>
           )}
 
           {!isAuthenticated ? (

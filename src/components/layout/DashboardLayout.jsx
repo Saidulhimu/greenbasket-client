@@ -10,7 +10,7 @@ import GroceryAssistant from '../assistant/GroceryAssistant';
 
 export default function DashboardLayout({ title, navItems = [] }) {
   const { user, logout } = useAuth();
-  const { cartCount } = useCart();
+  const { cartCount, openDrawer } = useCart();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -167,16 +167,17 @@ export default function DashboardLayout({ title, navItems = [] }) {
           <div className="flex items-center gap-3">
             <NotificationBell />
             {user?.role === 'customer' && (
-              <Link
-                to="/dashboard/customer/cart"
-                className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-sand-border bg-cream text-xs font-semibold text-earthy hover:bg-beige/70"
+              <button
+                type="button"
+                onClick={openDrawer}
+                className="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-sand-border bg-cream text-xs font-semibold text-earthy hover:bg-beige/70 cursor-pointer"
               >
                 <ShoppingCart className="w-4 h-4" />
                 <span className="hidden sm:inline">Cart</span>
                 <span className="px-1.5 py-0.5 rounded-full bg-burnt text-white text-[10px]">
                   {cartCount}
                 </span>
-              </Link>
+              </button>
             )}
             <div className="hidden sm:flex items-center gap-2.5">
               <UserAvatar

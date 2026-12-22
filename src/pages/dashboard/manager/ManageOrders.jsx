@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
-import { ArrowRight, Calendar, Eye, Phone, User } from 'lucide-react';
+import { ArrowRight, Calendar, Eye, Phone, Search, User, X } from 'lucide-react';
 import api, { getErrorMessage } from '../../../lib/api';
 import { DashboardSkeleton } from '../../../components/common/LoadingScreen';
 import EmptyState from '../../../components/common/EmptyState';
@@ -28,6 +28,7 @@ export default function ManageOrders() {
   const [updatingId, setUpdatingId] = useState('');
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [statusFilter, setStatusFilter] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const loadOrders = async () => {
     setLoading(true);
@@ -46,9 +47,20 @@ export default function ManageOrders() {
   }, []);
 
   const filteredOrders = useMemo(() => {
-    if (statusFilter === 'All') return orders;
-    return orders.filter((o) => (o.orderStatus || 'pending') === statusFilter);
-  }, [orders, statusFilter]);
+    const q = searchQuery.trim().toLowerCase();
+    return orders.filter((o) => {
+      const matchesStatus =
+        statusFilter === 'All' || (o.orderStatus || 'pending') === statusFilter;
+      if (!matchesStatus) return false;
+      if (!q) return true;
+      const orderNo = String(o.orderNumber || '').toLowerCase();
+      const custName = String(
+        o.deliveryInfo?.customerName || o.customerName || ''
+      ).toLowerCase();
+      const phone = String(o.deliveryInfo?.contactNumber || '').toLowerCase();
+      return orderNo.includes(q) || custName.includes(q) || phone.includes(q);
+    });
+  }, [orders, statusFilter, searchQuery]);
 
   const handleStatusChange = async (orderId, nextStatus) => {
     setUpdatingId(orderId);
@@ -89,9 +101,31 @@ export default function ManageOrders() {
               Confirm incoming orders and guide deliveries stage by stage.
             </p>
           </div>
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-olive-tint text-olive border border-olive/25">
-            {orders.length} Total Orders
-          </span>
+          <div className="flex items-center gap-2.5 w-full sm:w-auto">
+            <div className="relative flex-1 sm:w-64">
+              <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search order #, customer, phone..."
+                className="gb-input pl-9 pr-8 py-2 text-xs"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear order search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+            <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-olive-tint text-olive border border-olive/25 shrink-0">
+              {filteredOrders.length} / {orders.length}
+            </span>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">

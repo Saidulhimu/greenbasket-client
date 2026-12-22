@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import {
   Package,
   CheckCircle2,
@@ -11,6 +12,7 @@ import {
   Banknote,
   PlusCircle,
   ClipboardList,
+  RefreshCw,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -39,28 +41,37 @@ export default function ManagerOverview() {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [restockingId, setRestockingId] = useState('');
+
+  const loadStats = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) setLoading(true);
+    setError('');
+    try {
+      const { data } = await api.get('/manager/overview');
+      setStats(data?.stats || data?.data || data);
+    } catch (err) {
+      setError(getErrorMessage(err, 'Unable to load store analytics.'));
+    } finally {
+      if (!silent) setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    let active = true;
-    const loadStats = async () => {
-      setLoading(true);
-      setError('');
-      try {
-        const { data } = await api.get('/manager/overview');
-        if (!active) return;
-        setStats(data?.stats || data?.data || data);
-      } catch (err) {
-        if (!active) return;
-        setError(getErrorMessage(err, 'Unable to load store analytics.'));
-      } finally {
-        if (active) setLoading(false);
-      }
-    };
     loadStats();
-    return () => {
-      active = false;
-    };
-  }, []);
+  }, [loadStats]);
+
+  const handleQuickRestock = async (item, addAmount) => {
+    setRestockingId(item._id);
+    try {
+      await api.patch(`/manager/products/${item._id}/restock`, { addStock: addAmount });
+      toast.success(`Added +${addAmount} units to "${item.name}".`);
+      await loadStats({ silent: true });
+    } catch (err) {
+      toast.error(getErrorMessage(err, 'Failed to restock product.'));
+    } finally {
+      setRestockingId('');
+    }
+  };
 
   if (loading) return <DashboardSkeleton />;
 
@@ -266,6 +277,89 @@ export default function ManagerOverview() {
             </ResponsiveContainer>
           </div>
         </div>
+      </div>
+
+      {/* Low-Stock Quick Restock Panel */}
+      <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)] space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-burnt-tint border border-burnt/25 text-burnt flex items-center justify-center">
+              <AlertTriangle className="w-4.5 h-4.5" />
+            </div>
+            <div>
+              <h3 className="font-heading text-lg font-bold text-earthy">
+                Low-Stock Quick Restock Alerts
+              </h3>
+              <p className="text-xs text-muted">
+                Products with 5 or fewer units left — restock directly with one click.
+              </p>
+            </div>
+          </div>
+          <Link to="/dashboard/manager/store" className="gb-btn-secondary text-xs py-2 px-3.5">
+            View Full Store Catalog
+          </Link>
+        </div>
+
+        {!Array.isArray(stats.lowStockItems) || stats.lowStockItems.length === 0 ? (
+          <div className="p-5 rounded-2xl bg-olive-tint/60 border border-olive/20 flex items-center gap-3 text-sm font-medium text-olive">
+            <CheckCircle2 className="w-5 h-5 shrink-0" />
+            All products in your store are well stocked (above 5 units).
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {stats.lowStockItems.map((item) => {
+              const qty = Number(item.stockQuantity || 0);
+              const busy = restockingId === item._id;
+              return (
+                <div
+                  key={item._id}
+                  className="p-3.5 rounded-2xl bg-cream border border-sand-border flex items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="w-12 h-12 rounded-xl object-cover border border-sand-border shrink-0 bg-beige/60"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-ink truncate">{item.name}</p>
+                      <p className="text-xs text-muted">
+                        {item.unit} ·{' '}
+                        <span
+                          className={`font-bold ${
+                            qty === 0 ? 'text-red-700' : 'text-burnt'
+                          }`}
+                        >
+                          {qty === 0 ? 'Out of Stock (0)' : `${qty} left`}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => handleQuickRestock(item, 5)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-olive-tint text-olive border border-olive/25 hover:bg-olive hover:text-warm-card disabled:opacity-50 transition-colors cursor-pointer"
+                    >
+                      <RefreshCw className={`w-3 h-3 ${busy ? 'animate-spin' : ''}`} />
+                      +5
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => handleQuickRestock(item, 15)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-earthy text-warm-card hover:bg-earthy-hover disabled:opacity-50 transition-colors cursor-pointer"
+                    >
+                      +15
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

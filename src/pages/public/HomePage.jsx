@@ -415,28 +415,37 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {CATEGORY_HIGHLIGHTS.map((cat) => (
-            <Link
+          {CATEGORY_HIGHLIGHTS.map((cat, idx) => (
+            <motion.div
               key={cat.name}
-              to={`/shop?category=${encodeURIComponent(cat.name)}`}
-              className="group bg-warm-card border border-sand-border rounded-2xl overflow-hidden flex flex-col h-full hover:border-earthy transition-colors shadow-[0_3px_14px_rgba(112,66,31,0.06)]"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.35, delay: idx * 0.06 }}
+              whileHover={{ y: -4 }}
+              className="h-full"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-beige/60">
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <div className="p-4 flex items-center justify-between gap-2">
-                <div>
-                  <h3 className="font-heading text-base font-bold text-earthy">{cat.name}</h3>
-                  <p className="text-xs text-muted mt-0.5">{cat.subtitle}</p>
+              <Link
+                to={`/shop?category=${encodeURIComponent(cat.name)}`}
+                className="group bg-warm-card border border-sand-border rounded-2xl overflow-hidden flex flex-col h-full hover:border-earthy transition-colors shadow-[0_3px_14px_rgba(112,66,31,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(112,66,31,0.16)]"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-beige/60">
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
-                <ArrowRight className="w-4 h-4 text-earthy group-hover:translate-x-1 transition-transform shrink-0" />
-              </div>
-            </Link>
+                <div className="p-4 flex items-center justify-between gap-2">
+                  <div>
+                    <h3 className="font-heading text-base font-bold text-earthy">{cat.name}</h3>
+                    <p className="text-xs text-muted mt-0.5">{cat.subtitle}</p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-earthy group-hover:translate-x-1 transition-transform shrink-0" />
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </motion.section>
@@ -474,9 +483,14 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {HOW_IT_WORKS_STEPS.map((item) => (
-                <div
+              {HOW_IT_WORKS_STEPS.map((item, idx) => (
+                <motion.div
                   key={item.step}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.3, delay: idx * 0.06 }}
+                  whileHover={{ y: -2 }}
                   className="p-5 rounded-2xl bg-beige/45 border border-sand-border flex flex-col h-full"
                 >
                   <span className="text-xs font-bold text-burnt tracking-widest">
@@ -488,7 +502,7 @@ export default function HomePage() {
                   <p className="text-xs text-muted mt-1.5 leading-relaxed">
                     {item.description}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>

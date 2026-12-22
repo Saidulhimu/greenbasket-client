@@ -28,12 +28,18 @@ const getEffectiveUnitPrice = (item) => {
   return regular;
 };
 
+export const FREE_DELIVERY_THRESHOLD = 1200;
+
 export function CartProvider({ children }) {
   const { user, isAuthenticated } = useAuth();
   const userId = user?._id || user?.id || null;
   const isCustomer = !user?.role || user?.role === 'customer';
 
   const [items, setItems] = useState(() => (isCustomer ? readStoredCart(userId) : []));
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const openDrawer = useCallback(() => setDrawerOpen(true), []);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
   // Sync cart items whenever user logs in, logs out, or switches accounts
   useEffect(() => {
@@ -145,8 +151,16 @@ export function CartProvider({ children }) {
     );
     const subtotal = items.reduce((acc, item) => acc + Number(item.price) * item.quantity, 0);
     const discountSavings = Math.max(0, Number((regularSubtotal - subtotal).toFixed(2)));
-    const deliveryCharge = subtotal === 0 ? 0 : subtotal >= 1200 ? 0 : 60;
+    const deliveryCharge = subtotal === 0 ? 0 : subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : 60;
     const finalPayable = Number((subtotal + deliveryCharge).toFixed(2));
+    const freeDeliveryRemaining = Math.max(
+      0,
+      Number((FREE_DELIVERY_THRESHOLD - subtotal).toFixed(2))
+    );
+    const freeDeliveryProgress = Math.min(
+      100,
+      Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100)
+    );
 
     return {
       totalQuantity,
@@ -155,6 +169,9 @@ export function CartProvider({ children }) {
       discountSavings,
       deliveryCharge,
       finalPayable,
+      freeDeliveryThreshold: FREE_DELIVERY_THRESHOLD,
+      freeDeliveryRemaining,
+      freeDeliveryProgress,
     };
   }, [items]);
 
@@ -165,6 +182,9 @@ export function CartProvider({ children }) {
         userId,
         cartCount: isAuthenticated && isCustomer ? summary.totalQuantity : 0,
         summary,
+        drawerOpen,
+        openDrawer,
+        closeDrawer,
         addToCart,
         updateQuantity,
         removeFromCart,

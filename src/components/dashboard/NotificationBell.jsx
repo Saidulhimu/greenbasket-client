@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Bell, CheckCheck, Package, ShoppingBag } from 'lucide-react';
+import { Bell, CheckCheck, Package, ShoppingBag, Ticket } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
@@ -109,6 +109,14 @@ export default function NotificationBell() {
         // ignore
       }
     }
+    if (notif.type === 'promo_coupon') {
+      if (notif.couponCode) {
+        window.navigator?.clipboard?.writeText(notif.couponCode);
+        toast.success(`Promo code "${notif.couponCode}" copied! Apply it at Checkout.`);
+      }
+      navigate('/dashboard/customer/checkout');
+      return;
+    }
     navigate(targetOrdersPath);
   };
 
@@ -179,12 +187,16 @@ export default function NotificationBell() {
                   >
                     <div
                       className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
-                        n.type === 'new_order'
+                        n.type === 'new_order' || n.type === 'promo_coupon'
                           ? 'bg-burnt-tint text-burnt border border-burnt/25'
                           : 'bg-olive-tint text-olive border border-olive/25'
                       }`}
                     >
-                      <ShoppingBag className="w-4 h-4" />
+                      {n.type === 'promo_coupon' ? (
+                        <Ticket className="w-4 h-4" />
+                      ) : (
+                        <ShoppingBag className="w-4 h-4" />
+                      )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">

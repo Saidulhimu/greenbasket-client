@@ -1,16 +1,19 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ShoppingBag, Store, ArrowRight } from 'lucide-react';
+import { Heart, ShoppingBag, Star, Store, ArrowRight } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
+import { useWishlist } from '../../context/WishlistContext';
 
 export default function ProductCard({ product, mode = 'featured' }) {
   const { addToCart } = useCart();
   const { isAuthenticated } = useAuth();
+  const { isWishlisted, toggleWishlist } = useWishlist();
   const navigate = useNavigate();
   const location = useLocation();
 
   const id = product._id || product.id;
+  const saved = isWishlisted(id);
   const detailsPath = `/products/${id}`;
   const regularPrice = Number(product.regularPrice ?? product.price ?? 0);
   const discountedPrice = Number(product.discountedPrice ?? 0);
@@ -43,6 +46,14 @@ export default function ProductCard({ product, mode = 'featured' }) {
     e.stopPropagation();
     const ok = addToCart(product, 1);
     if (!ok && !isAuthenticated) {
+      navigate('/login', { state: { from: location } });
+    }
+  };
+
+  const handleToggleWishlist = async (e) => {
+    e.stopPropagation();
+    const res = await toggleWishlist(product);
+    if (res?.requiresAuth) {
       navigate('/login', { state: { from: location } });
     }
   };
@@ -96,12 +107,34 @@ export default function ProductCard({ product, mode = 'featured' }) {
         >
           {availabilityLabel}
         </span>
+
+        <button
+          type="button"
+          onClick={handleToggleWishlist}
+          aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+          className={`absolute bottom-3 right-3 w-8 h-8 rounded-full border flex items-center justify-center shadow-sm transition-all cursor-pointer ${
+            saved
+              ? 'bg-burnt text-white border-burnt'
+              : 'bg-warm-card/92 text-earthy border-sand-border hover:border-burnt hover:text-burnt'
+          }`}
+        >
+          <Heart className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
+        </button>
       </div>
 
       <div className="p-4 flex-1 flex flex-col">
-        <div className="flex items-center gap-1.5 text-xs text-muted font-medium mb-1.5">
-          <Store className="w-3.5 h-3.5 text-olive shrink-0" />
-          <span className="truncate">{product.storeName || 'GreenBasket Market'}</span>
+        <div className="flex items-center justify-between gap-2 text-xs text-muted font-medium mb-1.5">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <Store className="w-3.5 h-3.5 text-olive shrink-0" />
+            <span className="truncate">{product.storeName || 'GreenBasket Market'}</span>
+          </div>
+          {Number(product.reviewCount || 0) > 0 && (
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-earthy shrink-0">
+              <Star className="w-3.5 h-3.5 text-burnt fill-current" />
+              {Number(product.averageRating || 0).toFixed(1)}
+              <span className="text-muted font-normal">({product.reviewCount})</span>
+            </span>
+          )}
         </div>
 
         <h3 className="font-semibold text-base text-ink group-hover:text-earthy transition-colors leading-snug line-clamp-2 min-h-[2.75rem]">

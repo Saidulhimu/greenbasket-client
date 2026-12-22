@@ -89,11 +89,19 @@ export default function OrderDetailsModal({ order, onClose }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-sand-border">
-          <span className="text-sm font-bold text-ink">Total Order Amount</span>
-          <span className="font-heading text-xl font-bold text-earthy">
-            ৳{Number(order.totalAmount || 0).toFixed(2)}
-          </span>
+        <div className="space-y-1.5 pt-3 border-t border-sand-border text-sm">
+          {Number(order.couponDiscount || 0) > 0 && (
+            <div className="flex items-center justify-between text-xs font-semibold text-olive">
+              <span>Promo Coupon ({order.couponCode})</span>
+              <span>-৳{Number(order.couponDiscount).toFixed(2)}</span>
+            </div>
+          )}
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-bold text-ink">Total Order Amount</span>
+            <span className="font-heading text-xl font-bold text-earthy">
+              ৳{Number(order.totalAmount || 0).toFixed(2)}
+            </span>
+          </div>
         </div>
       </div>
     </div>

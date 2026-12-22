@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+
 export default function StatCard({ label, value, subtitle, icon: Icon, tone = 'olive' }) {
   const toneStyles = {
     olive: 'bg-olive-tint text-olive border border-olive/20',
@@ -16,7 +18,13 @@ export default function StatCard({ label, value, subtitle, icon: Icon, tone = 'o
   };
 
   return (
-    <div className="relative bg-warm-card border border-sand-border rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)] hover:shadow-[0_10px_24px_-8px_rgba(112,66,31,0.14)] transition-shadow overflow-hidden">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -2 }}
+      transition={{ duration: 0.25, ease: 'easeOut' }}
+      className="relative bg-warm-card border border-sand-border rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)] hover:shadow-[0_12px_26px_-8px_rgba(112,66,31,0.14)] transition-shadow overflow-hidden"
+    >
       <span
         className={`absolute top-0 left-0 right-0 h-1 ${accentBar[tone] || accentBar.olive}`}
         aria-hidden="true"
@@ -45,6 +53,6 @@ export default function StatCard({ label, value, subtitle, icon: Icon, tone = 'o
           <p className="text-xs text-muted mt-1.5 leading-snug">{subtitle}</p>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 }

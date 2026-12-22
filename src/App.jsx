@@ -6,20 +6,24 @@ import {
   LayoutDashboard,
   Users,
   Receipt,
+  Ticket,
   User,
   Package,
   PlusCircle,
   ClipboardList,
   ShoppingCart,
   CreditCard,
+  Heart,
 } from 'lucide-react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import { WishlistProvider } from './context/WishlistContext';
 import MainLayout from './components/layout/MainLayout';
 import DashboardLayout from './components/layout/DashboardLayout';
 import { PrivateRoute, RoleRoute } from './components/routing/RouteGuards';
 import { LoadingScreen } from './components/common/LoadingScreen';
 import ScrollToTop from './components/common/ScrollToTop';
+import CartDrawer from './components/cart/CartDrawer';
 import { ErrorBoundary } from './pages/error/ErrorFallbackPage';
 
 const HomePage = lazy(() => import('./pages/public/HomePage'));
@@ -33,6 +37,7 @@ const NotFoundPage = lazy(() => import('./pages/error/NotFoundPage'));
 const AdminOverview = lazy(() => import('./pages/dashboard/admin/AdminOverview'));
 const ManageManagers = lazy(() => import('./pages/dashboard/admin/ManageManagers'));
 const ManageTransactions = lazy(() => import('./pages/dashboard/admin/ManageTransactions'));
+const ManageCoupons = lazy(() => import('./pages/dashboard/admin/ManageCoupons'));
 
 const ManagerOverview = lazy(() => import('./pages/dashboard/manager/ManagerOverview'));
 const MyStoreProducts = lazy(() => import('./pages/dashboard/manager/MyStoreProducts'));
@@ -43,12 +48,14 @@ const CustomerOverview = lazy(() => import('./pages/dashboard/customer/CustomerO
 const MyCartPage = lazy(() => import('./pages/dashboard/customer/MyCartPage'));
 const CheckoutPage = lazy(() => import('./pages/dashboard/customer/CheckoutPage'));
 const MyOrdersPage = lazy(() => import('./pages/dashboard/customer/MyOrdersPage'));
+const WishlistPage = lazy(() => import('./pages/dashboard/customer/WishlistPage'));
 const ProfileSettings = lazy(() => import('./components/dashboard/ProfileSettings'));
 
 const ADMIN_NAV = [
   { to: '/dashboard/admin', label: 'Admin Overview', icon: LayoutDashboard, end: true },
   { to: '/dashboard/admin/managers', label: 'Manage Store Managers', icon: Users },
   { to: '/dashboard/admin/transactions', label: 'Manage Transactions', icon: Receipt },
+  { to: '/dashboard/admin/coupons', label: 'Manage Coupons', icon: Ticket },
   { to: '/dashboard/admin/profile', label: 'Admin Profile', icon: User },
 ];
 
@@ -62,6 +69,7 @@ const MANAGER_NAV = [
 
 const CUSTOMER_NAV = [
   { to: '/dashboard/customer', label: 'Customer Overview', icon: LayoutDashboard, end: true },
+  { to: '/dashboard/customer/wishlist', label: 'My Wishlist', icon: Heart },
   { to: '/dashboard/customer/cart', label: 'My Cart', icon: ShoppingCart },
   { to: '/dashboard/customer/checkout', label: 'Checkout', icon: CreditCard },
   { to: '/dashboard/customer/orders', label: 'My Orders', icon: ClipboardList },
@@ -124,6 +132,7 @@ function AppRoutes() {
         <Route index element={<AdminOverview />} />
         <Route path="managers" element={<ManageManagers />} />
         <Route path="transactions" element={<ManageTransactions />} />
+        <Route path="coupons" element={<ManageCoupons />} />
         <Route path="profile" element={<ProfileSettings />} />
       </Route>
 
@@ -153,6 +162,7 @@ function AppRoutes() {
         }
       >
         <Route index element={<CustomerOverview />} />
+        <Route path="wishlist" element={<WishlistPage />} />
         <Route path="cart" element={<MyCartPage />} />
         <Route path="checkout" element={<CheckoutPage />} />
         <Route path="orders" element={<MyOrdersPage />} />
@@ -170,24 +180,27 @@ export default function App() {
         <BrowserRouter>
           <ScrollToTop />
           <AuthProvider>
-            <CartProvider>
-              <AppRoutes />
-              <Toaster
-                position="top-right"
-                containerStyle={{ top: 82, right: 20 }}
-                toastOptions={{
-                  duration: 3500,
-                  style: {
-                    borderRadius: '14px',
-                    background: '#70421F',
-                    color: '#FFF7E8',
-                    border: '1px solid #E5D7C3',
-                    fontSize: '13px',
-                    fontWeight: '500',
-                  },
-                }}
-              />
-            </CartProvider>
+            <WishlistProvider>
+              <CartProvider>
+                <AppRoutes />
+                <CartDrawer />
+                <Toaster
+                  position="top-right"
+                  containerStyle={{ top: 82, right: 20 }}
+                  toastOptions={{
+                    duration: 3500,
+                    style: {
+                      borderRadius: '14px',
+                      background: '#70421F',
+                      color: '#FFF7E8',
+                      border: '1px solid #E5D7C3',
+                      fontSize: '13px',
+                      fontWeight: '500',
+                    },
+                  }}
+                />
+              </CartProvider>
+            </WishlistProvider>
           </AuthProvider>
         </BrowserRouter>
       </MotionConfig>
