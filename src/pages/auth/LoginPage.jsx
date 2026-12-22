@@ -9,11 +9,11 @@ import GoogleSignInButton from '../../components/auth/GoogleSignInButton';
 import { ButtonSpinner, LoadingScreen } from '../../components/common/LoadingScreen';
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { login, getDashboardPath } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(() => location.state?.registeredEmail || '');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -21,17 +21,23 @@ export default function LoginPage() {
   const [forgotOpen, setForgotOpen] = useState(false);
   const [resetEmail, setResetEmail] = useState('');
 
-  const intendedPath = location.state?.from?.pathname;
+  const fromLocation = location.state?.from;
+  const intendedPath = fromLocation?.pathname
+    ? `${fromLocation.pathname}${fromLocation.search || ''}`
+    : null;
 
-  const redirectUser = () => {
+  const redirectUser = (loggedUser) => {
     setRedirecting(true);
-    const target =
-      intendedPath && intendedPath !== '/login' && intendedPath !== '/register'
-        ? intendedPath
-        : '/';
+    const isValidIntended =
+      intendedPath &&
+      !intendedPath.startsWith('/login') &&
+      !intendedPath.startsWith('/register');
+    const target = isValidIntended
+      ? intendedPath
+      : getDashboardPath(loggedUser?.role);
     setTimeout(() => {
       navigate(target, { replace: true });
-    }, 650);
+    }, 550);
   };
 
   const handleSubmit = async (e) => {
@@ -45,7 +51,7 @@ export default function LoginPage() {
     try {
       const loggedUser = await login(email.trim(), password);
       toast.success(`Welcome back, ${loggedUser.name}!`);
-      redirectUser();
+      redirectUser(loggedUser);
     } catch (err) {
       toast.error(getErrorMessage(err, 'Invalid email or password.'));
     } finally {

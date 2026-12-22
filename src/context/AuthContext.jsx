@@ -71,11 +71,11 @@ export function AuthProvider({ children }) {
     return nextUser;
   };
 
-  const register = async (payload) => {
+  const register = async (payload, { autoLogin = false } = {}) => {
     const { data } = await api.post('/auth/register', payload);
     const nextToken = data?.token;
     const nextUser = data?.user;
-    if (nextToken && nextUser) {
+    if (autoLogin && nextToken && nextUser) {
       persistSession(nextToken, nextUser);
     }
     return nextUser || data;

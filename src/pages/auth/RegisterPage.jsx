@@ -19,7 +19,7 @@ import GoogleSignInButton from '../../components/auth/GoogleSignInButton';
 import { ButtonSpinner, LoadingScreen } from '../../components/common/LoadingScreen';
 
 export default function RegisterPage() {
-  const { register } = useAuth();
+  const { register, getDashboardPath } = useAuth();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -34,6 +34,7 @@ export default function RegisterPage() {
   const [touchedPassword, setTouchedPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
+  const [redirectMessage, setRedirectMessage] = useState('Redirecting to Login page...');
 
   const passwordRules = useMemo(() => {
     const val = form.password;
@@ -51,11 +52,20 @@ export default function RegisterPage() {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
-  const redirectToHome = () => {
+  const redirectToLogin = (registeredEmail) => {
+    setRedirectMessage('Account created! Taking you to the Login page...');
     setRedirecting(true);
     setTimeout(() => {
-      navigate('/', { replace: true });
-    }, 650);
+      navigate('/login', { replace: true, state: { registeredEmail } });
+    }, 550);
+  };
+
+  const redirectGoogleUserToDashboard = (loggedUser) => {
+    setRedirectMessage('Signing you in and opening your dashboard...');
+    setRedirecting(true);
+    setTimeout(() => {
+      navigate(getDashboardPath(loggedUser?.role), { replace: true });
+    }, 550);
   };
 
   const handleSubmit = async (e) => {
@@ -74,16 +84,17 @@ export default function RegisterPage() {
 
     setSubmitting(true);
     try {
-      const createdUser = await register({
+      const submittedEmail = form.email.trim();
+      await register({
         name: form.name.trim(),
-        email: form.email.trim(),
+        email: submittedEmail,
         photoURL: form.photoURL.trim(),
         password: form.password,
         role: form.role,
         storeName: form.role === 'manager' ? form.storeName.trim() : undefined,
       });
-      toast.success(`Welcome to GreenBasket, ${createdUser?.name || form.name.trim()}!`);
-      redirectToHome();
+      toast.success('Registration successful! Please sign in to continue.');
+      redirectToLogin(submittedEmail);
     } catch (err) {
       toast.error(getErrorMessage(err, 'Registration failed. Please check your details.'));
     } finally {
@@ -92,7 +103,7 @@ export default function RegisterPage() {
   };
 
   if (redirecting) {
-    return <LoadingScreen message="Setting up your account and taking you home..." />;
+    return <LoadingScreen message={redirectMessage} />;
   }
 
   return (
@@ -282,7 +293,7 @@ export default function RegisterPage() {
           <div className="flex-grow border-t border-sand-border" />
         </div>
 
-        <GoogleSignInButton roleHint={form.role} onSuccessRedirect={redirectToHome} />
+        <GoogleSignInButton roleHint={form.role} onSuccessRedirect={redirectGoogleUserToDashboard} />
 
         <p className="text-center text-sm text-muted">
           Already have an account?{' '}
