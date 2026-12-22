@@ -4,7 +4,7 @@ import BrandLogo from '../common/BrandLogo';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#4E2D14] text-cream mt-20 border-t border-[#70421F]">
+    <footer className="print:hidden bg-[#4E2D14] text-cream mt-20 border-t border-[#70421F]">
       <div className="gb-container py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="space-y-4">
           <BrandLogo to="/" inverted />

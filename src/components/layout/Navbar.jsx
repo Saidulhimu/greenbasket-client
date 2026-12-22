@@ -52,7 +52,7 @@ export default function Navbar() {
     }`;
 
   return (
-    <header className="sticky top-0 z-40 bg-cream/92 backdrop-blur-md border-b border-sand-border">
+    <header className="print:hidden sticky top-0 z-40 bg-cream/92 backdrop-blur-md border-b border-sand-border">
       <div className="gb-container h-18 flex items-center justify-between gap-4">
         <BrandLogo to="/" />
 

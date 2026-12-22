@@ -131,7 +131,7 @@ export default function GroceryAssistant() {
         type="button"
         onClick={() => setIsOpen((v) => !v)}
         aria-label={isOpen ? 'Minimize Grocery Assistant' : 'Open GreenBasket Grocery Assistant'}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-earthy text-warm-card font-semibold text-sm shadow-xl hover:bg-earthy-hover transition-all cursor-pointer border border-sand-border/30"
+        className="print:hidden fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-earthy text-warm-card font-semibold text-sm shadow-xl hover:bg-earthy-hover transition-all cursor-pointer border border-sand-border/30"
       >
         {isOpen ? (
           <>
@@ -153,7 +153,7 @@ export default function GroceryAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.96 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed bottom-20 right-5 z-50 w-[calc(100vw-2.25rem)] sm:w-[410px] h-[560px] max-h-[calc(100vh-6.75rem)] bg-warm-card rounded-3xl border border-sand-border shadow-[0_24px_60px_-15px_rgba(46,36,27,0.28)] flex flex-col overflow-hidden"
+            className="print:hidden fixed bottom-20 right-5 z-50 w-[calc(100vw-2.25rem)] sm:w-[410px] h-[560px] max-h-[calc(100vh-6.75rem)] bg-warm-card rounded-3xl border border-sand-border shadow-[0_24px_60px_-15px_rgba(46,36,27,0.28)] flex flex-col overflow-hidden"
           >
             {/* Clean Header */}
             <div className="bg-earthy text-warm-card px-5 py-3.5 flex items-center justify-between gap-3 shrink-0 border-b border-[#5A3418]">

@@ -217,3 +217,18 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #B89F7F;
 }
+
+/* Clean Single-Page Receipt Printing */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background-color: #FFFFFF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

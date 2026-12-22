@@ -73,15 +73,23 @@ export default function PaymentResultPage({ outcome = 'success' }) {
   const Icon = config.icon;
 
   return (
-    <div className="gb-container py-12 sm:py-16">
+    <div className="gb-container py-12 sm:py-16 print:py-2 print:px-0">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
-        className="max-w-2xl mx-auto bg-warm-card border border-sand-border rounded-3xl overflow-hidden shadow-lg"
+        className="max-w-2xl mx-auto bg-warm-card border border-sand-border rounded-3xl overflow-hidden shadow-lg print:shadow-none print:max-w-full"
       >
+        {/* Print-only Brand Header */}
+        <div className="hidden print:flex items-center justify-between px-8 py-3 bg-cream border-b border-sand-border text-xs">
+          <span className="font-heading text-base font-bold text-earthy">
+            GreenBasket · Official Payment Receipt
+          </span>
+          <span className="text-muted">{confirmedAt}</span>
+        </div>
+
         {/* Hero Receipt Banner */}
-        <div className={`bg-gradient-to-br ${config.headerBg} text-cream px-6 sm:px-10 py-9`}>
+        <div className={`bg-gradient-to-br ${config.headerBg} text-cream px-6 sm:px-10 py-9 print:py-6`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
@@ -105,7 +113,7 @@ export default function PaymentResultPage({ outcome = 'success' }) {
         </div>
 
         {/* Digital Receipt Details */}
-        <div className="p-6 sm:p-10 space-y-7">
+        <div className="p-6 sm:p-10 print:p-6 space-y-7 print:space-y-5">
           <div className="bg-beige/45 border border-sand-border rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-sand-border pb-3">
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-earthy">
@@ -174,7 +182,7 @@ export default function PaymentResultPage({ outcome = 'success' }) {
           )}
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-sand-border">
+          <div className="print:hidden flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-sand-border">
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to={outcome === 'success' ? '/dashboard/customer/orders' : '/dashboard/customer/cart'}
