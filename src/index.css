@@ -4,34 +4,46 @@
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  /* Official Warm Nature Colour Tokens */
-  --color-cream: #FFF7E8;
-  --color-beige: #F3E6D2;
-  --color-warm-card: #FFFCF5;
-  --color-earthy: #70421F;
-  --color-earthy-hover: #5A3418;
-  --color-burnt: #D9772B;
-  --color-burnt-hover: #BF641E;
-  --color-burnt-tint: #FDEFE2;
-  --color-olive: #5E7C3A;
-  --color-olive-hover: #4C662E;
-  --color-olive-tint: #EEF3E6;
-  --color-ink: #2E241B;
-  --color-muted: #786B5D;
-  --color-sand-border: #E5D7C3;
+  /* Centralized Natural Fresh Green Brand Tokens */
+  --color-primary: #0F3D2E;
+  --color-primary-hover: #14532D;
+  --color-emerald: #22C55E;
+  --color-lime: #A3E635;
+  --color-background: #FAFAF4;
+  --color-background-soft: #EEF6EA;
+  --color-surface: #FFFFFF;
+  --color-text: #19372B;
+  --color-muted: #64776A;
+  --color-border: #DCE8D9;
+  --color-accent: #F97316;
+
+  /* Semantic Aliases mapped across existing utility classes */
+  --color-cream: #FAFAF4;
+  --color-beige: #EEF6EA;
+  --color-warm-card: #FFFFFF;
+  --color-earthy: #0F3D2E;
+  --color-earthy-hover: #22C55E;
+  --color-burnt: #F97316;
+  --color-burnt-hover: #EA580C;
+  --color-burnt-tint: #FFF4EB;
+  --color-olive: #15803D;
+  --color-olive-hover: #0F3D2E;
+  --color-olive-tint: #EEF6EA;
+  --color-ink: #19372B;
+  --color-sand-border: #DCE8D9;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-cream);
-    color: var(--color-ink);
+    background-color: var(--color-background);
+    color: var(--color-text);
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--color-cream);
-    color: var(--color-ink);
+    background-color: var(--color-background);
+    color: var(--color-text);
   }
 
   h1, h2, .font-heading {
@@ -39,7 +51,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-burnt);
+    outline: 2px solid var(--color-emerald);
     outline-offset: 2px;
   }
 }
@@ -69,57 +81,58 @@
 .gb-section-heading {
   font-family: var(--font-display);
   font-weight: 700;
-  color: var(--color-earthy);
+  color: var(--color-primary);
   letter-spacing: -0.02em;
 }
 
 .gb-card {
-  background-color: var(--color-warm-card);
-  border: 1px solid var(--color-sand-border);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 1.25rem;
-  box-shadow: 0 4px 18px -6px rgba(112, 66, 31, 0.08);
+  box-shadow: 0 4px 18px -6px rgba(15, 61, 46, 0.08);
 }
 
 .gb-input {
   width: 100%;
-  background-color: var(--color-cream);
-  border: 1px solid var(--color-sand-border);
-  color: var(--color-ink);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
   border-radius: 0.75rem;
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .gb-input::placeholder {
   color: var(--color-muted);
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 .gb-input:focus {
   outline: none;
-  border-color: var(--color-earthy);
-  background-color: var(--color-warm-card);
-  box-shadow: 0 0 0 3px rgba(112, 66, 31, 0.12);
+  border-color: var(--color-emerald);
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16);
 }
 
-/* Consistent Warm Nature Button System */
+/* Primary Forest Green -> Hover Fresh Emerald */
 .gb-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--color-earthy);
-  color: var(--color-warm-card);
+  background-color: var(--color-primary);
+  color: #FFFFFF;
   font-weight: 600;
   border-radius: 0.75rem;
   padding: 0.75rem 1.375rem;
-  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
   cursor: pointer;
 }
 
 .gb-btn-primary:hover:not(:disabled) {
-  background-color: var(--color-earthy-hover);
+  background-color: var(--color-emerald);
+  color: var(--color-primary);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px -6px rgba(112, 66, 31, 0.35);
+  box-shadow: 0 8px 20px -6px rgba(34, 197, 94, 0.35);
 }
 
 .gb-btn-primary:active:not(:disabled) {
@@ -131,14 +144,14 @@
   cursor: not-allowed;
 }
 
-/* Olive Green Secondary Action Button */
+/* Fresh Emerald / Botanical Green Action Button */
 .gb-btn-olive {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--color-olive);
-  color: var(--color-warm-card);
+  background-color: #16A34A;
+  color: #FFFFFF;
   font-weight: 600;
   border-radius: 0.75rem;
   padding: 0.75rem 1.375rem;
@@ -147,18 +160,18 @@
 }
 
 .gb-btn-olive:hover:not(:disabled) {
-  background-color: var(--color-olive-hover);
+  background-color: var(--color-primary);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px -6px rgba(94, 124, 58, 0.35);
+  box-shadow: 0 8px 20px -6px rgba(15, 61, 46, 0.3);
 }
 
-/* Burnt Orange Selective Accent Button */
+/* Harvest Orange Selective Accent Button */
 .gb-btn-accent {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--color-burnt);
+  background-color: var(--color-accent);
   color: #FFFFFF;
   font-weight: 600;
   border-radius: 0.75rem;
@@ -170,18 +183,18 @@
 .gb-btn-accent:hover:not(:disabled) {
   background-color: var(--color-burnt-hover);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px -6px rgba(217, 119, 43, 0.35);
+  box-shadow: 0 8px 20px -6px rgba(249, 115, 22, 0.35);
 }
 
-/* Earthy Outline Button */
+/* Forest Green Outline Secondary Button */
 .gb-btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--color-warm-card);
-  color: var(--color-earthy);
-  border: 1px solid var(--color-sand-border);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
   font-weight: 600;
   border-radius: 0.75rem;
   padding: 0.75rem 1.375rem;
@@ -190,8 +203,8 @@
 }
 
 .gb-btn-secondary:hover:not(:disabled) {
-  background-color: var(--color-beige);
-  border-color: var(--color-earthy);
+  background-color: var(--color-background-soft);
+  border-color: var(--color-emerald);
 }
 
 .gb-btn-secondary:disabled {
@@ -199,23 +212,23 @@
   cursor: not-allowed;
 }
 
-/* Smooth Warm Scrollbar */
+/* Fresh Nature Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFF7E8;
+  background: var(--color-background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D6C4AB;
+  background: #C3D8BF;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B89F7F;
+  background: #9BBFA0;
 }
 
 /* Clean Single-Page Receipt Printing */

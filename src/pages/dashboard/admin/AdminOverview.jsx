@@ -29,7 +29,7 @@ import StatCard from '../../../components/dashboard/StatCard';
 import { DashboardSkeleton } from '../../../components/common/LoadingScreen';
 import EmptyState from '../../../components/common/EmptyState';
 
-const BAR_COLORS = ['#D9772B', '#5E7C3A', '#70421F'];
+const BAR_COLORS = ['#F97316', '#22C55E', '#0F3D2E'];
 
 export default function AdminOverview() {
   const [stats, setStats] = useState(null);
@@ -88,7 +88,7 @@ export default function AdminOverview() {
   return (
     <div className="space-y-6">
       {/* Executive Header Strip */}
-      <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]">
+      <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)]">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-olive">
             Platform Analytics
@@ -171,7 +171,7 @@ export default function AdminOverview() {
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]">
+        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)]">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="font-heading text-lg font-bold text-earthy">
@@ -188,37 +188,37 @@ export default function AdminOverview() {
               <AreaChart data={revenueChartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                 <defs>
                   <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#5E7C3A" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#5E7C3A" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor="#22C55E" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#22C55E" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5D7C3" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#DCE8D9" vertical={false} />
                 <XAxis
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 11, fill: '#786B5D' }}
+                  tick={{ fontSize: 11, fill: '#64776A' }}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 11, fill: '#786B5D' }}
+                  tick={{ fontSize: 11, fill: '#64776A' }}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#FFFCF5',
-                    borderColor: '#E5D7C3',
+                    backgroundColor: '#FFFFFF',
+                    borderColor: '#DCE8D9',
                     borderRadius: '12px',
-                    color: '#2E241B',
+                    color: '#19372B',
                     fontSize: '12px',
                   }}
                 />
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#5E7C3A"
+                  stroke="#22C55E"
                   strokeWidth={2.5}
-                  dot={{ r: 4, fill: '#5E7C3A', stroke: '#FFFCF5', strokeWidth: 2 }}
+                  dot={{ r: 4, fill: '#22C55E', stroke: '#FFFFFF', strokeWidth: 2 }}
                   fillOpacity={1}
                   fill="url(#revGrad)"
                 />
@@ -227,7 +227,7 @@ export default function AdminOverview() {
           </div>
         </div>
 
-        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]">
+        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)]">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="font-heading text-lg font-bold text-earthy">
@@ -242,25 +242,25 @@ export default function AdminOverview() {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={orderBreakdown} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5D7C3" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#DCE8D9" vertical={false} />
                 <XAxis
                   dataKey="name"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 12, fill: '#786B5D' }}
+                  tick={{ fontSize: 12, fill: '#64776A' }}
                 />
                 <YAxis
                   allowDecimals={false}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 11, fill: '#786B5D' }}
+                  tick={{ fontSize: 11, fill: '#64776A' }}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#FFFCF5',
-                    borderColor: '#E5D7C3',
+                    backgroundColor: '#FFFFFF',
+                    borderColor: '#DCE8D9',
                     borderRadius: '12px',
-                    color: '#2E241B',
+                    color: '#19372B',
                     fontSize: '12px',
                   }}
                 />

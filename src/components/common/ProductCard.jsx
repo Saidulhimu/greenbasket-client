@@ -72,7 +72,7 @@ export default function ProductCard({ product, mode = 'featured' }) {
       tabIndex={0}
       role="link"
       aria-label={`View details for ${product.name}`}
-      className="group bg-warm-card rounded-2xl border border-sand-border overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(112,66,31,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(112,66,31,0.18)] hover:border-earthy/50 transition-all cursor-pointer"
+      className="group bg-surface rounded-2xl border border-border overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(15,61,46,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(15,61,46,0.16)] hover:border-emerald/60 transition-all cursor-pointer"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-beige/60">
         <img
@@ -169,7 +169,7 @@ export default function ProductCard({ product, mode = 'featured' }) {
                 e.stopPropagation();
                 handleCardOpen();
               }}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-earthy text-warm-card hover:bg-earthy-hover transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-primary text-white hover:bg-[#16A34A] transition-colors cursor-pointer"
             >
               View Details
               <ArrowRight className="w-3.5 h-3.5" />
@@ -179,7 +179,7 @@ export default function ProductCard({ product, mode = 'featured' }) {
               type="button"
               disabled={isOutOfStock}
               onClick={handleAddToCart}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-earthy text-warm-card hover:bg-earthy-hover disabled:bg-beige disabled:text-muted disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#16A34A] text-white hover:bg-primary disabled:bg-beige disabled:text-muted disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               {isOutOfStock ? 'Out of Stock' : 'Add to Cart'}

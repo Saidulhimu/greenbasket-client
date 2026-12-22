@@ -99,7 +99,7 @@ export default function HomePage() {
     <div className="space-y-20 pb-6">
       {/* 1. Hero Section with 3 Grocery-Themed Sliders */}
       <section className="gb-container pt-6">
-        <div className="relative rounded-3xl overflow-hidden bg-[#4E2D14] text-cream min-h-[460px] lg:min-h-[520px] flex items-center shadow-xl border border-sand-border">
+        <div className="relative rounded-3xl overflow-hidden bg-[#0F3D2E] text-white min-h-[460px] lg:min-h-[520px] flex items-center shadow-xl border border-sand-border">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide.id}
@@ -114,7 +114,7 @@ export default function HomePage() {
                 alt={currentSlide.heading}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#3D220E]/94 via-[#4E2D14]/82 to-[#4E2D14]/30" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#09291E]/94 via-[#0F3D2E]/82 to-[#0F3D2E]/25" />
             </motion.div>
           </AnimatePresence>
 
@@ -128,17 +128,17 @@ export default function HomePage() {
                 transition={{ duration: 0.4 }}
                 className="space-y-5"
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-olive/90 border border-white/20 text-xs font-semibold text-cream shadow-xs">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22C55E]/20 border border-[#A3E635]/40 text-xs font-semibold text-white shadow-xs backdrop-blur-xs">
                   <span>{currentSlide.eyebrow}</span>
-                  <span className="w-1 h-1 rounded-full bg-beige" />
-                  <span className="text-warm-card font-bold">{currentSlide.badge}</span>
+                  <span className="w-1 h-1 rounded-full bg-[#A3E635]" />
+                  <span className="text-[#A3E635] font-bold">{currentSlide.badge}</span>
                 </div>
 
-                <h1 className="font-heading text-3xl sm:text-5xl font-bold leading-[1.12] tracking-tight text-warm-card">
+                <h1 className="font-heading text-3xl sm:text-5xl font-bold leading-[1.12] tracking-tight text-white">
                   {currentSlide.heading}
                 </h1>
 
-                <p className="text-base sm:text-lg text-beige/95 leading-relaxed max-w-xl">
+                <p className="text-base sm:text-lg text-[#EEF6EA]/95 leading-relaxed max-w-xl">
                   {currentSlide.description}
                 </p>
 
@@ -317,7 +317,7 @@ export default function HomePage() {
                   >
                     <motion.div
                       whileHover={{ y: -4 }}
-                      className="group bg-warm-card rounded-2xl border border-sand-border hover:border-earthy/50 overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(112,66,31,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(112,66,31,0.18)] transition-all"
+                      className="group bg-warm-card rounded-2xl border border-sand-border hover:border-emerald/60 overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(15,61,46,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(15,61,46,0.16)] transition-all"
                     >
                       <div className="relative aspect-[4/3] bg-beige/60 overflow-hidden">
                         <img
@@ -346,7 +346,7 @@ export default function HomePage() {
                               ৳{regular.toFixed(2)}
                             </span>
                           </div>
-                          <span className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-earthy text-warm-card group-hover:bg-earthy-hover transition-colors">
+                          <span className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#16A34A] text-white group-hover:bg-primary transition-colors">
                             Shop Now
                             <ArrowRight className="w-3.5 h-3.5" />
                           </span>
@@ -369,7 +369,7 @@ export default function HomePage() {
         transition={{ duration: 0.45 }}
         className="gb-container"
       >
-        <div className="relative overflow-hidden rounded-3xl border border-sand-border bg-gradient-to-b from-beige/75 via-beige/40 to-warm-card p-6 sm:p-10 lg:p-12 shadow-[0_8px_32px_-12px_rgba(112,66,31,0.1)]">
+        <div className="relative overflow-hidden rounded-3xl border border-sand-border bg-gradient-to-b from-beige/75 via-beige/40 to-warm-card p-6 sm:p-10 lg:p-12 shadow-[0_8px_32px_-12px_rgba(15,61,46,0.1)]">
           {/* Subtle Warm Nature Decorative Blobs */}
           <div
             aria-hidden="true"
@@ -430,7 +430,7 @@ export default function HomePage() {
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: idx * 0.08, ease: 'easeOut' }}
                   whileHover={{ y: -6 }}
-                  className="group relative bg-warm-card border border-sand-border hover:border-earthy/55 rounded-2xl p-6 flex flex-col h-full shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)] hover:shadow-[0_20px_38px_-14px_rgba(112,66,31,0.18)] transition-all overflow-hidden"
+                  className="group relative bg-warm-card border border-sand-border hover:border-emerald/60 rounded-2xl p-6 flex flex-col h-full shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)] hover:shadow-[0_20px_38px_-14px_rgba(15,61,46,0.16)] transition-all overflow-hidden"
                 >
                   <span
                     aria-hidden="true"
@@ -507,7 +507,7 @@ export default function HomePage() {
             >
               <Link
                 to={`/shop?category=${encodeURIComponent(cat.name)}`}
-                className="group bg-warm-card border border-sand-border rounded-2xl overflow-hidden flex flex-col h-full hover:border-earthy transition-colors shadow-[0_3px_14px_rgba(112,66,31,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(112,66,31,0.16)]"
+                className="group bg-warm-card border border-sand-border rounded-2xl overflow-hidden flex flex-col h-full hover:border-emerald transition-colors shadow-[0_3px_14px_rgba(15,61,46,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(15,61,46,0.15)]"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-beige/60">
                   <img
@@ -538,7 +538,7 @@ export default function HomePage() {
         transition={{ duration: 0.45 }}
         className="gb-container"
       >
-        <div className="relative overflow-hidden bg-gradient-to-br from-warm-card via-warm-card to-beige/70 border border-sand-border rounded-3xl p-6 sm:p-10 lg:p-12 shadow-[0_8px_32px_-12px_rgba(112,66,31,0.1)]">
+        <div className="relative overflow-hidden bg-gradient-to-br from-warm-card via-warm-card to-beige/70 border border-sand-border rounded-3xl p-6 sm:p-10 lg:p-12 shadow-[0_8px_32px_-12px_rgba(15,61,46,0.1)]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 -left-20 w-72 h-72 rounded-full bg-olive/8 blur-3xl"
@@ -606,7 +606,7 @@ export default function HomePage() {
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.38, delay: idx * 0.08, ease: 'easeOut' }}
                     whileHover={{ y: -5 }}
-                    className="group relative bg-cream/90 hover:bg-warm-card border border-sand-border hover:border-earthy/55 rounded-2xl p-5 sm:p-6 flex flex-col h-full shadow-[0_3px_14px_rgba(112,66,31,0.05)] hover:shadow-[0_18px_34px_-14px_rgba(112,66,31,0.16)] transition-all overflow-hidden"
+                    className="group relative bg-cream/90 hover:bg-warm-card border border-sand-border hover:border-emerald/60 rounded-2xl p-5 sm:p-6 flex flex-col h-full shadow-[0_3px_14px_rgba(15,61,46,0.05)] hover:shadow-[0_18px_34px_-14px_rgba(15,61,46,0.15)] transition-all overflow-hidden"
                   >
                     <div className="flex items-start justify-between gap-3 mb-4">
                       <div

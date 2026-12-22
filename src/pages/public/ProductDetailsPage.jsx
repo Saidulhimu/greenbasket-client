@@ -213,7 +213,7 @@ export default function ProductDetailsPage() {
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-warm-card border border-sand-border rounded-3xl p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 shadow-[0_8px_30px_-12px_rgba(112,66,31,0.12)]"
+        className="bg-warm-card border border-sand-border rounded-3xl p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 shadow-[0_8px_30px_-12px_rgba(15,61,46,0.12)]"
       >
         {/* Multi-Image Gallery Showcase */}
         <div className="lg:col-span-6 space-y-3.5">
@@ -250,7 +250,7 @@ export default function ProductDetailsPage() {
 
             {galleryImages.length > 1 && (
               <>
-                <span className="absolute top-4 right-4 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#2E241B]/70 text-cream backdrop-blur-xs">
+                <span className="absolute top-4 right-4 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#0F3D2E]/80 text-white backdrop-blur-xs">
                   {activeImageIdx + 1} / {galleryImages.length}
                 </span>
 
@@ -519,7 +519,7 @@ export default function ProductDetailsPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxOpen(false)}
-            className="fixed inset-0 z-50 bg-[#1F1711]/90 backdrop-blur-xs flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#0A291F]/90 backdrop-blur-xs flex items-center justify-center p-4"
           >
             <div
               onClick={(e) => e.stopPropagation()}
@@ -539,7 +539,7 @@ export default function ProductDetailsPage() {
                 <img
                   src={currentImage}
                   alt={product.name}
-                  className="w-full h-full object-contain bg-[#2E241B]"
+                  className="w-full h-full object-contain bg-[#0F3D2E]"
                 />
                 {galleryImages.length > 1 && (
                   <>

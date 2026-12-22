@@ -33,8 +33,8 @@ import StatCard from '../../../components/dashboard/StatCard';
 import { DashboardSkeleton } from '../../../components/common/LoadingScreen';
 import EmptyState from '../../../components/common/EmptyState';
 
-const PIE_COLORS = ['#5E7C3A', '#D9772B', '#B91C1C'];
-const ORDER_BAR_COLORS = ['#70421F', '#D9772B', '#5E7C3A'];
+const PIE_COLORS = ['#22C55E', '#F97316', '#DC2626'];
+const ORDER_BAR_COLORS = ['#0F3D2E', '#F97316', '#22C55E'];
 
 export default function ManagerOverview() {
   const { user } = useAuth();
@@ -100,7 +100,7 @@ export default function ManagerOverview() {
   return (
     <div className="space-y-6">
       {/* Store Header Strip */}
-      <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]">
+      <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)]">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-olive">
             Store Operations
@@ -184,7 +184,7 @@ export default function ManagerOverview() {
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]">
+        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)]">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="font-heading text-lg font-bold text-earthy">
@@ -215,10 +215,10 @@ export default function ManagerOverview() {
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#FFFCF5',
-                    borderColor: '#E5D7C3',
+                    backgroundColor: '#FFFFFF',
+                    borderColor: '#DCE8D9',
                     borderRadius: '12px',
-                    color: '#2E241B',
+                    color: '#19372B',
                     fontSize: '12px',
                   }}
                 />
@@ -228,7 +228,7 @@ export default function ManagerOverview() {
           </div>
         </div>
 
-        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]">
+        <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)]">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="font-heading text-lg font-bold text-earthy">
@@ -243,25 +243,25 @@ export default function ManagerOverview() {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={orderChartData} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5D7C3" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#DCE8D9" vertical={false} />
                 <XAxis
                   dataKey="name"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 12, fill: '#786B5D' }}
+                  tick={{ fontSize: 12, fill: '#64776A' }}
                 />
                 <YAxis
                   allowDecimals={false}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 11, fill: '#786B5D' }}
+                  tick={{ fontSize: 11, fill: '#64776A' }}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#FFFCF5',
-                    borderColor: '#E5D7C3',
+                    backgroundColor: '#FFFFFF',
+                    borderColor: '#DCE8D9',
                     borderRadius: '12px',
-                    color: '#2E241B',
+                    color: '#19372B',
                     fontSize: '12px',
                   }}
                 />
@@ -280,7 +280,7 @@ export default function ManagerOverview() {
       </div>
 
       {/* Low-Stock Quick Restock Panel */}
-      <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)] space-y-4">
+      <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)] space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-burnt-tint border border-burnt/25 text-burnt flex items-center justify-center">

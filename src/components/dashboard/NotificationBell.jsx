@@ -15,7 +15,7 @@ function formatRelativeTime(isoDate) {
   return new Date(isoDate).toLocaleDateString();
 }
 
-export default function NotificationBell() {
+export default function NotificationBell({ darkSurface = false }) {
   const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
@@ -126,7 +126,11 @@ export default function NotificationBell() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Order notifications"
-        className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-sand-border bg-warm-card text-earthy hover:border-earthy hover:bg-beige/50 transition-colors cursor-pointer"
+        className={`relative inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-colors cursor-pointer ${
+          darkSurface
+            ? 'border-white/20 bg-white/10 text-white hover:bg-white/20'
+            : 'border-sand-border bg-warm-card text-earthy hover:border-emerald hover:bg-beige/60'
+        }`}
       >
         <Bell className="w-4.5 h-4.5" />
         {unreadCount > 0 && (

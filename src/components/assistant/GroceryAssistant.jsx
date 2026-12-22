@@ -131,16 +131,16 @@ export default function GroceryAssistant() {
         type="button"
         onClick={() => setIsOpen((v) => !v)}
         aria-label={isOpen ? 'Minimize Grocery Assistant' : 'Open GreenBasket Grocery Assistant'}
-        className="print:hidden fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-earthy text-warm-card font-semibold text-sm shadow-xl hover:bg-earthy-hover transition-all cursor-pointer border border-sand-border/30"
+        className="print:hidden fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-primary text-white font-semibold text-sm shadow-xl hover:bg-primary-hover transition-all cursor-pointer border border-white/15"
       >
         {isOpen ? (
           <>
-            <ChevronDown className="w-5 h-5 text-[#F3C08C]" />
+            <ChevronDown className="w-5 h-5 text-[#A3E635]" />
             <span className="hidden sm:inline">Close Assistant</span>
           </>
         ) : (
           <>
-            <MessageSquare className="w-5 h-5 text-[#F3C08C]" />
+            <MessageSquare className="w-5 h-5 text-[#A3E635]" />
             <span className="hidden sm:inline">Grocery Assistant</span>
           </>
         )}
@@ -153,21 +153,21 @@ export default function GroceryAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.96 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="print:hidden fixed bottom-20 right-5 z-50 w-[calc(100vw-2.25rem)] sm:w-[410px] h-[560px] max-h-[calc(100vh-6.75rem)] bg-warm-card rounded-3xl border border-sand-border shadow-[0_24px_60px_-15px_rgba(46,36,27,0.28)] flex flex-col overflow-hidden"
+            className="print:hidden fixed bottom-20 right-5 z-50 w-[calc(100vw-2.25rem)] sm:w-[410px] h-[560px] max-h-[calc(100vh-6.75rem)] bg-warm-card rounded-3xl border border-sand-border shadow-[0_24px_60px_-15px_rgba(15,61,46,0.28)] flex flex-col overflow-hidden"
           >
             {/* Clean Header */}
-            <div className="bg-earthy text-warm-card px-5 py-3.5 flex items-center justify-between gap-3 shrink-0 border-b border-[#5A3418]">
+            <div className="bg-primary text-white px-5 py-3.5 flex items-center justify-between gap-3 shrink-0 border-b border-[#14532D]">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/15 flex items-center justify-center shrink-0">
-                  <ShoppingBasket className="w-5 h-5 text-[#F3C08C]" />
+                  <ShoppingBasket className="w-5 h-5 text-[#A3E635]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-heading font-bold text-sm leading-tight text-warm-card">
+                    <h3 className="font-heading font-bold text-sm leading-tight text-white">
                       Grocery Assistant
                     </h3>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-olive/90 text-[10px] font-semibold text-cream">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#B7E084]" />
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#22C55E]/25 text-[10px] font-semibold text-[#A3E635]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#A3E635]" />
                       Online
                     </span>
                   </div>
@@ -212,7 +212,7 @@ export default function GroceryAssistant() {
                         ? 'bg-earthy text-warm-card rounded-br-sm shadow-xs'
                         : msg.isError
                         ? 'bg-red-50 text-red-700 border border-red-200 rounded-bl-sm'
-                        : 'bg-warm-card text-ink border border-sand-border rounded-bl-sm shadow-[0_2px_10px_rgba(112,66,31,0.05)]'
+                        : 'bg-warm-card text-ink border border-sand-border rounded-bl-sm shadow-[0_2px_10px_rgba(15,61,46,0.05)]'
                     }`}
                   >
                     {msg.text}

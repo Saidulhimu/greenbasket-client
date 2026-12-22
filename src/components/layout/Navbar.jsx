@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   ShoppingCart,
+  Search,
   Menu,
   X,
   ChevronDown,
@@ -22,6 +23,7 @@ export default function Navbar() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [navSearch, setNavSearch] = useState('');
   const dropdownRef = useRef(null);
 
   useEffect(() => {
@@ -44,17 +46,24 @@ export default function Navbar() {
     navigate('/');
   };
 
+  const handleNavSearch = (e) => {
+    e.preventDefault();
+    const q = navSearch.trim();
+    setMobileOpen(false);
+    navigate(q ? `/shop?search=${encodeURIComponent(q)}` : '/shop');
+  };
+
   const navLinkClass = ({ isActive }) =>
     `px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors ${
       isActive
-        ? 'bg-earthy text-warm-card shadow-xs'
-        : 'text-ink hover:bg-beige/75 hover:text-earthy'
+        ? 'bg-[#22C55E] text-[#0F3D2E] shadow-xs'
+        : 'text-white/90 hover:bg-white/12 hover:text-white'
     }`;
 
   return (
-    <header className="print:hidden sticky top-0 z-40 bg-cream/92 backdrop-blur-md border-b border-sand-border">
+    <header className="print:hidden sticky top-0 z-40 bg-[#0F3D2E] text-white border-b border-[#14532D] shadow-sm">
       <div className="gb-container h-18 flex items-center justify-between gap-4">
-        <BrandLogo to="/" />
+        <BrandLogo to="/" inverted />
 
         <nav className="hidden md:flex items-center gap-1.5" aria-label="Primary Navigation">
           <NavLink to="/" end className={navLinkClass}>
@@ -70,18 +79,33 @@ export default function Navbar() {
           )}
         </nav>
 
+        <form
+          onSubmit={handleNavSearch}
+          className="hidden xl:flex items-center gap-2 bg-[#FAFAF4] border border-[#DCE8D9] rounded-xl px-3 py-1.5 w-60 focus-within:ring-2 focus-within:ring-[#22C55E]"
+        >
+          <Search className="w-4 h-4 text-[#64776A] shrink-0" />
+          <input
+            type="text"
+            value={navSearch}
+            onChange={(e) => setNavSearch(e.target.value)}
+            placeholder="Search fresh groceries..."
+            aria-label="Search groceries"
+            className="w-full bg-transparent text-xs text-[#19372B] placeholder:text-[#64776A] focus:outline-none"
+          />
+        </form>
+
         <div className="flex items-center gap-2.5">
-          <NotificationBell />
+          <NotificationBell darkSurface />
           {(!isAuthenticated || user?.role === 'customer') && (
             <button
               type="button"
               onClick={openDrawer}
               aria-label="Open Shopping Cart"
-              className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-sand-border bg-warm-card text-earthy hover:border-earthy hover:bg-beige/50 transition-colors cursor-pointer"
+              className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer"
             >
               <ShoppingCart className="w-5 h-5" />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-burnt text-white text-[11px] font-bold flex items-center justify-center shadow">
+                <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-[#F97316] text-white text-[11px] font-bold flex items-center justify-center shadow">
                   {cartCount}
                 </span>
               )}
@@ -92,11 +116,14 @@ export default function Navbar() {
             <div className="hidden md:flex items-center gap-2">
               <Link
                 to="/login"
-                className="px-4 py-2 rounded-xl text-sm font-semibold text-earthy hover:bg-beige/70 transition-colors"
+                className="px-4 py-2 rounded-xl text-sm font-semibold text-white hover:bg-white/12 transition-colors"
               >
                 Login
               </Link>
-              <Link to="/register" className="gb-btn-primary text-sm py-2 px-4">
+              <Link
+                to="/register"
+                className="inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-bold bg-[#22C55E] hover:bg-[#A3E635] text-[#0F3D2E] transition-colors shadow-xs"
+              >
                 Register
               </Link>
             </div>
@@ -105,7 +132,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setDropdownOpen((v) => !v)}
-                className="inline-flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl border border-sand-border bg-warm-card hover:border-earthy transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/18 text-white transition-colors cursor-pointer"
               >
                 <UserAvatar
                   src={user?.photoURL}
@@ -113,14 +140,14 @@ export default function Navbar() {
                   className="w-7 h-7 rounded-lg"
                 />
                 <div className="text-left hidden lg:block">
-                  <p className="text-xs font-bold text-ink leading-none max-w-28 truncate">
+                  <p className="text-xs font-bold text-white leading-none max-w-28 truncate">
                     {user?.name || 'Member'}
                   </p>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-olive mt-0.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A3E635] mt-0.5">
                     {user?.role === 'store_manager' ? 'Store Manager' : user?.role}
                   </p>
                 </div>
-                <ChevronDown className="w-4 h-4 text-muted" />
+                <ChevronDown className="w-4 h-4 text-white/80" />
               </button>
 
               {dropdownOpen && (
@@ -162,7 +189,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle Menu"
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-sand-border bg-warm-card text-earthy"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/20 bg-white/10 text-white"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -170,7 +197,20 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-sand-border bg-warm-card px-4 py-4 space-y-2">
+        <div className="md:hidden border-t border-border bg-surface text-ink px-4 py-4 space-y-2.5">
+          <form
+            onSubmit={handleNavSearch}
+            className="flex items-center gap-2 bg-[#FAFAF4] border border-[#DCE8D9] rounded-xl px-3 py-2"
+          >
+            <Search className="w-4 h-4 text-[#64776A] shrink-0" />
+            <input
+              type="text"
+              value={navSearch}
+              onChange={(e) => setNavSearch(e.target.value)}
+              placeholder="Search fresh groceries..."
+              className="w-full bg-transparent text-sm text-[#19372B] placeholder:text-[#64776A] focus:outline-none"
+            />
+          </form>
           <NavLink
             to="/"
             end

@@ -49,7 +49,7 @@ export default function CartDrawer() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={closeDrawer}
-            className="fixed inset-0 bg-[#2E241B]/45 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#0F3D2E]/45 backdrop-blur-[2px]"
             aria-hidden="true"
           />
 

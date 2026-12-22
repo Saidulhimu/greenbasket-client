@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import { getErrorMessage } from '../../lib/api';
 import GoogleSignInButton from '../../components/auth/GoogleSignInButton';
+import BrandLogo from '../../components/common/BrandLogo';
 import { ButtonSpinner, LoadingScreen } from '../../components/common/LoadingScreen';
 
 export default function LoginPage() {
@@ -82,6 +83,9 @@ export default function LoginPage() {
         className="w-full max-w-md bg-warm-card border border-sand-border rounded-3xl p-6 sm:p-8 shadow-sm space-y-6"
       >
         <div className="text-center space-y-1.5">
+          <div className="flex justify-center mb-2">
+            <BrandLogo size="sm" />
+          </div>
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-olive">
             Member Access
           </p>

@@ -212,7 +212,7 @@ export default function MyStoreProducts() {
 
       {/* Edit Modal */}
       {editing && (
-        <div className="fixed inset-0 z-50 bg-[#2E241B]/50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#0F3D2E]/50 flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveEdit}
             className="bg-warm-card rounded-3xl border border-sand-border max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"

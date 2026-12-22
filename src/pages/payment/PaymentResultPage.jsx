@@ -37,8 +37,8 @@ export default function PaymentResultPage({ outcome = 'success' }) {
   const config = {
     success: {
       icon: CheckCircle2,
-      headerBg: 'from-[#5A3418] via-[#70421F] to-[#5E7C3A]',
-      badgeClass: 'bg-[#FFF7E8]/15 text-[#FFF7E8] border-[#E5D7C3]/35',
+      headerBg: 'from-[#0F3D2E] via-[#14532D] to-[#16A34A]',
+      badgeClass: 'bg-[#FAFAF4]/15 text-[#FAFAF4] border-[#DCE8D9]/35',
       badgeLabel: 'Payment Verified · Paid',
       title: 'Order Confirmed & Paid!',
       description:
@@ -59,7 +59,7 @@ export default function PaymentResultPage({ outcome = 'success' }) {
     },
     cancel: {
       icon: AlertCircle,
-      headerBg: 'from-[#9A4E16] via-[#B85E1E] to-[#D9772B]',
+      headerBg: 'from-[#C2410C] via-[#EA580C] to-[#F97316]',
       badgeClass: 'bg-white/15 text-cream border-white/25',
       badgeLabel: 'Session Cancelled',
       title: 'Checkout Session Cancelled',

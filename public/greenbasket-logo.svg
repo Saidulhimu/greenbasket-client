@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none" role="img" aria-label="GreenBasket logo">
+  <!-- 3 Orange Accent Rays (Top Left) -->
+  <line x1="42" y1="62" x2="50" y2="73" stroke="#F97316" stroke-width="7.5" stroke-linecap="round" />
+  <line x1="29" y1="77" x2="41" y2="83" stroke="#F97316" stroke-width="7.5" stroke-linecap="round" />
+  <line x1="29" y1="95" x2="41" y2="93" stroke="#F97316" stroke-width="7.5" stroke-linecap="round" />
+
+  <!-- Bottom-Left Fresh Green Swoosh -->
+  <path
+    d="M44 108 C32 146 66 186 154 173 C84 177 48 148 44 108 Z"
+    fill="#22C55E"
+  />
+
+  <!-- Produce Inside Basket: Harvest Orange Fruit + Leaf -->
+  <path d="M69 117 C70 98 112 98 113 117 Z" fill="#F97316" />
+  <path
+    d="M93 101 C93 95 98 91 103 89"
+    stroke="#0F3D2E"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+  <path d="M92 99 C86 98 81 93 80 86 C88 86 93 91 92 99 Z" fill="#16A34A" />
+
+  <!-- Produce Inside Basket: Fresh Leafy Greens -->
+  <path
+    d="M116 117 L125 99 C114 96 111 85 120 82 C122 76 131 76 133 83 C142 84 142 96 132 100 L124 117 Z"
+    fill="#22C55E"
+  />
+  <path
+    d="M120 116 L128 92 M127 101 L133 95"
+    stroke="#FFFFFF"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+
+  <!-- Top-Right Twin Leaf Sprout -->
+  <path d="M144 65 C132 62 124 53 121 43 C133 43 142 50 144 65 Z" fill="#22C55E" />
+  <path
+    d="M127 49 L142 63"
+    stroke="#FFFFFF"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  />
+  <path
+    d="M150 90 C140 50 154 27 175 23 C184 21 188 18 190 14 C196 36 188 57 167 65 C158 69 154 78 150 90 Z"
+    fill="#22C55E"
+  />
+  <path
+    d="M150 90 C152 66 164 46 185 28 C166 49 159 64 157 74 C153 79 151 85 150 90 Z"
+    fill="#15803D"
+  />
+  <path
+    d="M148 77 C153 56 163 40 179 29"
+    stroke="#FFFFFF"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+
+  <!-- Main Basket-Shaped G Silhouette with Transparent Cutouts -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    fill="#0F3D2E"
+    d="M147 89 C143 66 126 54 103 54 C70 54 46 78 46 112 C46 149 71 169 109 169 C142 169 164 153 174 127 C177 119 178 112 178 109 C178 104 174 102 169 102 L144 102 C140 102 137 104 134 107 L125 119 L68 119 C64 104 66 86 82 77 C96 68 116 68 130 76 C137 80 143 85 147 89 Z
+       M68 122 L154 122 L154 119 L68 119 Z
+       M74 131 C73 128 79 126 81 130 L86 150 C87 154 80 156 79 152 Z
+       M94 131 C93 127 100 127 101 131 L104 151 C104 155 97 156 97 152 Z
+       M118 131 C119 127 126 127 125 131 L122 152 C121 156 114 155 115 151 Z
+       M138 130 C139 126 146 128 145 131 L139 152 C138 156 131 154 132 150 Z"
+  />
+</svg>

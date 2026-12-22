@@ -191,9 +191,9 @@ export default function App() {
                     duration: 3500,
                     style: {
                       borderRadius: '14px',
-                      background: '#70421F',
-                      color: '#FFF7E8',
-                      border: '1px solid #E5D7C3',
+                      background: '#0F3D2E',
+                      color: '#FAFAF4',
+                      border: '1px solid #DCE8D9',
                       fontSize: '13px',
                       fontWeight: '500',
                     },

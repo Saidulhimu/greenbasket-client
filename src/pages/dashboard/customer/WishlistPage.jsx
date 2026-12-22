@@ -64,7 +64,7 @@ export default function WishlistPage() {
               layout
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-warm-card border border-sand-border rounded-2xl overflow-hidden flex flex-col shadow-[0_3px_14px_rgba(112,66,31,0.06)]"
+              className="bg-warm-card border border-sand-border rounded-2xl overflow-hidden flex flex-col shadow-[0_3px_14px_rgba(15,61,46,0.06)]"
             >
               <Link to={`/products/${id}`} className="relative aspect-[4/3] bg-beige/60 overflow-hidden block">
                 <img

@@ -9,23 +9,13 @@ export function LoadingScreen({ message = 'Preparing your fresh market...' }) {
         transition={{ duration: 0.35 }}
         className="flex flex-col items-center text-center"
       >
-        <div className="relative h-16 w-16 rounded-2xl bg-earthy flex items-center justify-center shadow-lg mb-5">
-          <svg viewBox="0 0 36 36" fill="none" className="w-8 h-8 text-cream" aria-hidden="true">
-            <path
-              d="M7 15H29L27 26.2C26.7 27.8 25.3 29 23.7 29H12.3C10.7 29 9.3 27.8 9 26.2L7 15Z"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M12.5 15L15.8 8.5M23.5 15L20.2 8.5"
-              stroke="#A3C572"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-            <path d="M5 15H31" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-          </svg>
-          <span className="absolute -inset-1.5 rounded-3xl border-2 border-burnt/25 border-t-burnt animate-spin" />
+        <div className="relative h-20 w-20 rounded-2xl bg-surface border border-border flex items-center justify-center shadow-lg mb-5 p-2.5">
+          <img
+            src="/greenbasket-logo.svg"
+            alt="GreenBasket"
+            className="w-full h-full object-contain"
+          />
+          <span className="absolute -inset-1.5 rounded-3xl border-2 border-emerald/25 border-t-emerald animate-spin" />
         </div>
         <h2 className="font-heading text-xl font-bold text-earthy">GreenBasket</h2>
         <p className="text-sm text-muted mt-1">{message}</p>

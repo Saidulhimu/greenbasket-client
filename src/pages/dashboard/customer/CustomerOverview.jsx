@@ -26,7 +26,7 @@ import { DashboardSkeleton } from '../../../components/common/LoadingScreen';
 import EmptyState from '../../../components/common/EmptyState';
 import { OrderStatusBadge } from '../../../components/dashboard/OrderStatusUI';
 
-const BAR_COLORS = ['#70421F', '#D9772B', '#5E7C3A', '#B91C1C'];
+const BAR_COLORS = ['#0F3D2E', '#F97316', '#22C55E', '#DC2626'];
 
 export default function CustomerOverview() {
   const { user } = useAuth();
@@ -79,7 +79,7 @@ export default function CustomerOverview() {
   return (
     <div className="space-y-6">
       {/* Customer Welcome Strip */}
-      <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]">
+      <div className="bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)]">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-olive">
             Personal Grocery Hub
@@ -127,7 +127,7 @@ export default function CustomerOverview() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]">
+        <div className="lg:col-span-5 bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)]">
           <div className="mb-4">
             <h3 className="font-heading text-lg font-bold text-earthy">
               Order Activity Summary
@@ -137,25 +137,25 @@ export default function CustomerOverview() {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5D7C3" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#DCE8D9" vertical={false} />
                 <XAxis
                   dataKey="name"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 12, fill: '#786B5D' }}
+                  tick={{ fontSize: 12, fill: '#64776A' }}
                 />
                 <YAxis
                   allowDecimals={false}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 11, fill: '#786B5D' }}
+                  tick={{ fontSize: 11, fill: '#64776A' }}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#FFFCF5',
-                    borderColor: '#E5D7C3',
+                    backgroundColor: '#FFFFFF',
+                    borderColor: '#DCE8D9',
                     borderRadius: '12px',
-                    color: '#2E241B',
+                    color: '#19372B',
                     fontSize: '12px',
                   }}
                 />
@@ -169,7 +169,7 @@ export default function CustomerOverview() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)] flex flex-col">
+        <div className="lg:col-span-7 bg-warm-card border border-sand-border rounded-2xl p-5 sm:p-6 shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)] flex flex-col">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="font-heading text-lg font-bold text-earthy">Recent Orders</h3>

@@ -1,7 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#70421F" />
-  <path d="M10 17H30L27.8 28.2C27.5 29.7 26.2 30.8 24.7 30.8H15.3C13.8 30.8 12.5 29.7 12.2 28.2L10 17Z" stroke="#FFF7E8" stroke-width="2.2" stroke-linejoin="round" />
-  <path d="M14.5 17L17.8 10.5M25.5 17L22.2 10.5" stroke="#8FB35E" stroke-width="2.2" stroke-linecap="round" />
-  <path d="M8 17H32" stroke="#FFF7E8" stroke-width="2.2" stroke-linecap="round" />
-  <path d="M16.5 22V26M20 22V26M23.5 22V26" stroke="#D9772B" stroke-width="2" stroke-linecap="round" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="GreenBasket favicon">
+  <path d="M9 32 C6 45 18 57 46 53 C23 54 11 45 9 32 Z" fill="#22C55E" />
+  <path d="M19 34 C19 27 33 27 34 34 Z" fill="#F97316" />
+  <path
+    d="M44 26 C41 13 46 6 54 4 C56 12 53 19 46 21 C45 23 44 24 44 26 Z"
+    fill="#22C55E"
+  />
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    fill="#0F3D2E"
+    d="M44 25 C42 17 36 13 29 13 C18 13 10 21 10 33 C10 46 18 52 31 52 C42 52 50 47 53 38 C54 35 54 32 54 31 C54 29 52 28 50 28 L42 28 L37 35 L18 35 C17 29 18 23 23 20 C28 17 35 17 39 20 C41 21 43 23 44 25 Z
+       M21 39 C20 37 24 37 25 39 L26 46 C26 48 22 48 22 46 Z
+       M30 39 C30 37 34 37 34 39 L34 46 C34 48 30 48 30 46 Z
+       M39 39 C40 37 44 37 43 39 L41 46 C40 48 37 48 37 46 Z"
+  />
 </svg>

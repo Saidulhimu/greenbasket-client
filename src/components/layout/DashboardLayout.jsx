@@ -99,7 +99,7 @@ export default function DashboardLayout({ title, navItems = [] }) {
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-[#2E241B]/45"
+            className="fixed inset-0 bg-[#0F3D2E]/45"
             onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />

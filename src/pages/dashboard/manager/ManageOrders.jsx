@@ -168,7 +168,7 @@ export default function ManageOrders() {
             return (
               <article
                 key={id}
-                className="bg-warm-card border border-sand-border rounded-2xl p-5 space-y-4 shadow-[0_4px_18px_-6px_rgba(112,66,31,0.08)]"
+                className="bg-warm-card border border-sand-border rounded-2xl p-5 space-y-4 shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)]"
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-1.5">
