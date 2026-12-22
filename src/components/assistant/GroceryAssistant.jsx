@@ -244,10 +244,24 @@ export default function GroceryAssistant() {
                               </p>
                             </div>
                           </div>
-                          <div className="flex items-center gap-1 shrink-0">
-                            <span className="text-xs font-bold text-earthy">
-                              ৳{Number(p.discountedPrice || p.price || 0).toFixed(0)}
-                            </span>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            {(() => {
+                              const reg = Number(p.regularPrice ?? p.price ?? 0);
+                              const disc = Number(p.discountedPrice ?? 0);
+                              const displayPrice = disc > 0 && disc < reg ? disc : reg;
+                              return (
+                                <div className="text-right">
+                                  <span className="text-xs font-bold text-earthy">
+                                    ৳{displayPrice.toFixed(0)}
+                                  </span>
+                                  {disc > 0 && disc < reg && (
+                                    <span className="ml-1 text-[10px] text-muted/70 line-through">
+                                      ৳{reg.toFixed(0)}
+                                    </span>
+                                  )}
+                                </div>
+                              );
+                            })()}
                             <ArrowUpRight className="w-3.5 h-3.5 text-olive" />
                           </div>
                         </Link>
@@ -272,7 +286,7 @@ export default function GroceryAssistant() {
             </div>
 
             {/* Suggested Prompts positioned cleanly right above the Chat Input */}
-            <div className="bg-beige/45 border-t border-sand-border px-3.5 pt-2.5 pb-1.5 shrink-0">
+            <div className="bg-beige/45 border-t border-sand-border px-4 pt-2.5 pb-1.5 shrink-0">
               <div className="flex items-center justify-between mb-1.5 px-0.5">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-muted">
                   Suggested prompts
