@@ -3,10 +3,14 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  CreditCard,
   Leaf,
+  Search,
   ShieldCheck,
+  ShoppingBag,
   Tag,
   Truck,
   Store,
@@ -27,6 +31,13 @@ const BENEFIT_ICONS = {
   affordable: Tag,
   delivery: Truck,
   payment: ShieldCheck,
+};
+
+const STEP_ICONS = {
+  '01': Search,
+  '02': ShoppingBag,
+  '03': CreditCard,
+  '04': Truck,
 };
 
 export default function HomePage() {
@@ -523,56 +534,110 @@ export default function HomePage() {
       <motion.section
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.45 }}
         className="gb-container"
       >
-        <div className="bg-warm-card border border-sand-border rounded-3xl p-6 sm:p-10 shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-olive">
+        <div className="relative overflow-hidden bg-gradient-to-br from-warm-card via-warm-card to-beige/70 border border-sand-border rounded-3xl p-6 sm:p-10 lg:p-12 shadow-[0_8px_32px_-12px_rgba(112,66,31,0.1)]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -left-20 w-72 h-72 rounded-full bg-olive/8 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -right-20 w-80 h-80 rounded-full bg-burnt/8 blur-3xl"
+          />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-5 space-y-5">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-olive-tint border border-olive/25 text-[11px] font-bold uppercase tracking-[0.16em] text-olive">
+                <Truck className="w-3.5 h-3.5" />
                 Seamless Ordering Workflow
-              </p>
-              <h2 className="gb-section-heading text-2xl sm:text-3xl">
-                How GreenBasket Works
-              </h2>
-              <p className="text-sm text-muted leading-relaxed">
-                From exploring trusted local grocery stores to live order tracking, every step is
-                designed for speed, clarity, and reliability.
-              </p>
+              </span>
+
+              <div className="space-y-2.5">
+                <h2 className="gb-section-heading text-2xl sm:text-4xl leading-tight">
+                  How GreenBasket Works
+                </h2>
+                <p className="text-sm sm:text-base text-muted leading-relaxed">
+                  From exploring trusted local grocery stores to live order tracking, every step is
+                  crafted for speed, clarity, and reliability.
+                </p>
+              </div>
+
+              <div className="space-y-2.5 pt-1">
+                {[
+                  'Compare fresh stock & store deals in seconds',
+                  'Unlock free home delivery on orders ৳1,200+',
+                  'Track live stages from Pending to Delivered',
+                ].map((point) => (
+                  <div
+                    key={point}
+                    className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-ink"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-olive shrink-0" />
+                    <span>{point}</span>
+                  </div>
+                ))}
+              </div>
+
               <div className="pt-2 flex flex-wrap gap-3">
-                <Link to="/shop" className="gb-btn-primary text-sm">
+                <Link to="/shop" className="gb-btn-primary text-sm px-6 py-3">
                   Start Shopping
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link to="/register" className="gb-btn-olive text-sm">
+                <Link to="/register" className="gb-btn-olive text-sm px-5 py-3">
                   <Store className="w-4 h-4" />
                   Join as Store Manager
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {HOW_IT_WORKS_STEPS.map((item, idx) => (
-                <motion.div
-                  key={item.step}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.3, delay: idx * 0.06 }}
-                  whileHover={{ y: -2 }}
-                  className="p-5 rounded-2xl bg-beige/45 border border-sand-border flex flex-col h-full"
-                >
-                  <span className="text-xs font-bold text-burnt tracking-widest">
-                    STEP {item.step}
-                  </span>
-                  <h3 className="font-heading text-base font-bold text-earthy mt-1.5">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-muted mt-1.5 leading-relaxed">
-                    {item.description}
-                  </p>
-                </motion.div>
-              ))}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+              {HOW_IT_WORKS_STEPS.map((item, idx) => {
+                const StepIcon = STEP_ICONS[item.step] || ShoppingBag;
+                const isAccent = idx % 2 === 1;
+
+                return (
+                  <motion.div
+                    key={item.step}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.38, delay: idx * 0.08, ease: 'easeOut' }}
+                    whileHover={{ y: -5 }}
+                    className="group relative bg-cream/90 hover:bg-warm-card border border-sand-border hover:border-earthy/55 rounded-2xl p-5 sm:p-6 flex flex-col h-full shadow-[0_3px_14px_rgba(112,66,31,0.05)] hover:shadow-[0_18px_34px_-14px_rgba(112,66,31,0.16)] transition-all overflow-hidden"
+                  >
+                    <div className="flex items-start justify-between gap-3 mb-4">
+                      <div
+                        className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 ${
+                          isAccent
+                            ? 'bg-burnt-tint text-burnt border-burnt/25 group-hover:bg-burnt group-hover:text-white'
+                            : 'bg-olive-tint text-olive border-olive/25 group-hover:bg-olive group-hover:text-warm-card'
+                        }`}
+                      >
+                        <StepIcon className="w-5 h-5" />
+                      </div>
+
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold tracking-widest bg-beige text-earthy border border-sand-border">
+                        STEP {item.step}
+                      </span>
+                    </div>
+
+                    <h3 className="font-heading text-lg font-bold text-earthy group-hover:text-ink transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted mt-2 leading-relaxed flex-1">
+                      {item.description}
+                    </p>
+
+                    <div className="mt-4 pt-3 border-t border-sand-border/70 flex items-center justify-between text-[11px] font-semibold text-olive">
+                      <span>{idx < 3 ? `Next: Step 0${idx + 2}` : 'Fresh at Your Door'}</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>
