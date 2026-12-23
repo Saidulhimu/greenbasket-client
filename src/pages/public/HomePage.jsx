@@ -202,10 +202,10 @@ export default function HomePage() {
 
       {/* 2. Featured Products (Dynamic) */}
       <motion.section
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration: 0.45 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.28, ease: 'easeOut' }}
         className="gb-container"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -260,10 +260,10 @@ export default function HomePage() {
 
       {/* 3. Special Offers */}
       <motion.section
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration: 0.45 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.28, ease: 'easeOut' }}
         className="gb-container"
       >
         <div className="bg-beige/70 border border-sand-border rounded-3xl p-6 sm:p-10 shadow-xs">
@@ -317,7 +317,7 @@ export default function HomePage() {
                   >
                     <motion.div
                       whileHover={{ y: -4 }}
-                      className="group bg-warm-card rounded-2xl border border-sand-border hover:border-emerald/60 overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(15,61,46,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(15,61,46,0.16)] transition-all"
+                      className="group bg-warm-card rounded-2xl border border-sand-border hover:border-emerald/60 overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(15,61,46,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(15,61,46,0.16)] transition-colors transition-shadow"
                     >
                       <div className="relative aspect-[4/3] bg-beige/60 overflow-hidden">
                         <img
@@ -363,10 +363,10 @@ export default function HomePage() {
 
       {/* 4. Why Choose GreenBasket? */}
       <motion.section
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration: 0.45 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.28, ease: 'easeOut' }}
         className="gb-container"
       >
         <div className="relative overflow-hidden rounded-3xl border border-sand-border bg-gradient-to-b from-beige/75 via-beige/40 to-warm-card p-6 sm:p-10 lg:p-12 shadow-[0_8px_32px_-12px_rgba(15,61,46,0.1)]">
@@ -430,7 +430,7 @@ export default function HomePage() {
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: idx * 0.08, ease: 'easeOut' }}
                   whileHover={{ y: -6 }}
-                  className="group relative bg-warm-card border border-sand-border hover:border-emerald/60 rounded-2xl p-6 flex flex-col h-full shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)] hover:shadow-[0_20px_38px_-14px_rgba(15,61,46,0.16)] transition-all overflow-hidden"
+                  className="group relative bg-warm-card border border-sand-border hover:border-emerald/60 rounded-2xl p-6 flex flex-col h-full shadow-[0_4px_18px_-6px_rgba(15,61,46,0.08)] hover:shadow-[0_20px_38px_-14px_rgba(15,61,46,0.16)] transition-colors transition-shadow overflow-hidden"
                 >
                   <span
                     aria-hidden="true"
@@ -472,10 +472,10 @@ export default function HomePage() {
 
       {/* 5. Additional Section 1: Shop by Grocery Category */}
       <motion.section
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.28, ease: 'easeOut' }}
         className="gb-container"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -532,10 +532,10 @@ export default function HomePage() {
 
       {/* 6. Additional Section 2: How GreenBasket Works & Store Partner CTA */}
       <motion.section
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration: 0.45 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.28, ease: 'easeOut' }}
         className="gb-container"
       >
         <div className="relative overflow-hidden bg-gradient-to-br from-warm-card via-warm-card to-beige/70 border border-sand-border rounded-3xl p-6 sm:p-10 lg:p-12 shadow-[0_8px_32px_-12px_rgba(15,61,46,0.1)]">
@@ -606,7 +606,7 @@ export default function HomePage() {
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.38, delay: idx * 0.08, ease: 'easeOut' }}
                     whileHover={{ y: -5 }}
-                    className="group relative bg-cream/90 hover:bg-warm-card border border-sand-border hover:border-emerald/60 rounded-2xl p-5 sm:p-6 flex flex-col h-full shadow-[0_3px_14px_rgba(15,61,46,0.05)] hover:shadow-[0_18px_34px_-14px_rgba(15,61,46,0.15)] transition-all overflow-hidden"
+                    className="group relative bg-cream/90 hover:bg-warm-card border border-sand-border hover:border-emerald/60 rounded-2xl p-5 sm:p-6 flex flex-col h-full shadow-[0_3px_14px_rgba(15,61,46,0.05)] hover:shadow-[0_18px_34px_-14px_rgba(15,61,46,0.15)] transition-colors transition-shadow overflow-hidden"
                   >
                     <div className="flex items-start justify-between gap-3 mb-4">
                       <div

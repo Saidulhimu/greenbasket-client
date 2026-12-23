@@ -7,7 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 import { getErrorMessage } from '../../lib/api';
 import GoogleSignInButton from '../../components/auth/GoogleSignInButton';
 import BrandLogo from '../../components/common/BrandLogo';
-import { ButtonSpinner, LoadingScreen } from '../../components/common/LoadingScreen';
+import { ButtonSpinner } from '../../components/common/LoadingScreen';
 
 export default function LoginPage() {
   const { login, getDashboardPath } = useAuth();
@@ -18,7 +18,6 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [redirecting, setRedirecting] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
   const [resetEmail, setResetEmail] = useState('');
 
@@ -28,7 +27,6 @@ export default function LoginPage() {
     : null;
 
   const redirectUser = (loggedUser) => {
-    setRedirecting(true);
     const isValidIntended =
       intendedPath &&
       !intendedPath.startsWith('/login') &&
@@ -36,9 +34,7 @@ export default function LoginPage() {
     const target = isValidIntended
       ? intendedPath
       : getDashboardPath(loggedUser?.role);
-    setTimeout(() => {
-      navigate(target, { replace: true });
-    }, 550);
+    navigate(target, { replace: true });
   };
 
   const handleSubmit = async (e) => {
@@ -70,10 +66,6 @@ export default function LoginPage() {
     setForgotOpen(false);
     setResetEmail('');
   };
-
-  if (redirecting) {
-    return <LoadingScreen message="Signing you in and loading GreenBasket..." />;
-  }
 
   return (
     <div className="gb-container py-12 sm:py-16 flex items-center justify-center">

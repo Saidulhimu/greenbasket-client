@@ -13,7 +13,9 @@ export function AuthProvider({ children }) {
     }
   });
   const [token, setToken] = useState(() => localStorage.getItem('gb_token'));
-  const [authLoading, setAuthLoading] = useState(true);
+  const [authLoading, setAuthLoading] = useState(() =>
+    Boolean(localStorage.getItem('gb_token') && !localStorage.getItem('gb_user'))
+  );
 
   const persistSession = useCallback((nextToken, nextUser) => {
     if (nextToken) {

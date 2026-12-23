@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Menu, X, LogOut, Home, ShoppingBag, ShoppingCart } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 import UserAvatar from '../common/UserAvatar';
+import { DashboardSkeleton } from '../common/LoadingScreen';
 import NotificationBell from '../dashboard/NotificationBell';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
@@ -193,7 +194,9 @@ export default function DashboardLayout({ title, navItems = [] }) {
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto">
-          <Outlet />
+          <Suspense fallback={<DashboardSkeleton />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
 

@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Toaster } from 'react-hot-toast';
@@ -21,18 +21,20 @@ import { WishlistProvider } from './context/WishlistContext';
 import MainLayout from './components/layout/MainLayout';
 import DashboardLayout from './components/layout/DashboardLayout';
 import { PrivateRoute, RoleRoute } from './components/routing/RouteGuards';
-import { LoadingScreen } from './components/common/LoadingScreen';
+import { DashboardSkeleton, LoadingScreen } from './components/common/LoadingScreen';
 import ScrollToTop from './components/common/ScrollToTop';
 import CartDrawer from './components/cart/CartDrawer';
 import { ErrorBoundary } from './pages/error/ErrorFallbackPage';
 
-const HomePage = lazy(() => import('./pages/public/HomePage'));
-const ShopPage = lazy(() => import('./pages/public/ShopPage'));
-const ProductDetailsPage = lazy(() => import('./pages/public/ProductDetailsPage'));
-const LoginPage = lazy(() => import('./pages/auth/LoginPage'));
-const RegisterPage = lazy(() => import('./pages/auth/RegisterPage'));
-const PaymentResultPage = lazy(() => import('./pages/payment/PaymentResultPage'));
-const NotFoundPage = lazy(() => import('./pages/error/NotFoundPage'));
+import HomePage from './pages/public/HomePage';
+import ShopPage from './pages/public/ShopPage';
+import ProductDetailsPage from './pages/public/ProductDetailsPage';
+import LoginPage from './pages/auth/LoginPage';
+import RegisterPage from './pages/auth/RegisterPage';
+import PaymentResultPage from './pages/payment/PaymentResultPage';
+import NotFoundPage from './pages/error/NotFoundPage';
+import MyCartPage from './pages/dashboard/customer/MyCartPage';
+import ProfileSettings from './components/dashboard/ProfileSettings';
 
 const AdminOverview = lazy(() => import('./pages/dashboard/admin/AdminOverview'));
 const ManageManagers = lazy(() => import('./pages/dashboard/admin/ManageManagers'));
@@ -45,11 +47,9 @@ const AddProduct = lazy(() => import('./pages/dashboard/manager/AddProduct'));
 const ManageOrders = lazy(() => import('./pages/dashboard/manager/ManageOrders'));
 
 const CustomerOverview = lazy(() => import('./pages/dashboard/customer/CustomerOverview'));
-const MyCartPage = lazy(() => import('./pages/dashboard/customer/MyCartPage'));
 const CheckoutPage = lazy(() => import('./pages/dashboard/customer/CheckoutPage'));
 const MyOrdersPage = lazy(() => import('./pages/dashboard/customer/MyOrdersPage'));
 const WishlistPage = lazy(() => import('./pages/dashboard/customer/WishlistPage'));
-const ProfileSettings = lazy(() => import('./components/dashboard/ProfileSettings'));
 
 const ADMIN_NAV = [
   { to: '/dashboard/admin', label: 'Admin Overview', icon: LayoutDashboard, end: true },
@@ -77,14 +77,26 @@ const CUSTOMER_NAV = [
 ];
 
 function AppRoutes() {
-  const { authLoading } = useAuth();
+  const { authLoading, user } = useAuth();
+
+  // Preload the active role's overview chunk silently so login/dashboard feels instant
+  useEffect(() => {
+    const role = user?.role;
+    if (role === 'admin') {
+      import('./pages/dashboard/admin/AdminOverview');
+    } else if (role === 'manager' || role === 'store_manager') {
+      import('./pages/dashboard/manager/ManagerOverview');
+    } else if (role === 'customer') {
+      import('./pages/dashboard/customer/CustomerOverview');
+    }
+  }, [user?.role]);
 
   if (authLoading) {
     return <LoadingScreen message="Loading GreenBasket..." />;
   }
 
   return (
-    <Suspense fallback={<LoadingScreen message="Loading page..." />}>
+    <Suspense fallback={<DashboardSkeleton />}>
       <Routes>
       {/* Public Website Layout */}
       <Route element={<MainLayout />}>

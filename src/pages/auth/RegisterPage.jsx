@@ -19,7 +19,7 @@ import { getErrorMessage } from '../../lib/api';
 import { compressImageFile } from '../../utils/imageUpload';
 import GoogleSignInButton from '../../components/auth/GoogleSignInButton';
 import BrandLogo from '../../components/common/BrandLogo';
-import { ButtonSpinner, LoadingScreen } from '../../components/common/LoadingScreen';
+import { ButtonSpinner } from '../../components/common/LoadingScreen';
 
 export default function RegisterPage() {
   const { register, getDashboardPath } = useAuth();
@@ -36,8 +36,6 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [touchedPassword, setTouchedPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [redirecting, setRedirecting] = useState(false);
-  const [redirectMessage, setRedirectMessage] = useState('Redirecting to Login page...');
 
   const passwordRules = useMemo(() => {
     const val = form.password;
@@ -56,19 +54,11 @@ export default function RegisterPage() {
   };
 
   const redirectToLogin = (registeredEmail) => {
-    setRedirectMessage('Account created! Taking you to the Login page...');
-    setRedirecting(true);
-    setTimeout(() => {
-      navigate('/login', { replace: true, state: { registeredEmail } });
-    }, 550);
+    navigate('/login', { replace: true, state: { registeredEmail } });
   };
 
   const redirectGoogleUserToDashboard = (loggedUser) => {
-    setRedirectMessage('Signing you in and opening your dashboard...');
-    setRedirecting(true);
-    setTimeout(() => {
-      navigate(getDashboardPath(loggedUser?.role), { replace: true });
-    }, 550);
+    navigate(getDashboardPath(loggedUser?.role), { replace: true });
   };
 
   const handleSubmit = async (e) => {
@@ -104,10 +94,6 @@ export default function RegisterPage() {
       setSubmitting(false);
     }
   };
-
-  if (redirecting) {
-    return <LoadingScreen message={redirectMessage} />;
-  }
 
   return (
     <div className="gb-container py-10 sm:py-14 flex items-center justify-center">

@@ -72,7 +72,7 @@ export default function ProductCard({ product, mode = 'featured' }) {
       tabIndex={0}
       role="link"
       aria-label={`View details for ${product.name}`}
-      className="group bg-surface rounded-2xl border border-border overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(15,61,46,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(15,61,46,0.16)] hover:border-emerald/60 transition-all cursor-pointer"
+      className="group bg-surface rounded-2xl border border-border overflow-hidden flex flex-col h-full shadow-[0_3px_14px_rgba(15,61,46,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(15,61,46,0.16)] hover:border-emerald/60 transition-colors transition-shadow cursor-pointer"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-beige/60">
         <img
